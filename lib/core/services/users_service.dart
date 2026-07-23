@@ -1,0 +1,32 @@
+import 'package:cloudna/core/auth/providers/supabase_client_provider.dart';
+import 'package:cloudna/core/constants/supabase_tables.dart';
+import 'package:cloudna/core/shared/utils/result.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+part 'users_service.g.dart';
+
+abstract class UsersService {
+  Future<Result<bool, Object>> isUsernameAvailable(String username);
+}
+
+class SupabaseUsersService implements UsersService {
+  final SupabaseClient supabaseClient;
+  SupabaseUsersService(this.supabaseClient);
+
+  @override
+  Future<Result<bool, Object>> isUsernameAvailable(String username) async{
+    try{
+      final result = await supabaseClient.from(SupabaseTables.user).select().eq('username', username).maybeSingle();
+      return Success(result == null);
+    } catch (e){
+      return Failure(e);
+    }
+  }
+}
+
+@riverpod
+UsersService supabaseUsersService(Ref ref) {
+  final supabaseClient = ref.watch(supabaseClientProvider);
+  return SupabaseUsersService(supabaseClient);
+}
