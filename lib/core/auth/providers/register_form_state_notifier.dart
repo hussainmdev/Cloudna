@@ -1,21 +1,18 @@
-import 'dart:convert';
-
 import 'package:cloudna/core/auth/enums/username_state.dart';
 import 'package:cloudna/core/auth/providers/username_state_notifier.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
-import 'package:cloudna/core/auth/states/sign_up_form_state.dart';
+import 'package:cloudna/core/auth/states/register_form_state.dart';
 import 'package:cloudna/core/constants/validator_messages.dart';
-import 'package:cloudna/core/services/identity_key_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'sign_up_form_state_notifier.g.dart';
+part 'register_form_state_notifier.g.dart';
 
-@Riverpod(keepAlive: true)
-class SignUpFormStateNotifier extends _$SignUpFormStateNotifier {
+@riverpod
+class RegisterFormStateNotifier extends _$RegisterFormStateNotifier {
   @override
-  SignUpFormState build() {
+  RegisterFormState build() {
     ref.listen(usernameStateProvider, (previous, next) {
       String? usernameError;
       final usernameState = next.when(
@@ -40,7 +37,7 @@ class SignUpFormStateNotifier extends _$SignUpFormStateNotifier {
         usernameError: usernameError,
       );
     });
-    return SignUpFormState();
+    return RegisterFormState();
   }
 
   void onUsernameChanged(String? username) {
@@ -77,6 +74,7 @@ class SignUpFormStateNotifier extends _$SignUpFormStateNotifier {
         passwordError == null &&
         confirmPasswordError == null;
   }
+
   Future<void> submit() async {
     if (!isFormValid) {
       return;

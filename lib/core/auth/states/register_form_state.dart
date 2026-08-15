@@ -1,11 +1,11 @@
 import 'package:cloudna/core/auth/enums/username_state.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'sign_up_form_state.freezed.dart';
+part 'register_form_state.freezed.dart';
 
 @freezed
-abstract class SignUpFormState with _$SignUpFormState {
-  const factory SignUpFormState({
+abstract class RegisterFormState with _$RegisterFormState {
+  const factory RegisterFormState({
     String? username,
     String? password,
     String? confirmPassword,

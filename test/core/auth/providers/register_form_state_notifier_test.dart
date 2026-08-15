@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:cloudna/core/auth/enums/username_state.dart';
-import 'package:cloudna/core/auth/providers/sign_up_form_state_notifier.dart';
+import 'package:cloudna/core/auth/providers/register_form_state_notifier.dart';
 import 'package:cloudna/core/auth/providers/username_state_notifier.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
-import 'package:cloudna/core/auth/states/sign_up_form_state.dart';
+import 'package:cloudna/core/auth/states/register_form_state.dart';
 import 'package:cloudna/core/constants/validator_messages.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:fake_async/fake_async.dart';
@@ -50,14 +50,14 @@ void main() {
   group('Invalid inputs tests', () {
     test('assert state with invalid input', () {
       final container = createContainer();
-      final notifier = container.read(signUpFormStateProvider.notifier);
+      final notifier = container.read(registerFormStateProvider.notifier);
 
       notifier.onPasswordChanged('123');
       notifier.onUsernameChanged('ab');
       notifier.onConfirmPasswordChanged('1234');
 
-      final state = container.read(signUpFormStateProvider);
-      final expectedState = const SignUpFormState(
+      final state = container.read(registerFormStateProvider);
+      final expectedState = const RegisterFormState(
         username: 'ab',
         password: '123',
         passwordError: ValidatorMessages.invalidPassword,
@@ -75,7 +75,7 @@ void main() {
           username: any(named: 'username'), publicKeyBase64: '',
         ),
       ).thenAnswer((_) async => Success(null));
-      final notifier = container.read(signUpFormStateProvider.notifier);
+      final notifier = container.read(registerFormStateProvider.notifier);
 
       notifier.onPasswordChanged('123');
       notifier.onUsernameChanged('ab');
@@ -96,7 +96,7 @@ void main() {
     test('assert state with valid input', () {
       fakeAsync((async) {
         final container = createContainer();
-        container.listen(signUpFormStateProvider, (_, _) {});
+        container.listen(registerFormStateProvider, (_, _) {});
         when(
           () => mockAuthService.register(
             username: any(named: 'username'),
@@ -104,7 +104,7 @@ void main() {
             publicKeyBase64: '',
           ),
         ).thenAnswer((_) async => Success(null));
-        final notifier = container.read(signUpFormStateProvider.notifier);
+        final notifier = container.read(registerFormStateProvider.notifier);
 
         notifier.onPasswordChanged('validPassword123');
         notifier.onUsernameChanged('validUsername');
@@ -112,8 +112,8 @@ void main() {
         async.elapse(const Duration(milliseconds: 500));
         mockUsernameStateNotifier.emit(const AsyncValue.data(true));
 
-        final state = container.read(signUpFormStateProvider);
-        final expectedState = const SignUpFormState(
+        final state = container.read(registerFormStateProvider);
+        final expectedState = const RegisterFormState(
           username: 'validUsername',
           usernameState: UsernameState.available,
           password: 'validPassword123',
@@ -125,7 +125,7 @@ void main() {
     test('test loading state during submit', () {
       fakeAsync((async) {
         final container = createContainer();
-        container.listen(signUpFormStateProvider, (_, _) {});
+        container.listen(registerFormStateProvider, (_, _) {});
         when(
           () => mockAuthService.register(
             username: any(named: 'username'),
@@ -136,17 +136,17 @@ void main() {
           Future.delayed(const Duration(seconds: 1));
           return Success(null);
         });
-        final notifier = container.read(signUpFormStateProvider.notifier);
+        final notifier = container.read(registerFormStateProvider.notifier);
 
         notifier.onPasswordChanged('validPassword123');
         notifier.onUsernameChanged('validUsername');
         notifier.onConfirmPasswordChanged('validPassword123');
         mockUsernameStateNotifier.emit(const AsyncValue.data(true));
         notifier.submit();
-        final state = container.read(signUpFormStateProvider);
+        final state = container.read(registerFormStateProvider);
         expect(state.isLoading, true);
         async.elapse(const Duration(seconds: 1));
-        final stateAfter = container.read(signUpFormStateProvider);
+        final stateAfter = container.read(registerFormStateProvider);
         expect(stateAfter.isLoading, false);
       });
     });
@@ -159,7 +159,7 @@ void main() {
             username: any(named: 'username'), publicKeyBase64: '',
           ),
         ).thenAnswer((_) async => Success(null));
-        final notifier = container.read(signUpFormStateProvider.notifier);
+        final notifier = container.read(registerFormStateProvider.notifier);
 
         notifier.onPasswordChanged('password123');
         notifier.onUsernameChanged('testuser');
@@ -186,7 +186,7 @@ void main() {
             publicKeyBase64: any(named: 'publicKeyBase64'),
           ),
         ).thenAnswer((_) async => Failure('Sign up failed'));
-        final notifier = container.read(signUpFormStateProvider.notifier);
+        final notifier = container.read(registerFormStateProvider.notifier);
 
         notifier.onPasswordChanged('password123');
         notifier.onUsernameChanged('testuser');
@@ -195,7 +195,7 @@ void main() {
 
 
         await notifier.submit();
-        var state = container.read(signUpFormStateProvider);
+        var state = container.read(registerFormStateProvider);
         expect(state.generalError, 'Sign up failed');
       });
     });
@@ -211,7 +211,7 @@ void main() {
           publicKeyBase64: any(named: 'publicKeyBase64'),
         ),
       ).thenAnswer((_) async => Success(null));
-      final notifier = container.read(signUpFormStateProvider.notifier);
+      final notifier = container.read(registerFormStateProvider.notifier);
       notifier.onPasswordChanged('password123');
       notifier.onUsernameChanged('testuser');
       notifier.onConfirmPasswordChanged('password123');
@@ -219,13 +219,13 @@ void main() {
       // Simulate username state as unavailable
       mockUsernameStateNotifier.emit(const AsyncValue.data(false));
       notifier.submit();
-      var state = container.read(signUpFormStateProvider);
+      var state = container.read(registerFormStateProvider);
       expect(state.usernameState, UsernameState.unavailable);
       expect(state.usernameError, ValidatorMessages.usernameUnavailable);
       // Simulate username state as loading
       mockUsernameStateNotifier.emit(const AsyncLoading());
       notifier.submit();
-      state = container.read(signUpFormStateProvider);
+      state = container.read(registerFormStateProvider);
       expect(state.usernameState, UsernameState.checking);
       expect(state.usernameError, null);
       // Simulate username state as error
@@ -233,7 +233,7 @@ void main() {
         const AsyncError('Username is not available', StackTrace.empty),
       );
       notifier.submit();
-      state = container.read(signUpFormStateProvider);
+      state = container.read(registerFormStateProvider);
       expect(state.usernameState, UsernameState.error);
       expect(state.usernameError, ValidatorMessages.unexpectedError);
       verifyNever(
@@ -246,7 +246,7 @@ void main() {
       // Simulate username state as available
       mockUsernameStateNotifier.emit(const AsyncValue.data(true));
       notifier.submit();
-      state = container.read(signUpFormStateProvider);
+      state = container.read(registerFormStateProvider);
       expect(state.usernameState, UsernameState.available);
       expect(state.usernameError, null);
       verify(

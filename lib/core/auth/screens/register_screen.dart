@@ -1,5 +1,5 @@
 import 'package:cloudna/core/auth/enums/username_state.dart';
-import 'package:cloudna/core/auth/providers/sign_up_form_state_notifier.dart';
+import 'package:cloudna/core/auth/providers/register_form_state_notifier.dart';
 import 'package:cloudna/core/config/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:cloudna/core/auth/widgets/auth_widgets.dart';
@@ -11,7 +11,7 @@ class RegisterScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(signUpFormStateProvider.select((state) => state.generalError), (
+    ref.listen(registerFormStateProvider.select((state) => state.generalError), (
       previous,
       current,
     ) {
@@ -26,19 +26,19 @@ class RegisterScreen extends HookConsumerWidget {
       );
     });
     final isLoading = ref.watch(
-      signUpFormStateProvider.select((s) => s.isLoading),
+      registerFormStateProvider.select((s) => s.isLoading),
     );
     final usernameError = ref.watch(
-      signUpFormStateProvider.select((s) => s.usernameError),
+      registerFormStateProvider.select((s) => s.usernameError),
     );
     final passwordError = ref.watch(
-      signUpFormStateProvider.select((s) => s.passwordError),
+      registerFormStateProvider.select((s) => s.passwordError),
     );
     final confirmPasswordError = ref.watch(
-      signUpFormStateProvider.select((s) => s.confirmPasswordError),
+      registerFormStateProvider.select((s) => s.confirmPasswordError),
     );
     final usernameState = ref.watch(
-      signUpFormStateProvider.select((s) => s.usernameState),
+      registerFormStateProvider.select((s) => s.usernameState),
     );
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -85,7 +85,7 @@ class RegisterScreen extends HookConsumerWidget {
 
                 AuthTextField(
                   label: 'Username',
-                  onChanged: (value) => ref.read(signUpFormStateProvider.notifier).onUsernameChanged(value),
+                  onChanged: (value) => ref.read(registerFormStateProvider.notifier).onUsernameChanged(value),
                   forceErrorText: usernameError,
                   prefixIcon: Icons.person_outline,
                   borderSide: BorderSide(color: successColor, width: 1.5),
@@ -94,7 +94,7 @@ class RegisterScreen extends HookConsumerWidget {
                 const SizedBox(height: 14),
                 AuthTextField(
                   label: 'Password',
-                  onChanged: (value) => ref.read(signUpFormStateProvider.notifier).onPasswordChanged(value),
+                  onChanged: (value) => ref.read(registerFormStateProvider.notifier).onPasswordChanged(value),
                   forceErrorText: passwordError,
                   prefixIcon: Icons.lock_outline,
                   obscureText: obscurePassword.value,
@@ -114,7 +114,7 @@ class RegisterScreen extends HookConsumerWidget {
                 const SizedBox(height: 14),
                 AuthTextField(
                   label: 'Confirm Password',
-                  onChanged: (value) => ref.read(signUpFormStateProvider.notifier).onConfirmPasswordChanged(value),
+                  onChanged: (value) => ref.read(registerFormStateProvider.notifier).onConfirmPasswordChanged(value),
                   forceErrorText: confirmPasswordError,
                   prefixIcon: Icons.lock_outline,
                   obscureText: obscurePassword.value,

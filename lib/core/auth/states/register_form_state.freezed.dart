@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'sign_up_form_state.dart';
+part of 'register_form_state.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -12,20 +12,20 @@ part of 'sign_up_form_state.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$SignUpFormState {
+mixin _$RegisterFormState {
 
  String? get username; String? get password; String? get confirmPassword; UsernameState get usernameState; bool get isLoading; String? get usernameError; String? get passwordError; String? get confirmPasswordError; String? get generalError;
-/// Create a copy of SignUpFormState
+/// Create a copy of RegisterFormState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$SignUpFormStateCopyWith<SignUpFormState> get copyWith => _$SignUpFormStateCopyWithImpl<SignUpFormState>(this as SignUpFormState, _$identity);
+$RegisterFormStateCopyWith<RegisterFormState> get copyWith => _$RegisterFormStateCopyWithImpl<RegisterFormState>(this as RegisterFormState, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignUpFormState&&(identical(other.username, username) || other.username == username)&&(identical(other.password, password) || other.password == password)&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword)&&(identical(other.usernameState, usernameState) || other.usernameState == usernameState)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.usernameError, usernameError) || other.usernameError == usernameError)&&(identical(other.passwordError, passwordError) || other.passwordError == passwordError)&&(identical(other.confirmPasswordError, confirmPasswordError) || other.confirmPasswordError == confirmPasswordError)&&(identical(other.generalError, generalError) || other.generalError == generalError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegisterFormState&&(identical(other.username, username) || other.username == username)&&(identical(other.password, password) || other.password == password)&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword)&&(identical(other.usernameState, usernameState) || other.usernameState == usernameState)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.usernameError, usernameError) || other.usernameError == usernameError)&&(identical(other.passwordError, passwordError) || other.passwordError == passwordError)&&(identical(other.confirmPasswordError, confirmPasswordError) || other.confirmPasswordError == confirmPasswordError)&&(identical(other.generalError, generalError) || other.generalError == generalError));
 }
 
 
@@ -34,15 +34,15 @@ int get hashCode => Object.hash(runtimeType,username,password,confirmPassword,us
 
 @override
 String toString() {
-  return 'SignUpFormState(username: $username, password: $password, confirmPassword: $confirmPassword, usernameState: $usernameState, isLoading: $isLoading, usernameError: $usernameError, passwordError: $passwordError, confirmPasswordError: $confirmPasswordError, generalError: $generalError)';
+  return 'RegisterFormState(username: $username, password: $password, confirmPassword: $confirmPassword, usernameState: $usernameState, isLoading: $isLoading, usernameError: $usernameError, passwordError: $passwordError, confirmPasswordError: $confirmPasswordError, generalError: $generalError)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $SignUpFormStateCopyWith<$Res>  {
-  factory $SignUpFormStateCopyWith(SignUpFormState value, $Res Function(SignUpFormState) _then) = _$SignUpFormStateCopyWithImpl;
+abstract mixin class $RegisterFormStateCopyWith<$Res>  {
+  factory $RegisterFormStateCopyWith(RegisterFormState value, $Res Function(RegisterFormState) _then) = _$RegisterFormStateCopyWithImpl;
 @useResult
 $Res call({
  String? username, String? password, String? confirmPassword, UsernameState usernameState, bool isLoading, String? usernameError, String? passwordError, String? confirmPasswordError, String? generalError
@@ -53,14 +53,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$SignUpFormStateCopyWithImpl<$Res>
-    implements $SignUpFormStateCopyWith<$Res> {
-  _$SignUpFormStateCopyWithImpl(this._self, this._then);
+class _$RegisterFormStateCopyWithImpl<$Res>
+    implements $RegisterFormStateCopyWith<$Res> {
+  _$RegisterFormStateCopyWithImpl(this._self, this._then);
 
-  final SignUpFormState _self;
-  final $Res Function(SignUpFormState) _then;
+  final RegisterFormState _self;
+  final $Res Function(RegisterFormState) _then;
 
-/// Create a copy of SignUpFormState
+/// Create a copy of RegisterFormState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? username = freezed,Object? password = freezed,Object? confirmPassword = freezed,Object? usernameState = null,Object? isLoading = null,Object? usernameError = freezed,Object? passwordError = freezed,Object? confirmPasswordError = freezed,Object? generalError = freezed,}) {
   return _then(_self.copyWith(
@@ -80,8 +80,8 @@ as String?,
 }
 
 
-/// Adds pattern-matching-related methods to [SignUpFormState].
-extension SignUpFormStatePatterns on SignUpFormState {
+/// Adds pattern-matching-related methods to [RegisterFormState].
+extension RegisterFormStatePatterns on RegisterFormState {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -213,7 +213,7 @@ return $default(_that.username,_that.password,_that.confirmPassword,_that.userna
 /// @nodoc
 
 
-class _SignUpFormState implements SignUpFormState {
+class _SignUpFormState implements RegisterFormState {
   const _SignUpFormState({this.username, this.password, this.confirmPassword, this.usernameState = UsernameState.initial, this.isLoading = false, this.usernameError, this.passwordError, this.confirmPasswordError, this.generalError});
   
 
@@ -227,7 +227,7 @@ class _SignUpFormState implements SignUpFormState {
 @override final  String? confirmPasswordError;
 @override final  String? generalError;
 
-/// Create a copy of SignUpFormState
+/// Create a copy of RegisterFormState
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -246,14 +246,14 @@ int get hashCode => Object.hash(runtimeType,username,password,confirmPassword,us
 
 @override
 String toString() {
-  return 'SignUpFormState(username: $username, password: $password, confirmPassword: $confirmPassword, usernameState: $usernameState, isLoading: $isLoading, usernameError: $usernameError, passwordError: $passwordError, confirmPasswordError: $confirmPasswordError, generalError: $generalError)';
+  return 'RegisterFormState(username: $username, password: $password, confirmPassword: $confirmPassword, usernameState: $usernameState, isLoading: $isLoading, usernameError: $usernameError, passwordError: $passwordError, confirmPasswordError: $confirmPasswordError, generalError: $generalError)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$SignUpFormStateCopyWith<$Res> implements $SignUpFormStateCopyWith<$Res> {
+abstract mixin class _$SignUpFormStateCopyWith<$Res> implements $RegisterFormStateCopyWith<$Res> {
   factory _$SignUpFormStateCopyWith(_SignUpFormState value, $Res Function(_SignUpFormState) _then) = __$SignUpFormStateCopyWithImpl;
 @override @useResult
 $Res call({
@@ -272,7 +272,7 @@ class __$SignUpFormStateCopyWithImpl<$Res>
   final _SignUpFormState _self;
   final $Res Function(_SignUpFormState) _then;
 
-/// Create a copy of SignUpFormState
+/// Create a copy of RegisterFormState
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? username = freezed,Object? password = freezed,Object? confirmPassword = freezed,Object? usernameState = null,Object? isLoading = null,Object? usernameError = freezed,Object? passwordError = freezed,Object? confirmPasswordError = freezed,Object? generalError = freezed,}) {
   return _then(_SignUpFormState(
