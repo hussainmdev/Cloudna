@@ -42,7 +42,7 @@ final class LoginFormStateNotifierProvider
 }
 
 String _$loginFormStateNotifierHash() =>
-    r'fd61c721c014c393f5001c831d957a92b2089320';
+    r'06d67b06d4c444ca8c53ce233821c63453a7bafb';
 
 abstract class _$LoginFormStateNotifier extends $Notifier<LoginFormState> {
   LoginFormState build();

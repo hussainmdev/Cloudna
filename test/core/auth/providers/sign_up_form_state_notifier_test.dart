@@ -52,38 +52,31 @@ void main() {
       final container = createContainer();
       final notifier = container.read(signUpFormStateProvider.notifier);
 
-      notifier.onEmailChanged('invalid-email');
       notifier.onPasswordChanged('123');
       notifier.onUsernameChanged('ab');
       notifier.onConfirmPasswordChanged('1234');
 
       final state = container.read(signUpFormStateProvider);
       final expectedState = const SignUpFormState(
-        email: 'invalid-email',
-        emailError: ValidatorMessages.invalidEmail,
+        username: 'ab',
         password: '123',
         passwordError: ValidatorMessages.invalidPassword,
         confirmPassword: '1234',
         confirmPasswordError: ValidatorMessages.passwordMismatch,
-        username: 'ab',
         usernameError: ValidatorMessages.invalidUsername,
-        isLoading: false,
-        generalError: null,
       );
       expect(state, expectedState);
     });
     test('submit with invalid input should not call signUp', () async {
       final container = createContainer();
       when(
-        () => mockAuthService.signUpWithEmail(
-          email: any(named: 'email'),
+        () => mockAuthService.register(
           password: any(named: 'password'),
-          username: any(named: 'username'),
+          username: any(named: 'username'), publicKeyBase64: '',
         ),
       ).thenAnswer((_) async => Success(null));
       final notifier = container.read(signUpFormStateProvider.notifier);
 
-      notifier.onEmailChanged('invalid-email');
       notifier.onPasswordChanged('123');
       notifier.onUsernameChanged('ab');
       notifier.onConfirmPasswordChanged('1234');
@@ -91,10 +84,9 @@ void main() {
       notifier.submit();
 
       verifyNever(
-        () => mockAuthService.signUpWithEmail(
-          email: any(named: 'email'),
+        () => mockAuthService.register(
           password: any(named: 'password'),
-          username: any(named: 'username'),
+          username: any(named: 'username'), publicKeyBase64: '',
         ),
       );
     });
@@ -106,14 +98,14 @@ void main() {
         final container = createContainer();
         container.listen(signUpFormStateProvider, (_, _) {});
         when(
-          () => mockAuthService.signInWithEmail(
-            email: any(named: 'email'),
+          () => mockAuthService.register(
+            username: any(named: 'username'),
             password: any(named: 'password'),
+            publicKeyBase64: '',
           ),
         ).thenAnswer((_) async => Success(null));
         final notifier = container.read(signUpFormStateProvider.notifier);
 
-        notifier.onEmailChanged('test@example.com');
         notifier.onPasswordChanged('validPassword123');
         notifier.onUsernameChanged('validUsername');
         notifier.onConfirmPasswordChanged('validPassword123');
@@ -122,17 +114,10 @@ void main() {
 
         final state = container.read(signUpFormStateProvider);
         final expectedState = const SignUpFormState(
-          email: 'test@example.com',
-          emailError: null,
-          password: 'validPassword123',
-          passwordError: null,
-          confirmPassword: 'validPassword123',
-          confirmPasswordError: null,
           username: 'validUsername',
           usernameState: UsernameState.available,
-          usernameError: null,
-          isLoading: false,
-          generalError: null,
+          password: 'validPassword123',
+          confirmPassword: 'validPassword123',
         );
         expect(state, expectedState);
       });
@@ -142,10 +127,10 @@ void main() {
         final container = createContainer();
         container.listen(signUpFormStateProvider, (_, _) {});
         when(
-          () => mockAuthService.signUpWithEmail(
-            email: any(named: 'email'),
-            password: any(named: 'password'),
+          () => mockAuthService.register(
             username: any(named: 'username'),
+
+            password: any(named: 'password'), publicKeyBase64: '',
           ),
         ).thenAnswer((_) async {
           Future.delayed(const Duration(seconds: 1));
@@ -153,7 +138,6 @@ void main() {
         });
         final notifier = container.read(signUpFormStateProvider.notifier);
 
-        notifier.onEmailChanged('test@example.com');
         notifier.onPasswordChanged('validPassword123');
         notifier.onUsernameChanged('validUsername');
         notifier.onConfirmPasswordChanged('validPassword123');
@@ -170,15 +154,13 @@ void main() {
       fakeAsync((async) {
         final container = createContainer();
         when(
-          () => mockAuthService.signUpWithEmail(
-            email: any(named: 'email'),
+          () => mockAuthService.register(
             password: any(named: 'password'),
-            username: any(named: 'username'),
+            username: any(named: 'username'), publicKeyBase64: '',
           ),
         ).thenAnswer((_) async => Success(null));
         final notifier = container.read(signUpFormStateProvider.notifier);
 
-        notifier.onEmailChanged('test@example.com');
         notifier.onPasswordChanged('password123');
         notifier.onUsernameChanged('testuser');
         notifier.onConfirmPasswordChanged('password123');
@@ -186,10 +168,10 @@ void main() {
 
         notifier.submit();
         verify(
-          () => mockAuthService.signUpWithEmail(
-            email: 'test@example.com',
-            password: 'password123',
+          () => mockAuthService.register(
             username: 'testuser',
+            password: 'password123',
+            publicKeyBase64: '',
           ),
         );
       });
@@ -198,15 +180,14 @@ void main() {
       fakeAsync((async) async{
         final container = createContainer();
         when(
-          () => mockAuthService.signUpWithEmail(
-            email: any(named: 'email'),
-            password: any(named: 'password'),
+          () => mockAuthService.register(
             username: any(named: 'username'),
+            password: any(named: 'password'),
+            publicKeyBase64: any(named: 'publicKeyBase64'),
           ),
         ).thenAnswer((_) async => Failure('Sign up failed'));
         final notifier = container.read(signUpFormStateProvider.notifier);
 
-        notifier.onEmailChanged('test@example.com');
         notifier.onPasswordChanged('password123');
         notifier.onUsernameChanged('testuser');
         notifier.onConfirmPasswordChanged('password123');
@@ -224,14 +205,13 @@ void main() {
     fakeAsync((async) {
       final container = createContainer();
       when(
-        () => mockAuthService.signUpWithEmail(
-          email: any(named: 'email'),
+        () => mockAuthService.register(
           password: any(named: 'password'),
           username: any(named: 'username'),
+          publicKeyBase64: any(named: 'publicKeyBase64'),
         ),
       ).thenAnswer((_) async => Success(null));
       final notifier = container.read(signUpFormStateProvider.notifier);
-      notifier.onEmailChanged('test@example.com');
       notifier.onPasswordChanged('password123');
       notifier.onUsernameChanged('testuser');
       notifier.onConfirmPasswordChanged('password123');
@@ -257,10 +237,10 @@ void main() {
       expect(state.usernameState, UsernameState.error);
       expect(state.usernameError, ValidatorMessages.unexpectedError);
       verifyNever(
-        () => mockAuthService.signUpWithEmail(
-          email: any(named: 'email'),
-          password: any(named: 'password'),
+        () => mockAuthService.register(
           username: any(named: 'username'),
+          password: any(named: 'password'),
+          publicKeyBase64: any(named: 'publicKeyBase64'),
         ),
       );
       // Simulate username state as available
@@ -270,10 +250,9 @@ void main() {
       expect(state.usernameState, UsernameState.available);
       expect(state.usernameError, null);
       verify(
-        () => mockAuthService.signUpWithEmail(
-          email: 'test@example.com',
+        () => mockAuthService.register(
           password: 'password123',
-          username: 'testuser',
+          username: 'testuser', publicKeyBase64: '',
         ),
       );
     });

@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:cloudna/core/auth/providers/username_state_notifier.dart';
 import 'package:cloudna/core/services/users_service.dart';

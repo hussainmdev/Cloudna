@@ -13,9 +13,9 @@ class LoginFormStateNotifier extends _$LoginFormStateNotifier {
     return LoginFormState();
   }
 
-  void onEmailChanged(String? email) {
-    final emailError = Validator.validateEmail(email);
-    state = state.copyWith(email: email, emailError: emailError);
+  void onUsernameChanged(String? username) {
+    final usernameError = Validator.validateUsername(username);
+    state = state.copyWith(username: username, usernameError: usernameError);
   }
 
   void onPasswordChanged(String? password) {
@@ -24,10 +24,10 @@ class LoginFormStateNotifier extends _$LoginFormStateNotifier {
   }
 
   bool get isFormValid {
-    final emailError = Validator.validateEmail(state.email);
+    final usernameError = Validator.validateUsername(state.username);
     final passwordError = Validator.validatePassword(state.password);
-    state = state.copyWith(emailError: emailError, passwordError: passwordError);
-    return emailError == null && passwordError == null;
+    state = state.copyWith(usernameError: usernameError, passwordError: passwordError);
+    return usernameError == null && passwordError == null;
   }
 
   Future<void> submit() async {
@@ -36,8 +36,8 @@ class LoginFormStateNotifier extends _$LoginFormStateNotifier {
     }
     state = state.copyWith(isLoading: true, generalError: null);
     final repo = ref.read(supabaseAuthServiceProvider);
-    final result = await repo.signInWithEmail(
-      email: state.email!,
+    final result = await repo.logIn(
+      username: state.username!,
       password: state.password!,
     );
     switch (result) {

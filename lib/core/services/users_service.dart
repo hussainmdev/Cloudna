@@ -1,5 +1,5 @@
-import 'package:cloudna/core/auth/providers/supabase_client_provider.dart';
 import 'package:cloudna/core/constants/supabase_tables.dart';
+import 'package:cloudna/core/providers/supabase_client_provider.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';

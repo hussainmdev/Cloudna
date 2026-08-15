@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LoginFormState {
 
- String? get email; String? get password; bool get isLoading; String? get emailError; String? get passwordError; String? get generalError;
+ String? get username; String? get password; bool get isLoading; String? get usernameError; String? get passwordError; String? get generalError;
 /// Create a copy of LoginFormState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $LoginFormStateCopyWith<LoginFormState> get copyWith => _$LoginFormStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginFormState&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.emailError, emailError) || other.emailError == emailError)&&(identical(other.passwordError, passwordError) || other.passwordError == passwordError)&&(identical(other.generalError, generalError) || other.generalError == generalError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginFormState&&(identical(other.username, username) || other.username == username)&&(identical(other.password, password) || other.password == password)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.usernameError, usernameError) || other.usernameError == usernameError)&&(identical(other.passwordError, passwordError) || other.passwordError == passwordError)&&(identical(other.generalError, generalError) || other.generalError == generalError));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,email,password,isLoading,emailError,passwordError,generalError);
+int get hashCode => Object.hash(runtimeType,username,password,isLoading,usernameError,passwordError,generalError);
 
 @override
 String toString() {
-  return 'LoginFormState(email: $email, password: $password, isLoading: $isLoading, emailError: $emailError, passwordError: $passwordError, generalError: $generalError)';
+  return 'LoginFormState(username: $username, password: $password, isLoading: $isLoading, usernameError: $usernameError, passwordError: $passwordError, generalError: $generalError)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $LoginFormStateCopyWith<$Res>  {
   factory $LoginFormStateCopyWith(LoginFormState value, $Res Function(LoginFormState) _then) = _$LoginFormStateCopyWithImpl;
 @useResult
 $Res call({
- String? email, String? password, bool isLoading, String? emailError, String? passwordError, String? generalError
+ String? username, String? password, bool isLoading, String? usernameError, String? passwordError, String? generalError
 });
 
 
@@ -62,12 +62,12 @@ class _$LoginFormStateCopyWithImpl<$Res>
 
 /// Create a copy of LoginFormState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? email = freezed,Object? password = freezed,Object? isLoading = null,Object? emailError = freezed,Object? passwordError = freezed,Object? generalError = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? username = freezed,Object? password = freezed,Object? isLoading = null,Object? usernameError = freezed,Object? passwordError = freezed,Object? generalError = freezed,}) {
   return _then(_self.copyWith(
-email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String?,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,emailError: freezed == emailError ? _self.emailError : emailError // ignore: cast_nullable_to_non_nullable
+as bool,usernameError: freezed == usernameError ? _self.usernameError : usernameError // ignore: cast_nullable_to_non_nullable
 as String?,passwordError: freezed == passwordError ? _self.passwordError : passwordError // ignore: cast_nullable_to_non_nullable
 as String?,generalError: freezed == generalError ? _self.generalError : generalError // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -155,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? email,  String? password,  bool isLoading,  String? emailError,  String? passwordError,  String? generalError)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? username,  String? password,  bool isLoading,  String? usernameError,  String? passwordError,  String? generalError)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoginFormState() when $default != null:
-return $default(_that.email,_that.password,_that.isLoading,_that.emailError,_that.passwordError,_that.generalError);case _:
+return $default(_that.username,_that.password,_that.isLoading,_that.usernameError,_that.passwordError,_that.generalError);case _:
   return orElse();
 
 }
@@ -176,10 +176,10 @@ return $default(_that.email,_that.password,_that.isLoading,_that.emailError,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? email,  String? password,  bool isLoading,  String? emailError,  String? passwordError,  String? generalError)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? username,  String? password,  bool isLoading,  String? usernameError,  String? passwordError,  String? generalError)  $default,) {final _that = this;
 switch (_that) {
 case _LoginFormState():
-return $default(_that.email,_that.password,_that.isLoading,_that.emailError,_that.passwordError,_that.generalError);case _:
+return $default(_that.username,_that.password,_that.isLoading,_that.usernameError,_that.passwordError,_that.generalError);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +196,10 @@ return $default(_that.email,_that.password,_that.isLoading,_that.emailError,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? email,  String? password,  bool isLoading,  String? emailError,  String? passwordError,  String? generalError)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? username,  String? password,  bool isLoading,  String? usernameError,  String? passwordError,  String? generalError)?  $default,) {final _that = this;
 switch (_that) {
 case _LoginFormState() when $default != null:
-return $default(_that.email,_that.password,_that.isLoading,_that.emailError,_that.passwordError,_that.generalError);case _:
+return $default(_that.username,_that.password,_that.isLoading,_that.usernameError,_that.passwordError,_that.generalError);case _:
   return null;
 
 }
@@ -211,13 +211,13 @@ return $default(_that.email,_that.password,_that.isLoading,_that.emailError,_tha
 
 
 class _LoginFormState extends LoginFormState {
-  const _LoginFormState({this.email, this.password, this.isLoading = false, this.emailError, this.passwordError, this.generalError}): super._();
+  const _LoginFormState({this.username, this.password, this.isLoading = false, this.usernameError, this.passwordError, this.generalError}): super._();
   
 
-@override final  String? email;
+@override final  String? username;
 @override final  String? password;
 @override@JsonKey() final  bool isLoading;
-@override final  String? emailError;
+@override final  String? usernameError;
 @override final  String? passwordError;
 @override final  String? generalError;
 
@@ -231,16 +231,16 @@ _$LoginFormStateCopyWith<_LoginFormState> get copyWith => __$LoginFormStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginFormState&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.emailError, emailError) || other.emailError == emailError)&&(identical(other.passwordError, passwordError) || other.passwordError == passwordError)&&(identical(other.generalError, generalError) || other.generalError == generalError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginFormState&&(identical(other.username, username) || other.username == username)&&(identical(other.password, password) || other.password == password)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.usernameError, usernameError) || other.usernameError == usernameError)&&(identical(other.passwordError, passwordError) || other.passwordError == passwordError)&&(identical(other.generalError, generalError) || other.generalError == generalError));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,email,password,isLoading,emailError,passwordError,generalError);
+int get hashCode => Object.hash(runtimeType,username,password,isLoading,usernameError,passwordError,generalError);
 
 @override
 String toString() {
-  return 'LoginFormState(email: $email, password: $password, isLoading: $isLoading, emailError: $emailError, passwordError: $passwordError, generalError: $generalError)';
+  return 'LoginFormState(username: $username, password: $password, isLoading: $isLoading, usernameError: $usernameError, passwordError: $passwordError, generalError: $generalError)';
 }
 
 
@@ -251,7 +251,7 @@ abstract mixin class _$LoginFormStateCopyWith<$Res> implements $LoginFormStateCo
   factory _$LoginFormStateCopyWith(_LoginFormState value, $Res Function(_LoginFormState) _then) = __$LoginFormStateCopyWithImpl;
 @override @useResult
 $Res call({
- String? email, String? password, bool isLoading, String? emailError, String? passwordError, String? generalError
+ String? username, String? password, bool isLoading, String? usernameError, String? passwordError, String? generalError
 });
 
 
@@ -268,12 +268,12 @@ class __$LoginFormStateCopyWithImpl<$Res>
 
 /// Create a copy of LoginFormState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? email = freezed,Object? password = freezed,Object? isLoading = null,Object? emailError = freezed,Object? passwordError = freezed,Object? generalError = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? username = freezed,Object? password = freezed,Object? isLoading = null,Object? usernameError = freezed,Object? passwordError = freezed,Object? generalError = freezed,}) {
   return _then(_LoginFormState(
-email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String?,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,emailError: freezed == emailError ? _self.emailError : emailError // ignore: cast_nullable_to_non_nullable
+as bool,usernameError: freezed == usernameError ? _self.usernameError : usernameError // ignore: cast_nullable_to_non_nullable
 as String?,passwordError: freezed == passwordError ? _self.passwordError : passwordError // ignore: cast_nullable_to_non_nullable
 as String?,generalError: freezed == generalError ? _self.generalError : generalError // ignore: cast_nullable_to_non_nullable
 as String?,

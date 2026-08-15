@@ -6,10 +6,10 @@ part 'login_form_state.freezed.dart';
 abstract class LoginFormState with _$LoginFormState {
   const LoginFormState._();
   const factory LoginFormState({
-    String? email,
+    String? username,
     String? password,
     @Default(false) bool isLoading,
-    String? emailError,
+    String? usernameError,
     String? passwordError,
     String? generalError,
   }) = _LoginFormState;

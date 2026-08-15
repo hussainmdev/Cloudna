@@ -20,7 +20,7 @@ final class SignUpFormStateNotifierProvider
         argument: null,
         retry: null,
         name: r'signUpFormStateProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -42,7 +42,7 @@ final class SignUpFormStateNotifierProvider
 }
 
 String _$signUpFormStateNotifierHash() =>
-    r'a252b5eba44bc295e39291546c85eb5c440ea18a';
+    r'0f940c54f2df04fd64de9da66e6232761bc32be5';
 
 abstract class _$SignUpFormStateNotifier extends $Notifier<SignUpFormState> {
   SignUpFormState build();

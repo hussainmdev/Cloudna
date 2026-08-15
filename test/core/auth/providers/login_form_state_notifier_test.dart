@@ -32,17 +32,15 @@ void main() {
       final container = createContainer();
       final notifier = container.read(loginFormStateProvider.notifier);
 
-      notifier.onEmailChanged('invalid-email');
+      notifier.onUsernameChanged('invalid@username');
       notifier.onPasswordChanged('123');
 
       final state = container.read(loginFormStateProvider);
       final expectedState = const LoginFormState(
-        email: 'invalid-email',
-        emailError: ValidatorMessages.invalidEmail,
+        username: 'invalid@username',
+        usernameError: ValidatorMessages.invalidUsername,
         password: '123',
         passwordError: ValidatorMessages.invalidPassword,
-        isLoading: false,
-        generalError: null,
       );
       expect(state, expectedState);
     });
@@ -50,14 +48,14 @@ void main() {
       final container = createContainer();
       final notifier = container.read(loginFormStateProvider.notifier);
 
-      notifier.onEmailChanged('invalid-email');
+      notifier.onUsernameChanged('invalid@username');
       notifier.onPasswordChanged('123');
 
       await notifier.submit();
 
       verifyNever(
-        () => mockSupabaseAuthService.signInWithEmail(
-          email: any(named: 'email'),
+        () => mockSupabaseAuthService.logIn(
+          username: any(named: 'username'),
           password: any(named: 'password'),
         ),
       );
@@ -69,17 +67,13 @@ void main() {
       final container = createContainer();
       final notifier = container.read(loginFormStateProvider.notifier);
 
-      notifier.onEmailChanged('valid-email@example.com');
+      notifier.onUsernameChanged('valid_username');
       notifier.onPasswordChanged('valid-password');
 
       final state = container.read(loginFormStateProvider);
       final expectedState = const LoginFormState(
-        email: 'valid-email@example.com',
-        emailError: null,
+        username: 'valid_username',
         password: 'valid-password',
-        passwordError: null,
-        isLoading: false,
-        generalError: null,
       );
       expect(state, expectedState);
     });
@@ -87,12 +81,12 @@ void main() {
       final container = createContainer();
       final notifier = container.read(loginFormStateProvider.notifier);
 
-      notifier.onEmailChanged('valid-email@example.com');
+      notifier.onUsernameChanged('valid_username');
       notifier.onPasswordChanged('valid-password');
 
       when(
-        () => mockSupabaseAuthService.signInWithEmail(
-          email: 'valid-email@example.com',
+        () => mockSupabaseAuthService.logIn(
+          username: 'valid_username',
           password: 'valid-password',
         ),
       ).thenAnswer((_) => Future.value(Success(null)));
@@ -100,8 +94,8 @@ void main() {
       await notifier.submit();
 
       verify(
-        () => mockSupabaseAuthService.signInWithEmail(
-          email: 'valid-email@example.com',
+        () => mockSupabaseAuthService.logIn(
+          username: 'valid_username',
           password: 'valid-password',
         ),
       );
@@ -112,13 +106,13 @@ void main() {
       final completer = Completer<Result<void, Object>>();
 
       when(
-        () => mockSupabaseAuthService.signInWithEmail(
-          email: 'valid-email@example.com',
+        () => mockSupabaseAuthService.logIn(
+          username: 'valid_username',
           password: 'valid-password',
         ),
       ).thenAnswer((_) => completer.future);
 
-      notifier.onEmailChanged('valid-email@example.com');
+      notifier.onUsernameChanged('valid_username');
       notifier.onPasswordChanged('valid-password');
       final submitFuture = notifier.submit();
       var state = container.read(loginFormStateProvider);
@@ -133,11 +127,11 @@ void main() {
       () async {
         final container = createContainer();
         final notifier = container.read(loginFormStateProvider.notifier);
-        notifier.onEmailChanged('valid-email@example.com');
+        notifier.onUsernameChanged('valid_username');
         notifier.onPasswordChanged('valid-password');
         when(
-          () => mockSupabaseAuthService.signInWithEmail(
-            email: 'valid-email@example.com',
+          () => mockSupabaseAuthService.logIn(
+            username: 'valid_username',
             password: 'valid-password',
           ),
         ).thenAnswer(

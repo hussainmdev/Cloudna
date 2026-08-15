@@ -9,6 +9,7 @@ abstract class AppUser with _$AppUser {
     required String id,
     required String email,
     required String name,
+    required String username,
     required String bio,
     required String avatarUrl,
   }) = _AppUser;
@@ -18,6 +19,7 @@ abstract class AppUser with _$AppUser {
       id: user.id,
       email: user.email ?? '',
       name: user.userMetadata?['name'] ?? '',
+      username: user.userMetadata?['username'] ?? '',
       bio: user.userMetadata?['bio'] ?? '',
       avatarUrl: user.userMetadata?['avatar_url'] ?? '',
     );
