@@ -3,6 +3,7 @@ import 'package:cloudna/core/auth/providers/username_state_notifier.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
 import 'package:cloudna/core/auth/states/register_form_state.dart';
 import 'package:cloudna/core/constants/validator_messages.dart';
+import 'package:cloudna/core/providers/crypto_state_provider.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -80,11 +81,21 @@ class RegisterFormStateNotifier extends _$RegisterFormStateNotifier {
       return;
     }
     state = state.copyWith(isLoading: true, generalError: null);
+    final publicKeyBase64 = await ref
+        .read(cryptoStateProvider.notifier)
+        .getPublicKeyBase64;
+    if (publicKeyBase64 == null) {
+      state = state.copyWith(
+        isLoading: false,
+        generalError: ValidatorMessages.unexpectedError,
+      );
+      return;
+    }
     final service = ref.read(supabaseAuthServiceProvider);
     final result = await service.register(
       password: state.password!,
       username: state.username!,
-      publicKeyBase64: '',
+      publicKeyBase64: publicKeyBase64,
     );
     switch (result) {
       case Success _:

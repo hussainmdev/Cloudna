@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cloudna/core/services/identity_key_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/states/crypto_state.dart';
@@ -18,8 +20,9 @@ class CryptoStateNotifier extends _$CryptoStateNotifier {
   }
 
   Future<void> recoverKeyPairFromMnemonic(String mnemonicSentence) async {
-    final mnemonicResult =
-        _identityKeyService.generateMnemonicFromSentence(mnemonicSentence);
+    final mnemonicResult = _identityKeyService.generateMnemonicFromSentence(
+      mnemonicSentence,
+    );
     if (mnemonicResult is Failure) {
       state = AsyncError((mnemonicResult as Failure).error, StackTrace.current);
       return;
@@ -41,6 +44,16 @@ class CryptoStateNotifier extends _$CryptoStateNotifier {
     });
   }
 
+  Future<String?> get getPublicKeyBase64 async {
+    if (state.value == null) await generateAndStoreKeyPair();
+    final publicKey = await state.value?.keyPair?.extractPublicKey();
+    if (publicKey == null) {
+      return null;
+    }
+    return base64Encode(publicKey.bytes);
+  }
+
+  // used in auth state provider test
   void setKeyPair(SimpleKeyPair keyPair) {
     state = AsyncData(CryptoState(keyPair: keyPair));
   }

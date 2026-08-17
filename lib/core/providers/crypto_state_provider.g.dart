@@ -34,7 +34,7 @@ final class CryptoStateNotifierProvider
 }
 
 String _$cryptoStateNotifierHash() =>
-    r'e79cd89d05909f38b7c052ccd06ef05f4aa8adc3';
+    r'7875e6dad0cc01ca18fbd43dba216c62f8faffc5';
 
 abstract class _$CryptoStateNotifier extends $AsyncNotifier<CryptoState> {
   FutureOr<CryptoState> build();

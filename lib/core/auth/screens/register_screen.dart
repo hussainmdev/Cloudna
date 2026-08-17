@@ -11,20 +11,20 @@ class RegisterScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(registerFormStateProvider.select((state) => state.generalError), (
-      previous,
-      current,
-    ) {
-      if (current == null) return;
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(current),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
-      );
-    });
+    ref.listen(
+      registerFormStateProvider.select((state) => state.generalError),
+      (previous, current) {
+        if (current == null) return;
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).clearSnackBars();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(current),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+      },
+    );
     final isLoading = ref.watch(
       registerFormStateProvider.select((s) => s.isLoading),
     );
@@ -50,13 +50,13 @@ class RegisterScreen extends HookConsumerWidget {
       UsernameState.available => Icon(Icons.check_circle, color: successColor),
       UsernameState.unavailable => Icon(Icons.error, color: colorScheme.error),
       UsernameState.checking => SizedBox(
-          width: 20,
-          height: 20,
-          child: CircularProgressIndicator(
-            strokeWidth: 2.0,
-            color: colorScheme.primary,
-          ),
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(
+          strokeWidth: 2.0,
+          color: colorScheme.primary,
         ),
+      ),
       UsernameState.error => Icon(Icons.error, color: colorScheme.error),
       _ => null,
     };
@@ -85,7 +85,9 @@ class RegisterScreen extends HookConsumerWidget {
 
                 AuthTextField(
                   label: 'Username',
-                  onChanged: (value) => ref.read(registerFormStateProvider.notifier).onUsernameChanged(value),
+                  onChanged: (value) => ref
+                      .read(registerFormStateProvider.notifier)
+                      .onUsernameChanged(value),
                   forceErrorText: usernameError,
                   prefixIcon: Icons.person_outline,
                   borderSide: BorderSide(color: successColor, width: 1.5),
@@ -94,7 +96,9 @@ class RegisterScreen extends HookConsumerWidget {
                 const SizedBox(height: 14),
                 AuthTextField(
                   label: 'Password',
-                  onChanged: (value) => ref.read(registerFormStateProvider.notifier).onPasswordChanged(value),
+                  onChanged: (value) => ref
+                      .read(registerFormStateProvider.notifier)
+                      .onPasswordChanged(value),
                   forceErrorText: passwordError,
                   prefixIcon: Icons.lock_outline,
                   obscureText: obscurePassword.value,
@@ -114,7 +118,9 @@ class RegisterScreen extends HookConsumerWidget {
                 const SizedBox(height: 14),
                 AuthTextField(
                   label: 'Confirm Password',
-                  onChanged: (value) => ref.read(registerFormStateProvider.notifier).onConfirmPasswordChanged(value),
+                  onChanged: (value) => ref
+                      .read(registerFormStateProvider.notifier)
+                      .onConfirmPasswordChanged(value),
                   forceErrorText: confirmPasswordError,
                   prefixIcon: Icons.lock_outline,
                   obscureText: obscurePassword.value,
