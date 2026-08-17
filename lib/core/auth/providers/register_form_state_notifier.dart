@@ -87,7 +87,7 @@ class RegisterFormStateNotifier extends _$RegisterFormStateNotifier {
     if (publicKeyBase64 == null) {
       state = state.copyWith(
         isLoading: false,
-        generalError: ValidatorMessages.unexpectedError,
+        generalError: 'error in key generation',
       );
       return;
     }

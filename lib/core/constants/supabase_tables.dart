@@ -1,6 +1,6 @@
 abstract class SupabaseTables {
-  static const String user = 'user';
-  static const String chat = 'chat';
-  static const String message = 'message';
-  static const String chatParticipant = 'chat_participant';
+  static const String users = 'users';
+  static const String chats = 'chats';
+  static const String messages = 'messages';
+  static const String chatParticipants = 'chat_participants';
 }

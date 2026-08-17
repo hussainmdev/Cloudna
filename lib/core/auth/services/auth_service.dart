@@ -97,6 +97,7 @@ class SupabaseAuthService implements AuthService {
           'public_key': publicKeyBase64,
         },
       );
+      print('called register');
       return Success(null);
     } catch (e) {
       AppLogger.error('Error occurred while registering', error: e);

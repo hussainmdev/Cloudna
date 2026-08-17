@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.cloudna"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // flutter_secure_storage requires it
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

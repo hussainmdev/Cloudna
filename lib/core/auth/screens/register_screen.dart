@@ -47,9 +47,18 @@ class RegisterScreen extends HookConsumerWidget {
     final successColor = colorScheme.secondary;
 
     final usernameStateIcon = switch (usernameState) {
-      UsernameState.available => Icon(Icons.check_circle, color: successColor),
-      UsernameState.unavailable => Icon(Icons.error, color: colorScheme.error),
+      UsernameState.available => Icon(
+        key: const Key('username_available_indicator'),
+        Icons.check_circle,
+        color: successColor,
+      ),
+      UsernameState.unavailable => Icon(
+        key: const Key('username_unavailable_indicator'),
+        Icons.error,
+        color: colorScheme.error,
+      ),
       UsernameState.checking => SizedBox(
+        key: const Key('username_checking_indicator'),
         width: 20,
         height: 20,
         child: CircularProgressIndicator(
@@ -57,7 +66,11 @@ class RegisterScreen extends HookConsumerWidget {
           color: colorScheme.primary,
         ),
       ),
-      UsernameState.error => Icon(Icons.error, color: colorScheme.error),
+      UsernameState.error => Icon(
+        key: Key('username_error_indicator'),
+        Icons.error,
+        color: colorScheme.error,
+      ),
       _ => null,
     };
     return Scaffold(
@@ -84,6 +97,7 @@ class RegisterScreen extends HookConsumerWidget {
                 const SizedBox(height: 28),
 
                 AuthTextField(
+                  key: const Key('register_username_field'),
                   label: 'Username',
                   onChanged: (value) => ref
                       .read(registerFormStateProvider.notifier)
@@ -95,6 +109,7 @@ class RegisterScreen extends HookConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 AuthTextField(
+                  key: const Key('register_password_field'),
                   label: 'Password',
                   onChanged: (value) => ref
                       .read(registerFormStateProvider.notifier)
@@ -117,6 +132,7 @@ class RegisterScreen extends HookConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 AuthTextField(
+                  key: const Key('register_confirm_password_field'),
                   label: 'Confirm Password',
                   onChanged: (value) => ref
                       .read(registerFormStateProvider.notifier)
@@ -139,27 +155,12 @@ class RegisterScreen extends HookConsumerWidget {
                 const SizedBox(height: 24),
 
                 PrimaryAuthButton(
-                  text: 'SIGN UP',
+                  key: const Key('register_button'),
+                  text: 'CREATE ACCOUNT',
                   onPressed: () {
-                    // Handled by Riverpod auth controller
+                    ref.read(registerFormStateProvider.notifier).submit();
                   },
                   isLoading: isLoading,
-                ),
-                const SizedBox(height: 12),
-
-                SecondaryAuthButton(
-                  text: 'Sign Up with Google',
-                  icon: Image.network(
-                    'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg',
-                    height: 20,
-                    width: 20,
-                    errorBuilder: (context, error, stackTrace) => Icon(
-                      Icons.g_mobiledata,
-                      color: colorScheme.error,
-                      size: 24,
-                    ),
-                  ),
-                  onPressed: () {},
                 ),
                 const SizedBox(height: 24),
 

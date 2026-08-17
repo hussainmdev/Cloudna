@@ -37,6 +37,7 @@ class CryptoStateNotifier extends _$CryptoStateNotifier {
 
   Future<void> generateAndStoreKeyPair() async {
     final mnemonic = _identityKeyService.generateMnemonic();
+    print(mnemonic);
     state = await AsyncValue.guard(() async {
       final newKeyPair = await _identityKeyService
           .generateAndStoreKeyPairFromMnemonic(mnemonic);
@@ -45,8 +46,10 @@ class CryptoStateNotifier extends _$CryptoStateNotifier {
   }
 
   Future<String?> get getPublicKeyBase64 async {
-    if (state.value == null) await generateAndStoreKeyPair();
+    print(state.value);
+    if (state.value?.hasKeyPair == false) await generateAndStoreKeyPair();
     final publicKey = await state.value?.keyPair?.extractPublicKey();
+    print(publicKey);
     if (publicKey == null) {
       return null;
     }

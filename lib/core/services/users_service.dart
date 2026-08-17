@@ -1,6 +1,7 @@
 import 'package:cloudna/core/constants/supabase_tables.dart';
 import 'package:cloudna/core/providers/supabase_client_provider.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
+import 'package:cloudna/core/utils/app_logger.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -17,9 +18,10 @@ class SupabaseUsersService implements UsersService {
   @override
   Future<Result<bool, Object>> isUsernameAvailable(String username) async{
     try{
-      final result = await supabaseClient.from(SupabaseTables.user).select().eq('username', username).maybeSingle();
+      final result = await supabaseClient.from('users').select().eq('username', username).maybeSingle();
       return Success(result == null);
     } catch (e){
+      AppLogger.error('error checking username', error: e);
       return Failure(e);
     }
   }

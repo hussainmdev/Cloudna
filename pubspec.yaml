@@ -49,10 +49,11 @@ dependencies:
   bip39_mnemonic: ^4.1.0
   flutter_secure_storage: ^11.0.0
   logger: ^2.7.0
-  sentry_flutter: ^8.14.2
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
