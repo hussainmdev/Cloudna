@@ -2,11 +2,8 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:bip39_mnemonic/bip39_mnemonic.dart';
-import 'package:cloudna/core/shared/utils/result.dart';
-import 'package:cloudna/core/utils/error_mapper.dart';
 import 'package:cryptography/cryptography.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:cloudna/core/utils/app_logger.dart';
 import 'package:cloudna/core/models/app_key_pair.dart';
 
 part 'identity_key_service.g.dart';
@@ -17,7 +14,7 @@ IIdentityKeyService identityKeyService(Ref ref) {
 }
 
 abstract class IIdentityKeyService {
-  Future<Result<AppKeyPair, Object>> generateKeyPairFromPhrase(String phrase);
+  Future<AppKeyPair> generateKeyPairFromPhrase(String phrase);
 
   String generateMnemonic();
 }
@@ -54,15 +51,7 @@ class IdentityKeyService implements IIdentityKeyService {
   }
 
   @override
-  Future<Result<AppKeyPair, Object>> generateKeyPairFromPhrase(
-    String phrase,
-  ) async {
-    try {
-      final keyPair = await Isolate.run(() => _deriveKeyPairWorker(phrase));
-      return Success(keyPair);
-    } catch (e) {
-      AppLogger.error('Error generating key pair from phrase', error: e);
-      return Failure(ErrorMapper.map(e));
-    }
+  Future<AppKeyPair> generateKeyPairFromPhrase(String phrase) async {
+    return await Isolate.run(() => _deriveKeyPairWorker(phrase));
   }
 }
