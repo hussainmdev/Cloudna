@@ -9,7 +9,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'keys_storage_service.g.dart';
 
 @riverpod
-KeysStorageService keysStorageService(Ref ref) {
+IKeysStorageService keysStorageService(Ref ref) {
   final secureStorage = const FlutterSecureStorage();
   final keysBox = ref.watch(keysBoxProvider);
   return KeysStorageService(secureStorage, keysBox);

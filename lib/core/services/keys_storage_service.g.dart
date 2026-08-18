@@ -15,11 +15,11 @@ final keysStorageServiceProvider = KeysStorageServiceProvider._();
 final class KeysStorageServiceProvider
     extends
         $FunctionalProvider<
-          KeysStorageService,
-          KeysStorageService,
-          KeysStorageService
+          IKeysStorageService,
+          IKeysStorageService,
+          IKeysStorageService
         >
-    with $Provider<KeysStorageService> {
+    with $Provider<IKeysStorageService> {
   KeysStorageServiceProvider._()
     : super(
         from: null,
@@ -36,23 +36,23 @@ final class KeysStorageServiceProvider
 
   @$internal
   @override
-  $ProviderElement<KeysStorageService> $createElement(
+  $ProviderElement<IKeysStorageService> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  KeysStorageService create(Ref ref) {
+  IKeysStorageService create(Ref ref) {
     return keysStorageService(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(KeysStorageService value) {
+  Override overrideWithValue(IKeysStorageService value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<KeysStorageService>(value),
+      providerOverride: $SyncValueProvider<IKeysStorageService>(value),
     );
   }
 }
 
 String _$keysStorageServiceHash() =>
-    r'e48b0c5b5bc1d3d362d68690de01bc679651285a';
+    r'4ddf47e9cf68af8601ad8ce8b982874bd0fa60eb';

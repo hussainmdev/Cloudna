@@ -15,11 +15,11 @@ final identityKeyServiceProvider = IdentityKeyServiceProvider._();
 final class IdentityKeyServiceProvider
     extends
         $FunctionalProvider<
-          IdentityKeyService,
-          IdentityKeyService,
-          IdentityKeyService
+          IIdentityKeyService,
+          IIdentityKeyService,
+          IIdentityKeyService
         >
-    with $Provider<IdentityKeyService> {
+    with $Provider<IIdentityKeyService> {
   IdentityKeyServiceProvider._()
     : super(
         from: null,
@@ -36,23 +36,23 @@ final class IdentityKeyServiceProvider
 
   @$internal
   @override
-  $ProviderElement<IdentityKeyService> $createElement(
+  $ProviderElement<IIdentityKeyService> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  IdentityKeyService create(Ref ref) {
+  IIdentityKeyService create(Ref ref) {
     return identityKeyService(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(IdentityKeyService value) {
+  Override overrideWithValue(IIdentityKeyService value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<IdentityKeyService>(value),
+      providerOverride: $SyncValueProvider<IIdentityKeyService>(value),
     );
   }
 }
 
 String _$identityKeyServiceHash() =>
-    r'b63824fb2ee2762d4465b8a97ca7117770478cd8';
+    r'2a80bb93522ac4bd6cac6be1dede8e8e44bdedcc';
