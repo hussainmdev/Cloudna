@@ -16,7 +16,7 @@ IIdentityKeyService identityKeyService(Ref ref) {
 abstract class IIdentityKeyService {
   Future<AppKeyPair> generateKeyPairFromPhrase(String phrase);
 
-  String generateMnemonic();
+  String generatePhrase();
 }
 
 class IdentityKeyService implements IIdentityKeyService {
@@ -24,7 +24,7 @@ class IdentityKeyService implements IIdentityKeyService {
   final X25519 _algorithm;
 
   @override
-  String generateMnemonic() {
+  String generatePhrase() {
     return Mnemonic.generate(
       Language.english,
       length: MnemonicLength.words12,

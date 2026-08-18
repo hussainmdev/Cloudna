@@ -23,6 +23,7 @@ abstract class IKeysStorageService {
 
   String? getPublicKey();
 
+
   Future<void> clearAll();
 }
 
