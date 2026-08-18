@@ -81,6 +81,7 @@ class RegisterFormStateNotifier extends _$RegisterFormStateNotifier {
       return;
     }
     state = state.copyWith(isLoading: true, generalError: null);
+    print(state.isLoading);
     final publicKeyBase64 = await ref
         .read(cryptoStateProvider.notifier)
         .getPublicKeyBase64;

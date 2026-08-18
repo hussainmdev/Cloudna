@@ -47,7 +47,7 @@ class CryptoStateNotifier extends _$CryptoStateNotifier {
 
   Future<String?> get getPublicKeyBase64 async {
     print(state.value);
-    if (state.value?.hasKeyPair == false) await generateAndStoreKeyPair();
+    await generateAndStoreKeyPair();
     final publicKey = await state.value?.keyPair?.extractPublicKey();
     print(publicKey);
     if (publicKey == null) {

@@ -1,11 +1,14 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:bip39_mnemonic/bip39_mnemonic.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
+import 'package:cloudna/core/utils/error_mapper.dart';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:cloudna/core/utils/app_logger.dart';
+import 'package:cloudna/core/models/app_key_pair.dart';
 
 part 'identity_key_service.g.dart';
 
@@ -22,49 +25,48 @@ class IdentityKeyService {
   final FlutterSecureStorage _storage;
   static const String _storageKey = 'cloudna_identity_key_pair_seed';
 
-  Mnemonic generateMnemonic() {
-    return Mnemonic.generate(Language.english, length: MnemonicLength.words12);
+  String generateMnemonic() {
+    return Mnemonic.generate(Language.english, length: MnemonicLength.words12).sentence;
   }
 
-  Result<Mnemonic, Object> generateMnemonicFromSentence(String words) {
+  Mnemonic _generateMnemonicFromPhrase(String words) {
     final cleanWords = words.trim().replaceAll(RegExp(r'\s+'), ' ');
     try {
       final mnemonic = Mnemonic.fromSentence(cleanWords, Language.english);
-      return Success(mnemonic);
+      return mnemonic;
     } catch (e) {
       AppLogger.error('Error generating mnemonic from sentence', error: e);
-      return Failure(e);
+      rethrow;
     }
   }
 
-  Future<SimpleKeyPair> generateAndStoreKeyPairFromMnemonic(
-    Mnemonic mnemonic,
+  Future<Result<AppKeyPair, Object>> generateKeyPairFromPhrase(
+    String phrase,
   ) async {
-    final seed512 = mnemonic.seed;
-    final seed256 = seed512.sublist(0, 32);
-    final keyPair = await _algorithm.newKeyPairFromSeed(seed256);
-    await _storage.write(key: _storageKey, value: base64Encode(seed256));
-    return keyPair;
+    try{
+      final mnemonic = _generateMnemonicFromPhrase(phrase);
+      final seed512 = mnemonic.seed;
+      final seed256 = seed512.sublist(0, 32);
+      final keyPair = await _algorithm.newKeyPairFromSeed(seed256);
+      final publicKey = Uint8List.fromList((await keyPair.extractPublicKey()).bytes);
+      final privateKey = Uint8List.fromList(await keyPair.extractPrivateKeyBytes());
+      return Success(AppKeyPair(publicKey: publicKey, privateKey: privateKey));
+    } catch (e) {
+      AppLogger.error('Error generating key pair from phrase', error: e);
+      return Failure(ErrorMapper.map(e));
+    }
   }
 
-  Future<SimpleKeyPair?> getStoredKeyPair() async {
+  Future<AppKeyPair?> exportStoredKeyPair() async {
     final seedBase64 = await _storage.read(key: _storageKey);
     if (seedBase64 == null || seedBase64.isEmpty) {
       return null;
     }
     final seed = base64Decode(seedBase64);
-    return await _algorithm.newKeyPairFromSeed(seed);
+    final keyPair = await _algorithm.newKeyPairFromSeed(seed);
+    final publicKey = Uint8List.fromList((await keyPair.extractPublicKey()).bytes);
+    final privateKey = Uint8List.fromList(await keyPair.extractPrivateKeyBytes());
+    return AppKeyPair(publicKey: publicKey, privateKey: privateKey);
   }
 
-  Future<String> get exportPublicKeyBase64 async {
-    final keyPair = await getStoredKeyPair();
-    if (keyPair != null) {
-      final publicKey = await keyPair.extractPublicKey();
-      return base64Encode(publicKey.bytes);
-    }
-    final mnemonic = generateMnemonic();
-    final newKeyPair = await generateAndStoreKeyPairFromMnemonic(mnemonic);
-    final publicKey = await newKeyPair.extractPublicKey();
-    return base64Encode(publicKey.bytes);
-  }
 }

@@ -28,6 +28,7 @@ class RegisterScreen extends HookConsumerWidget {
     final isLoading = ref.watch(
       registerFormStateProvider.select((s) => s.isLoading),
     );
+    print('in register screen: $isLoading');
     final usernameError = ref.watch(
       registerFormStateProvider.select((s) => s.usernameError),
     );
