@@ -34,7 +34,7 @@ final class UsernameStateNotifierProvider
 }
 
 String _$usernameStateNotifierHash() =>
-    r'92c8313d804f1360a97a7f4b910bbec8c3a5b634';
+    r'6553d37895fcb4a68542ee495ba59b520490a222';
 
 abstract class _$UsernameStateNotifier extends $AsyncNotifier<bool?> {
   FutureOr<bool?> build();

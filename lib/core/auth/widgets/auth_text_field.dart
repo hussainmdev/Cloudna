@@ -49,6 +49,7 @@ class AuthTextField extends StatelessWidget {
           decoration: InputDecoration(
             labelText: label,
             hintText: hint,
+            errorMaxLines: 3,
             labelStyle: theme.textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),

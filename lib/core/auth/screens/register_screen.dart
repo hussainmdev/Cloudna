@@ -28,7 +28,6 @@ class RegisterScreen extends HookConsumerWidget {
     final isLoading = ref.watch(
       registerFormStateProvider.select((s) => s.isLoading),
     );
-    print('in register screen: $isLoading');
     final usernameError = ref.watch(
       registerFormStateProvider.select((s) => s.usernameError),
     );
@@ -58,13 +57,16 @@ class RegisterScreen extends HookConsumerWidget {
         Icons.error,
         color: colorScheme.error,
       ),
-      UsernameState.checking => SizedBox(
-        key: const Key('username_checking_indicator'),
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(
-          strokeWidth: 2.0,
-          color: colorScheme.primary,
+      UsernameState.checking => Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: SizedBox(
+          key: const Key('username_checking_indicator'),
+          width: 16,
+          height: 16,
+          child: CircularProgressIndicator(
+            strokeWidth: 2.0,
+            color: colorScheme.primary,
+          ),
         ),
       ),
       UsernameState.error => Icon(
@@ -120,7 +122,6 @@ class RegisterScreen extends HookConsumerWidget {
                     forceErrorText: passwordError,
                     prefixIcon: Icons.lock_outline,
                     obscureText: obscurePassword.value,
-                    helperText: 'At least 8 characters',
                     suffixIcon: IconButton(
                       icon: Icon(
                         obscurePassword.value
@@ -169,9 +170,11 @@ class RegisterScreen extends HookConsumerWidget {
 
                   SecondaryAuthButton(
                     text: 'Already have an account? Log In',
-                    onPressed: () {
-                      LoginRoute().go(context);
-                    },
+                    onPressed: isLoading
+                        ? null
+                        : () {
+                            LoginRoute().go(context);
+                          },
                   ),
                 ],
               ),

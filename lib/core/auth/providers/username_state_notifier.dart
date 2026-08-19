@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloudna/core/services/users_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
+import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'username_state_notifier.g.dart';
@@ -20,6 +21,11 @@ class UsernameStateNotifier extends _$UsernameStateNotifier {
 
   Future<void> onUsernameChanged(String username) async {
     _timer?.cancel();
+    final usernameError = Validator.validateUsername(username);
+    if (usernameError != null) {
+      state = AsyncValue.error(usernameError, StackTrace.current);
+      return;
+    }
     state = const AsyncLoading();
     _timer = Timer(const Duration(milliseconds: 500), () async {
       state = await AsyncValue.guard(() async {

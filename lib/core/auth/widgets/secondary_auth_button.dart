@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 class SecondaryAuthButton extends StatelessWidget {
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Widget? icon;
 
   const SecondaryAuthButton({

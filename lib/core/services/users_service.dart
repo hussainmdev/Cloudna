@@ -18,7 +18,9 @@ class SupabaseUsersService implements UsersService {
   @override
   Future<Result<bool, Object>> isUsernameAvailable(String username) async{
     try{
+      print('Checking username availability for: $username');
       final result = await supabaseClient.from('users').select().eq('username', username).maybeSingle();
+      print('Username availability check result: $result');
       return Success(result == null);
     } catch (e){
       AppLogger.error('error checking username', error: e);

@@ -89,4 +89,4 @@ final class AuthStateProvider
   }
 }
 
-String _$authStateHash() => r'714d8382ed0a5ad3b87ac15ab1e530f2d4e716a0';
+String _$authStateHash() => r'c302d10cb4476fa96dc1cba93aa7fd4326f3f0df';

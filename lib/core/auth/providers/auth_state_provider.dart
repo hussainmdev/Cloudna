@@ -17,7 +17,6 @@ Stream<Result<AppUser?, Object>> authStateChange(Ref ref) {
 
 @Riverpod(keepAlive: true)
 AppAuthState authState(Ref ref) {
-  final cryptoState = ref.watch(cryptoStateProvider).value;
   final authAsync = ref.watch(authStateChangeProvider);
   if (authAsync.isLoading){
     return AppAuthState(status: AuthStatus.initial);
@@ -31,9 +30,7 @@ AppAuthState authState(Ref ref) {
       success.data == null
           ? AppAuthState(status: AuthStatus.unauthenticated)
           : AppAuthState(
-              status: cryptoState?.hasKeyPair == false
-                  ? AuthStatus.authenticatedWithoutKey
-                  : AuthStatus.authenticated,
+              status: AuthStatus.authenticated,
               user: success.data,
             ),
     Failure<AppUser?, Object> _ => AppAuthState(
