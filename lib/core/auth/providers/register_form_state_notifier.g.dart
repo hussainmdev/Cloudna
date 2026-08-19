@@ -42,7 +42,7 @@ final class RegisterFormStateNotifierProvider
 }
 
 String _$registerFormStateNotifierHash() =>
-    r'3252ffe38d23dbbacfb14573deff02d2c26553d9';
+    r'e03bec761235393264b68141ddd709c1237d6acb';
 
 abstract class _$RegisterFormStateNotifier
     extends $Notifier<RegisterFormState> {

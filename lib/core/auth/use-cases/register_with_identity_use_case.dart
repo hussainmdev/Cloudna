@@ -4,7 +4,7 @@ import 'package:cloudna/core/repositories/identity_repository.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'register_form_state_notifier.g.dart';
+part 'register_with_identity_use_case.g.dart';
 
 @riverpod
 RegisterWithIdentityUseCase registerWithIdentityUseCase(Ref ref) {
