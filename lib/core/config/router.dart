@@ -26,7 +26,7 @@ GoRouter router(Ref ref) {
 
       return switch (status) {
         AuthStatus.authenticated =>
-          isLoggingIn || isRegistering || isRecoveringKey
+          isLoggingIn || isRecoveringKey
               ? const HomeRoute().location
               : null,
         AuthStatus.unauthenticated =>

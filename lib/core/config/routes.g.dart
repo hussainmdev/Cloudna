@@ -11,6 +11,7 @@ List<RouteBase> get $appRoutes => [
   $loginRoute,
   $registerRoute,
   $recoverKeyRoute,
+  $recoveryPhraseRoute,
 ];
 
 RouteBase get $homeRoute => GoRouteData.$route(
@@ -103,6 +104,39 @@ mixin $RecoverKeyRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/recover-key');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $recoveryPhraseRoute => GoRouteData.$route(
+  path: '/recovery-phrase/:recoveryPhrase',
+  hasOverriddenOnExit: false,
+  factory: $RecoveryPhraseRoute._fromState,
+);
+
+mixin $RecoveryPhraseRoute on GoRouteData {
+  static RecoveryPhraseRoute _fromState(GoRouterState state) =>
+      RecoveryPhraseRoute(
+        recoveryPhrase: state.pathParameters['recoveryPhrase']!,
+      );
+
+  RecoveryPhraseRoute get _self => this as RecoveryPhraseRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/recovery-phrase/${Uri.encodeComponent(_self.recoveryPhrase)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

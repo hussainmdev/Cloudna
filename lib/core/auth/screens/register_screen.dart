@@ -4,6 +4,7 @@ import 'package:cloudna/core/config/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:cloudna/core/auth/widgets/auth_widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class RegisterScreen extends HookConsumerWidget {
@@ -161,8 +162,11 @@ class RegisterScreen extends HookConsumerWidget {
                   PrimaryAuthButton(
                     key: const Key('register_button'),
                     text: 'CREATE ACCOUNT',
-                    onPressed: () {
-                      ref.read(registerFormStateProvider.notifier).submit();
+                    onPressed: () async {
+                      final recoveryPhrase = await ref.read(registerFormStateProvider.notifier).submit();
+                      if (recoveryPhrase == null) return;
+                      if (!context.mounted) return;
+                      RecoveryPhraseRoute(recoveryPhrase: recoveryPhrase).go(context);
                     },
                     isLoading: isLoading,
                   ),

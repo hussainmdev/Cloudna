@@ -1,4 +1,5 @@
 import 'package:cloudna/core/auth/screens/login_screen.dart';
+import 'package:cloudna/core/auth/screens/recovery_phrase_screen.dart';
 import 'package:cloudna/core/auth/screens/register_screen.dart';
 import 'package:cloudna/features/home/screens/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:go_router_builder/go_router_builder.dart';
 
 part 'routes.g.dart';
-
 
 @TypedGoRoute<HomeRoute>(path: '/')
 class HomeRoute extends GoRouteData with $HomeRoute {
@@ -28,7 +28,6 @@ class LoginRoute extends GoRouteData with $LoginRoute {
   }
 }
 
-
 @TypedGoRoute<RegisterRoute>(path: '/register')
 class RegisterRoute extends GoRouteData with $RegisterRoute {
   const RegisterRoute();
@@ -45,10 +44,16 @@ class RecoverKeyRoute extends GoRouteData with $RecoverKeyRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Recover Key Screen'),
-      ),
-    );
+    return const Scaffold(body: Center(child: Text('Recover Key Screen')));
   }
+}
+
+@TypedGoRoute<RecoveryPhraseRoute>(path: '/recovery-phrase/:recoveryPhrase')
+class RecoveryPhraseRoute extends GoRouteData with $RecoveryPhraseRoute {
+  final String recoveryPhrase;
+  const RecoveryPhraseRoute({required this.recoveryPhrase});
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      RecoveryPhraseScreen(recoveryPhrase: recoveryPhrase);
 }
