@@ -3,7 +3,9 @@ import 'package:cloudna/core/auth/providers/username_state_notifier.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
 import 'package:cloudna/core/auth/states/register_form_state.dart';
 import 'package:cloudna/core/constants/validator_messages.dart';
+import 'package:cloudna/core/models/app_key_pair.dart';
 import 'package:cloudna/core/providers/crypto_state_provider.dart';
+import 'package:cloudna/core/repositories/identity_repository.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -76,36 +78,41 @@ class RegisterFormStateNotifier extends _$RegisterFormStateNotifier {
         confirmPasswordError == null;
   }
 
-  Future<void> submit() async {
+  // returns the 12 words recovery phrase on success;
+  Future<String?> submit() async {
     if (!isFormValid) {
-      return;
+      return null;
     }
     state = state.copyWith(isLoading: true, generalError: null);
-    print(state.isLoading);
-    final publicKeyBase64 = await ref
-        .read(cryptoStateProvider.notifier)
-        .getPublicKeyBase64;
-    if (publicKeyBase64 == null) {
-      state = state.copyWith(
-        isLoading: false,
-        generalError: 'error in key generation',
-      );
-      return;
-    }
-    final service = ref.read(supabaseAuthServiceProvider);
-    final result = await service.register(
-      password: state.password!,
-      username: state.username!,
-      publicKeyBase64: publicKeyBase64,
-    );
-    switch (result) {
-      case Success _:
-        state = state.copyWith(isLoading: false, generalError: null);
-      case Failure failure:
+    final identityKeyRepo = ref.read(identityRepositoryProvider);
+    final identityGenerationResult = await identityKeyRepo.generateIdentity();
+    switch (identityGenerationResult) {
+      case Success<(String, AppKeyPair), Object>():
+        final (phrase, keyPair) = identityGenerationResult.data;
+        final service = ref.read(supabaseAuthServiceProvider);
+        final registrationResult = await service.register(
+          password: state.password!,
+          username: state.username!,
+          publicKeyBase64: keyPair.publicKeyBase64,
+        );
+        switch (registrationResult) {
+          case Success _:
+            state = state.copyWith(isLoading: false, generalError: null);
+            return phrase;
+          case Failure failure:
+            await identityKeyRepo.clearIdentity();
+            state = state.copyWith(
+              isLoading: false,
+              generalError: failure.error.toString(),
+            );
+            return null;
+        }
+      case Failure<(String, AppKeyPair), Object>():
         state = state.copyWith(
           isLoading: false,
-          generalError: failure.error.toString(),
+          generalError: identityGenerationResult.error.toString(),
         );
+        return null;
     }
   }
 }
