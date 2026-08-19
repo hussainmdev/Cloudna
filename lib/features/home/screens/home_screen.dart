@@ -12,7 +12,6 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: Center(child: Column(
         children: [
-          Text(ref.read(cryptoStateProvider).value?.mnemonic?.sentence ?? 'no words'),
           const SizedBox(height: 20,),
           IconButton(onPressed: (){
             ref.read(supabaseAuthServiceProvider).logOut();
