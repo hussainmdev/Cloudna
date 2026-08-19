@@ -74,104 +74,107 @@ class RegisterScreen extends HookConsumerWidget {
       ),
       _ => null,
     };
-    return Scaffold(
-      backgroundColor: colorScheme.surface,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 24.0,
-              vertical: 16.0,
-            ),
-            child: Column(
-              mainAxisAlignment: .center,
-              crossAxisAlignment: .stretch,
-              children: [
-                Text(
-                  'Create Account',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 28),
-
-                AuthTextField(
-                  key: const Key('register_username_field'),
-                  label: 'Username',
-                  onChanged: (value) => ref
-                      .read(registerFormStateProvider.notifier)
-                      .onUsernameChanged(value),
-                  forceErrorText: usernameError,
-                  prefixIcon: Icons.person_outline,
-                  borderSide: BorderSide(color: successColor, width: 1.5),
-                  suffixIcon: usernameStateIcon,
-                ),
-                const SizedBox(height: 14),
-                AuthTextField(
-                  key: const Key('register_password_field'),
-                  label: 'Password',
-                  onChanged: (value) => ref
-                      .read(registerFormStateProvider.notifier)
-                      .onPasswordChanged(value),
-                  forceErrorText: passwordError,
-                  prefixIcon: Icons.lock_outline,
-                  obscureText: obscurePassword.value,
-                  helperText: 'At least 8 characters',
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      obscurePassword.value
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      color: colorScheme.onSurfaceVariant,
+    return PopScope(
+      canPop: !isLoading,
+      child: Scaffold(
+        backgroundColor: colorScheme.surface,
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24.0,
+                vertical: 16.0,
+              ),
+              child: Column(
+                mainAxisAlignment: .center,
+                crossAxisAlignment: .stretch,
+                children: [
+                  Text(
+                    'Create Account',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.onSurface,
                     ),
+                  ),
+                  const SizedBox(height: 28),
+
+                  AuthTextField(
+                    key: const Key('register_username_field'),
+                    label: 'Username',
+                    onChanged: (value) => ref
+                        .read(registerFormStateProvider.notifier)
+                        .onUsernameChanged(value),
+                    forceErrorText: usernameError,
+                    prefixIcon: Icons.person_outline,
+                    borderSide: BorderSide(color: successColor, width: 1.5),
+                    suffixIcon: usernameStateIcon,
+                  ),
+                  const SizedBox(height: 14),
+                  AuthTextField(
+                    key: const Key('register_password_field'),
+                    label: 'Password',
+                    onChanged: (value) => ref
+                        .read(registerFormStateProvider.notifier)
+                        .onPasswordChanged(value),
+                    forceErrorText: passwordError,
+                    prefixIcon: Icons.lock_outline,
+                    obscureText: obscurePassword.value,
+                    helperText: 'At least 8 characters',
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        obscurePassword.value
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      onPressed: () {
+                        obscurePassword.value = !obscurePassword.value;
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  AuthTextField(
+                    key: const Key('register_confirm_password_field'),
+                    label: 'Confirm Password',
+                    onChanged: (value) => ref
+                        .read(registerFormStateProvider.notifier)
+                        .onConfirmPasswordChanged(value),
+                    forceErrorText: confirmPasswordError,
+                    prefixIcon: Icons.lock_outline,
+                    obscureText: obscurePassword.value,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        obscurePassword.value
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      onPressed: () {
+                        obscurePassword.value = !obscurePassword.value;
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  PrimaryAuthButton(
+                    key: const Key('register_button'),
+                    text: 'CREATE ACCOUNT',
                     onPressed: () {
-                      obscurePassword.value = !obscurePassword.value;
+                      ref.read(registerFormStateProvider.notifier).submit();
+                    },
+                    isLoading: isLoading,
+                  ),
+                  const SizedBox(height: 24),
+
+                  SecondaryAuthButton(
+                    text: 'Already have an account? Log In',
+                    onPressed: () {
+                      LoginRoute().go(context);
                     },
                   ),
-                ),
-                const SizedBox(height: 14),
-                AuthTextField(
-                  key: const Key('register_confirm_password_field'),
-                  label: 'Confirm Password',
-                  onChanged: (value) => ref
-                      .read(registerFormStateProvider.notifier)
-                      .onConfirmPasswordChanged(value),
-                  forceErrorText: confirmPasswordError,
-                  prefixIcon: Icons.lock_outline,
-                  obscureText: obscurePassword.value,
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      obscurePassword.value
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                    onPressed: () {
-                      obscurePassword.value = !obscurePassword.value;
-                    },
-                  ),
-                ),
-                const SizedBox(height: 24),
-
-                PrimaryAuthButton(
-                  key: const Key('register_button'),
-                  text: 'CREATE ACCOUNT',
-                  onPressed: () {
-                    ref.read(registerFormStateProvider.notifier).submit();
-                  },
-                  isLoading: isLoading,
-                ),
-                const SizedBox(height: 24),
-
-                SecondaryAuthButton(
-                  text: 'Already have an account? Log In',
-                  onPressed: () {
-                    LoginRoute().go(context);
-                  },
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
