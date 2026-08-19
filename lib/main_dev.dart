@@ -8,7 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  final box = await Hive.openBox<String>('keys');
+  final box = await Hive.openBox('keys');
   await Supabase.initialize(
     url: 'http://192.168.5.106:54321',
     publishableKey: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH',

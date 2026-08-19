@@ -13,8 +13,8 @@ part of 'keys_box_provider.dart';
 final keysBoxProvider = KeysBoxProvider._();
 
 final class KeysBoxProvider
-    extends $FunctionalProvider<Box<String>, Box<String>, Box<String>>
-    with $Provider<Box<String>> {
+    extends $FunctionalProvider<Box<dynamic>, Box<dynamic>, Box<dynamic>>
+    with $Provider<Box<dynamic>> {
   KeysBoxProvider._()
     : super(
         from: null,
@@ -31,21 +31,21 @@ final class KeysBoxProvider
 
   @$internal
   @override
-  $ProviderElement<Box<String>> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<Box<dynamic>> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  Box<String> create(Ref ref) {
+  Box<dynamic> create(Ref ref) {
     return keysBox(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(Box<String> value) {
+  Override overrideWithValue(Box<dynamic> value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<Box<String>>(value),
+      providerOverride: $SyncValueProvider<Box<dynamic>>(value),
     );
   }
 }
 
-String _$keysBoxHash() => r'fd56e2f8d40f46161f93fe9bde451a7628e05f82';
+String _$keysBoxHash() => r'0e854d1ff4ef163a513864c0e58f1682b6094a09';

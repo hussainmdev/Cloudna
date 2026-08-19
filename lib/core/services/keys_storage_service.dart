@@ -1,5 +1,4 @@
 import 'package:cloudna/core/providers/keys_box_provider.dart';
-import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -14,41 +13,55 @@ IKeysStorageService keysStorageService(Ref ref) {
 }
 
 abstract class IKeysStorageService {
-  Future<Result<void, Object>> saveKeyPair({
+  Future<void> saveKeyPair({
     required String privateKey,
     required String publicKey,
   });
 
+  Future<void> markPhraseAsStored();
+
+  bool? isPhraseStored();
+
   Future<String?> getPrivateKey();
 
   String? getPublicKey();
-
 
   Future<void> clearAll();
 }
 
 class KeysStorageService implements IKeysStorageService {
   final FlutterSecureStorage _secureStorage;
-  final Box<String> _hiveBox;
+  final Box _hiveBox;
 
   const KeysStorageService(this._secureStorage, this._hiveBox);
 
   static const String _privateKeyStorageKey = 'private_key';
   static const String _publicKeyStorageKey = 'public_key';
+  static const String _didStorePhraseKey = 'did_store_phrase';
 
   @override
-  Future<Result<void, Object>> saveKeyPair({
+  Future<void> markPhraseAsStored() async {
+    await _hiveBox.put(_didStorePhraseKey, true);
+  }
+
+  @override
+  bool? isPhraseStored() {
+    return _hiveBox.get(_didStorePhraseKey) as bool?;
+  }
+
+  @override
+  Future<void> saveKeyPair({
     required String privateKey,
     required String publicKey,
   }) async {
     await _secureStorage.write(key: _privateKeyStorageKey, value: privateKey);
     try {
       await _hiveBox.put(_publicKeyStorageKey, publicKey);
-    } catch (e) {
+      await _hiveBox.put(_didStorePhraseKey, false);
+    } catch (_) {
       await _secureStorage.delete(key: _privateKeyStorageKey);
       rethrow;
     }
-    return Success(null);
   }
 
   @override
@@ -59,7 +72,7 @@ class KeysStorageService implements IKeysStorageService {
   @override
   String? getPublicKey() {
     try {
-      final publicKey = _hiveBox.get(_publicKeyStorageKey);
+      final publicKey = _hiveBox.get(_publicKeyStorageKey) as String?;
       return publicKey;
     } catch (e) {
       rethrow;
