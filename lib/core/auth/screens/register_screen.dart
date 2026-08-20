@@ -109,7 +109,7 @@ class RegisterScreen extends HookConsumerWidget {
                         .read(registerFormStateProvider.notifier)
                         .onUsernameChanged(value),
                     forceErrorText: usernameError,
-                    prefixIcon: Icons.person_outline,
+                    prefixIcon: Icons.alternate_email,
                     borderSide: BorderSide(color: successColor, width: 1.5),
                     suffixIcon: usernameStateIcon,
                   ),

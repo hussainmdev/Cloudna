@@ -64,7 +64,9 @@ class LoginScreen extends HookConsumerWidget {
                   prefixIcon: Icons.alternate_email,
                   forceErrorText: usernameError,
                   onChanged: (value) {
-                    ref.read(loginFormStateProvider.notifier).onUsernameChanged(value);
+                    ref
+                        .read(loginFormStateProvider.notifier)
+                        .onUsernameChanged(value);
                   },
                   borderSide: BorderSide(
                     color: colorScheme.outline,
@@ -78,7 +80,9 @@ class LoginScreen extends HookConsumerWidget {
                   prefixIcon: Icons.lock_outline,
                   forceErrorText: passwordError,
                   onChanged: (value) {
-                    ref.read(loginFormStateProvider.notifier).onPasswordChanged(value);
+                    ref
+                        .read(loginFormStateProvider.notifier)
+                        .onPasswordChanged(value);
                   },
                   obscureText: obscurePassword.value,
                   suffixIcon: IconButton(
@@ -94,19 +98,6 @@ class LoginScreen extends HookConsumerWidget {
                   ),
                 ),
 
-                Align(
-                  alignment: .centerRight,
-                  child: TextButton(
-                    onPressed: () {},
-                    child: Text(
-                      'Forgot Password?',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: colorScheme.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
                 const SizedBox(height: 16),
 
                 PrimaryAuthButton(
@@ -116,22 +107,7 @@ class LoginScreen extends HookConsumerWidget {
                   },
                   isLoading: isLoading,
                 ),
-                const SizedBox(height: 12),
 
-                SecondaryAuthButton(
-                  text: 'Log In with Google',
-                  icon: Image.network(
-                    'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg',
-                    height: 20,
-                    width: 20,
-                    errorBuilder: (context, error, stackTrace) => Icon(
-                      Icons.g_mobiledata,
-                      color: colorScheme.error,
-                      size: 24,
-                    ),
-                  ),
-                  onPressed: () {},
-                ),
                 const SizedBox(height: 32),
 
                 SecondaryAuthButton(
