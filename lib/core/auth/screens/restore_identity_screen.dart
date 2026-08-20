@@ -6,16 +6,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class ConfirmPhraseBackupScreen extends ConsumerStatefulWidget {
-  const ConfirmPhraseBackupScreen({super.key});
+class RestoreIdentityScreen extends ConsumerStatefulWidget {
+  const RestoreIdentityScreen({super.key});
 
   @override
-  ConsumerState<ConfirmPhraseBackupScreen> createState() =>
+  ConsumerState<RestoreIdentityScreen> createState() =>
       _ConfirmRecoveryPhraseScreenState();
 }
 
 class _ConfirmRecoveryPhraseScreenState
-    extends ConsumerState<ConfirmPhraseBackupScreen> {
+    extends ConsumerState<RestoreIdentityScreen> {
   final _formKey = GlobalKey<FormState>();
   final _phraseController = TextEditingController();
 
@@ -118,7 +118,7 @@ class _ConfirmRecoveryPhraseScreenState
                             if (!_formKey.currentState!.validate()) return;
                             final isValid = await ref
                                 .read(keyRecoveryProvider.notifier)
-                                .verifyPhrase(_phraseController.text);
+                                .restoreIdentity(_phraseController.text);
                             if (isValid) {
                               await ref
                                   .read(isRecoveryPhraseStoredProvider.notifier)

@@ -1,5 +1,5 @@
 import 'package:cloudna/core/auth/use-cases/refresh_identity_use_case.dart';
-import 'package:cloudna/core/repositories/identity_repository.dart';
+import 'package:cloudna/core/auth/use-cases/restore_identity_use_case.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -10,11 +10,10 @@ class KeyRecovery extends _$KeyRecovery {
   @override
   FutureOr<void> build() {}
 
-  Future<bool> verifyPhrase(String phrase) async {
+  Future<bool> restoreIdentity(String phrase) async {
     state = const AsyncLoading();
-    final identityRepo = ref.read(identityRepositoryProvider);
-    final storedPrivateKey = await identityRepo.checkPhrase(phrase);
-    switch (storedPrivateKey) {
+    final result = await ref.read(restoreIdentityUseCaseProvider).call(phrase);
+    switch (result) {
       case Success<bool, Object> success:
         state = const AsyncData(null);
         return success.data;

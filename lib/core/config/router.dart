@@ -38,7 +38,7 @@ GoRouter router(Ref ref) {
             return const HomeRoute().location;
           }
           if (!isRegistering && !isRecoveryPhraseStored) {
-            return const ConfirmPhraseBackupRoute().location;
+            return const RestoreIdentityRoute().location;
           }
         case AuthStatus.authenticatedWithoutKey:
           return const RecoverKeyRoute().location;

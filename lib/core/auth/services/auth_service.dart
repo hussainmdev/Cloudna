@@ -30,6 +30,7 @@ abstract class AuthService {
   Stream<Result<AppUser?, Object>> get authStateChange;
 
   AppUser? get currentUser;
+  String? get publicKeyBase64;
 }
 
 class SupabaseAuthService implements AuthService {
@@ -37,6 +38,8 @@ class SupabaseAuthService implements AuthService {
 
   SupabaseAuthService(this.authClient);
 
+  @override
+  String? get publicKeyBase64 => authClient.currentUser?.userMetadata?['public_key'] as String?;
   @override
   Future<Result<void, Object>> updateUser({
     String? username,

@@ -25,10 +25,6 @@ abstract class IIdentityRepository {
 
   Future<Result<AppKeyPair?, Object>> getIdentity();
 
-  Future<Result<AppKeyPair?, Object>> restoreIdentity(String phrase);
-
-  Future<Result<bool, Object>> checkPhrase(String phrase);
-
   Future<Result<void, Object>> clearIdentity();
 }
 
@@ -37,27 +33,6 @@ class IdentityRepository implements IIdentityRepository {
   final IKeysStorageService _keysStorageService;
 
   IdentityRepository(this._identityKeyService, this._keysStorageService);
-
-  @override
-  Future<Result<bool, Object>> checkPhrase(String phrase) async {
-    try {
-      final keyPairFromStorage = await _getIdentityFromStorage();
-      final keyPairFromPhrase = await _identityKeyService
-          .generateKeyPairFromPhrase(phrase);
-      print('keyPairFromStorage: ${keyPairFromStorage?.privateKeyBase64}');
-      print('keyPairFromPhrase: ${keyPairFromPhrase.privateKeyBase64}');
-      return Success(
-        keyPairFromStorage?.privateKeyBase64 == keyPairFromPhrase.privateKeyBase64,
-      );
-    } catch (e, stackTrace) {
-      AppLogger.error(
-        'Error checking phrase',
-        error: e,
-        stackTrace: stackTrace,
-      );
-      return Failure(ErrorMapper.map(e));
-    }
-  }
 
   @override
   Future<Result<void, Object>> markPhraseAsStored() async {
@@ -131,27 +106,6 @@ class IdentityRepository implements IIdentityRepository {
     } catch (e, stackTrace) {
       AppLogger.error(
         'Error getting identity',
-        error: e,
-        stackTrace: stackTrace,
-      );
-      return Failure(ErrorMapper.map(e));
-    }
-  }
-
-  @override
-  Future<Result<AppKeyPair, Object>> restoreIdentity(String phrase) async {
-    try {
-      final keyPair = await _identityKeyService.generateKeyPairFromPhrase(
-        phrase,
-      );
-      await _keysStorageService.saveKeyPair(
-        privateKey: keyPair.privateKeyBase64,
-        publicKey: keyPair.publicKeyBase64,
-      );
-      return Success(keyPair);
-    } catch (e, stackTrace) {
-      AppLogger.error(
-        'Error restoring identity',
         error: e,
         stackTrace: stackTrace,
       );

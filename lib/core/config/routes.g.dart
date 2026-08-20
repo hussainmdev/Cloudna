@@ -12,7 +12,7 @@ List<RouteBase> get $appRoutes => [
   $registerRoute,
   $recoverKeyRoute,
   $recoveryPhraseRoute,
-  $confirmPhraseBackupRoute,
+  $restoreIdentityRoute,
 ];
 
 RouteBase get $homeRoute => GoRouteData.$route(
@@ -153,18 +153,18 @@ mixin $RecoveryPhraseRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $confirmPhraseBackupRoute => GoRouteData.$route(
-  path: '/confirm-phrase-backup',
+RouteBase get $restoreIdentityRoute => GoRouteData.$route(
+  path: '/restore-identity',
   hasOverriddenOnExit: false,
-  factory: $ConfirmPhraseBackupRoute._fromState,
+  factory: $RestoreIdentityRoute._fromState,
 );
 
-mixin $ConfirmPhraseBackupRoute on GoRouteData {
-  static ConfirmPhraseBackupRoute _fromState(GoRouterState state) =>
-      const ConfirmPhraseBackupRoute();
+mixin $RestoreIdentityRoute on GoRouteData {
+  static RestoreIdentityRoute _fromState(GoRouterState state) =>
+      const RestoreIdentityRoute();
 
   @override
-  String get location => GoRouteData.$location('/confirm-phrase-backup');
+  String get location => GoRouteData.$location('/restore-identity');
 
   @override
   void go(BuildContext context) => context.go(location);

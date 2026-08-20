@@ -1,4 +1,4 @@
-import 'package:cloudna/core/auth/screens/confirm_phrase_backup_screen.dart';
+import 'package:cloudna/core/auth/screens/restore_identity_screen.dart';
 import 'package:cloudna/core/auth/screens/login_screen.dart';
 import 'package:cloudna/core/auth/screens/recovery_phrase_screen.dart';
 import 'package:cloudna/core/auth/screens/register_screen.dart';
@@ -58,12 +58,12 @@ class RecoveryPhraseRoute extends GoRouteData with $RecoveryPhraseRoute {
       RecoveryPhraseScreen(recoveryPhrase: recoveryPhrase);
 }
 
-@TypedGoRoute<ConfirmPhraseBackupRoute>(path: '/confirm-phrase-backup')
-class ConfirmPhraseBackupRoute extends GoRouteData with $ConfirmPhraseBackupRoute {
-  const ConfirmPhraseBackupRoute();
+@TypedGoRoute<RestoreIdentityRoute>(path: '/restore-identity')
+class RestoreIdentityRoute extends GoRouteData with $RestoreIdentityRoute {
+  const RestoreIdentityRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const ConfirmPhraseBackupScreen();
+    return const RestoreIdentityScreen();
   }
 }
