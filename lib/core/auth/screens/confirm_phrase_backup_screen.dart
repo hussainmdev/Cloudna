@@ -4,6 +4,7 @@ import 'package:cloudna/core/providers/is_recovery_phrase_stored_provider.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class ConfirmPhraseBackupScreen extends ConsumerStatefulWidget {
   const ConfirmPhraseBackupScreen({super.key});
@@ -95,8 +96,13 @@ class _ConfirmRecoveryPhraseScreenState
                             child: TextButton(
                               onPressed: isLoading
                                   ? null
-                                  : () {
-                                      // Reset in-memory state and generate new words
+                                  : () async {
+                                      final shouldGenerateNew = await _showRefreshDialog(context, ref);
+                                      if (shouldGenerateNew ?? false){
+                                        final phrase = await ref.read(keyRecoveryProvider.notifier).refreshIdentity();
+                                        if (!context.mounted || phrase == null) return;
+                                        RecoveryPhraseRoute(recoveryPhrase: phrase).go(context);
+                                      }
                                     },
                               child: const Text('Generate New Phrase Instead'),
                             ),
@@ -146,6 +152,35 @@ class _ConfirmRecoveryPhraseScreenState
           ),
         ),
       ),
+    );
+  }
+
+  Future<bool?> _showRefreshDialog(BuildContext context, WidgetRef ref) {
+    return showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Generate New Recovery Phrase'),
+          content: const Text(
+            'Are you sure you want to generate a new recovery phrase? '
+            'This will invalidate your current recovery phrase.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                context.pop(false);
+              },
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                context.pop(true);
+              },
+              child: const Text('Generate New Phrase'),
+            ),
+          ],
+        );
+      },
     );
   }
 }

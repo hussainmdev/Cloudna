@@ -33,7 +33,7 @@ final class KeyRecoveryProvider
   KeyRecovery create() => KeyRecovery();
 }
 
-String _$keyRecoveryHash() => r'd260d8aad5afa6dceb23970cb102a7b6b578d2d9';
+String _$keyRecoveryHash() => r'a95a00401dd1cee1ac4158c0b1905c5fa8c715c8';
 
 abstract class _$KeyRecovery extends $AsyncNotifier<void> {
   FutureOr<void> build();

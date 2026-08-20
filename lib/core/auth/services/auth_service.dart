@@ -22,7 +22,13 @@ abstract class AuthService {
 
   Future<Result<void, Object>> logOut();
 
+  Future<Result<void, Object>> updateUser({
+    String? username,
+    String? publicKeyBase64,
+  });
+
   Stream<Result<AppUser?, Object>> get authStateChange;
+
   AppUser? get currentUser;
 }
 
@@ -30,6 +36,27 @@ class SupabaseAuthService implements AuthService {
   final GoTrueClient authClient;
 
   SupabaseAuthService(this.authClient);
+
+  @override
+  Future<Result<void, Object>> updateUser({
+    String? username,
+    String? publicKeyBase64,
+  }) async {
+    try {
+      final updates = <String, dynamic>{};
+      if (username != null) {
+        updates['username'] = username;
+      }
+      if (publicKeyBase64 != null) {
+        updates['public_key'] = publicKeyBase64;
+      }
+      await authClient.updateUser(UserAttributes(data: updates));
+      return Success(null);
+    } catch (e, stackTrace) {
+      AppLogger.error('Error updating user', error: e, stackTrace: stackTrace);
+      return Failure(ErrorMapper.map(e));
+    }
+  }
 
   @override
   AppUser? get currentUser {
@@ -63,7 +90,10 @@ class SupabaseAuthService implements AuthService {
     required String password,
   }) async {
     try {
-      await authClient.signInWithPassword(password: password, email: '$username@users.cloudna.space');
+      await authClient.signInWithPassword(
+        password: password,
+        email: '$username@users.cloudna.space',
+      );
       return Success(null);
     } catch (e) {
       AppLogger.error('Error occurred while logging in', error: e);
@@ -92,10 +122,7 @@ class SupabaseAuthService implements AuthService {
       await authClient.signUp(
         password: password,
         email: '$username@users.cloudna.space',
-        data: {
-          'username': username,
-          'public_key': publicKeyBase64,
-        },
+        data: {'username': username, 'public_key': publicKeyBase64},
       );
       print('called register');
       return Success(null);
