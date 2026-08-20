@@ -34,14 +34,9 @@ GoRouter router(Ref ref) {
           }
           return const LoginRoute().location;
         case AuthStatus.authenticated:
-          if (isLoggingIn || isRecoveringKey) {
-            return const HomeRoute().location;
-          }
-          if (!isRegistering && !isRecoveryPhraseStored) {
+          if (!isLoggingIn && !isRegistering && !isRecoveryPhraseStored) {
             return const RestoreIdentityRoute().location;
           }
-        case AuthStatus.authenticatedWithoutKey:
-          return const RecoverKeyRoute().location;
         case AuthStatus.initial:
           // TODO: Handle initial state
           return null;

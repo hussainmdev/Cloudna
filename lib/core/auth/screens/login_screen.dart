@@ -1,5 +1,6 @@
 import 'package:cloudna/core/auth/providers/login_form_state_notifier.dart';
 import 'package:cloudna/core/config/routes.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:cloudna/core/auth/widgets/auth_widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -102,8 +103,10 @@ class LoginScreen extends HookConsumerWidget {
 
                 PrimaryAuthButton(
                   text: 'LOG IN',
-                  onPressed: () {
-                    ref.read(loginFormStateProvider.notifier).submit();
+                  onPressed: () async {
+                    await ref.read(loginFormStateProvider.notifier).submit();
+                    if (!context.mounted) return;
+                    RestoreIdentityRoute().go(context);
                   },
                   isLoading: isLoading,
                 ),
@@ -112,7 +115,7 @@ class LoginScreen extends HookConsumerWidget {
 
                 SecondaryAuthButton(
                   key: const Key('navigate_to_register_button'),
-                  text: "Don't have an account? Sign up",
+                  text: "Don't have an account? Create one",
                   onPressed: () {
                     RegisterRoute().go(context);
                   },

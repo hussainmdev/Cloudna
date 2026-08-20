@@ -67,7 +67,7 @@ class _ConfirmRecoveryPhraseScreenState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            'Confirm Backup',
+                            'Restore encryption keys using your recovery phrase.',
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
@@ -75,7 +75,7 @@ class _ConfirmRecoveryPhraseScreenState
                           ),
                           const SizedBox(height: 8),
                           const Text(
-                            'You did not confirm 12-words recovery phrase backup. Enter it to confirm you backed it up, or generate a new set if you did not save them.',
+                            'Enter your 12-word recovery phrase to restore your encryption keys. If you lost them, you can refresh your keys. Note that refreshing keys will make you lose access to space data unless your partner adds you again once the keys are refreshed.',
                             style: TextStyle(color: Colors.grey, fontSize: 14),
                           ),
                           const SizedBox(height: 24),
@@ -85,6 +85,7 @@ class _ConfirmRecoveryPhraseScreenState
                             decoration: const InputDecoration(
                               labelText: 'Recovery Phrase',
                               hintText: 'Enter 12 words separated by spaces',
+                              errorMaxLines: 3,
                               border: OutlineInputBorder(),
                               alignLabelWithHint: true,
                             ),
@@ -97,11 +98,20 @@ class _ConfirmRecoveryPhraseScreenState
                               onPressed: isLoading
                                   ? null
                                   : () async {
-                                      final shouldGenerateNew = await _showRefreshDialog(context, ref);
-                                      if (shouldGenerateNew ?? false){
-                                        final phrase = await ref.read(keyRecoveryProvider.notifier).refreshIdentity();
-                                        if (!context.mounted || phrase == null) return;
-                                        RecoveryPhraseRoute(recoveryPhrase: phrase).go(context);
+                                      final shouldGenerateNew =
+                                          await _showRefreshDialog(
+                                            context,
+                                            ref,
+                                          );
+                                      if (shouldGenerateNew ?? false) {
+                                        final phrase = await ref
+                                            .read(keyRecoveryProvider.notifier)
+                                            .refreshIdentity();
+                                        if (!context.mounted || phrase == null)
+                                          return;
+                                        RecoveryPhraseRoute(
+                                          recoveryPhrase: phrase,
+                                        ).go(context);
                                       }
                                     },
                               child: const Text('Generate New Phrase Instead'),
