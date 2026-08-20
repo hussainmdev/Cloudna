@@ -32,4 +32,14 @@ abstract class Validator {
     }
     return null;
   }
+  static String? validateRecoveryPhrase(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidatorMessages.recoveryPhraseRequired;
+    }
+    final words = value.trim().toLowerCase().split(RegExp(r'\s+'));
+    if (words.length != 12 || !words.every((word) => RegExp(r'^[a-z]+$').hasMatch(word))) {
+      return ValidatorMessages.invalidRecoveryPhrase;
+    }
+    return null;
+  }
 }

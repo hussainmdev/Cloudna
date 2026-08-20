@@ -1,8 +1,6 @@
 import 'package:cloudna/core/auth/enums/auth_status.dart';
-import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
 import 'package:cloudna/core/auth/states/app_auth_state.dart';
-import 'package:cloudna/core/providers/crypto_state_provider.dart';
 import 'package:cloudna/core/shared/models/app_user.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

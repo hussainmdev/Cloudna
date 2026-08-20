@@ -20,7 +20,7 @@ abstract class IKeysStorageService {
 
   Future<void> markPhraseAsStored();
 
-  bool? isPhraseStored();
+  bool isPhraseStored();
 
   Future<String?> getPrivateKey();
 
@@ -45,8 +45,8 @@ class KeysStorageService implements IKeysStorageService {
   }
 
   @override
-  bool? isPhraseStored() {
-    return _hiveBox.get(_didStorePhraseKey) as bool?;
+  bool isPhraseStored() {
+    return _hiveBox.get(_didStorePhraseKey) as bool? ?? false;
   }
 
   @override

@@ -12,6 +12,7 @@ List<RouteBase> get $appRoutes => [
   $registerRoute,
   $recoverKeyRoute,
   $recoveryPhraseRoute,
+  $confirmPhraseBackupRoute,
 ];
 
 RouteBase get $homeRoute => GoRouteData.$route(
@@ -137,6 +138,33 @@ mixin $RecoveryPhraseRoute on GoRouteData {
   String get location => GoRouteData.$location(
     '/recovery-phrase/${Uri.encodeComponent(_self.recoveryPhrase)}',
   );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $confirmPhraseBackupRoute => GoRouteData.$route(
+  path: '/confirm-phrase-backup',
+  hasOverriddenOnExit: false,
+  factory: $ConfirmPhraseBackupRoute._fromState,
+);
+
+mixin $ConfirmPhraseBackupRoute on GoRouteData {
+  static ConfirmPhraseBackupRoute _fromState(GoRouterState state) =>
+      const ConfirmPhraseBackupRoute();
+
+  @override
+  String get location => GoRouteData.$location('/confirm-phrase-backup');
 
   @override
   void go(BuildContext context) => context.go(location);

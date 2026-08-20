@@ -1,4 +1,5 @@
 import 'package:cloudna/core/config/routes.dart';
+import 'package:cloudna/core/providers/is_recovery_phrase_stored_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -70,7 +71,9 @@ class RecoveryPhraseScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
+                  await ref.read(isRecoveryPhraseStoredProvider.notifier).markPhraseAsStored();
+                  if (!context.mounted) return;
                   HomeRoute().go(context);
                 },
                 child: const Text('I have written down my recovery phrase'),

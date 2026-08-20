@@ -9,5 +9,7 @@ abstract class ValidatorMessages {
   static const String passwordMismatch = 'Passwords do not match';
   static const String confirmPasswordRequired = 'Confirm password is required';
   static const String unexpectedError = 'An unexpected error occurred. Please try again later.';
+  static const String recoveryPhraseRequired = 'Recovery phrase is required';
+  static const String invalidRecoveryPhrase = 'Recovery phrase is invalid. It must contain exactly 12 words.';
 
 }

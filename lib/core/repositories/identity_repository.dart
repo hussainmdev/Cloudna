@@ -19,9 +19,15 @@ abstract class IIdentityRepository {
   Future<Result<(String phrase, AppKeyPair keyPair), Object>>
   generateIdentity();
 
+  Result<bool, Object> isPhraseStored();
+
+  Future<Result<void, Object>> markPhraseAsStored();
+
   Future<Result<AppKeyPair?, Object>> getIdentity();
 
   Future<Result<AppKeyPair?, Object>> restoreIdentity(String phrase);
+
+  Future<Result<bool, Object>> checkPhrase(String phrase);
 
   Future<Result<void, Object>> clearIdentity();
 }
@@ -31,6 +37,57 @@ class IdentityRepository implements IIdentityRepository {
   final IKeysStorageService _keysStorageService;
 
   IdentityRepository(this._identityKeyService, this._keysStorageService);
+
+  @override
+  Future<Result<bool, Object>> checkPhrase(String phrase) async {
+    try {
+      final keyPairFromStorage = await _getIdentityFromStorage();
+      final keyPairFromPhrase = await _identityKeyService
+          .generateKeyPairFromPhrase(phrase);
+      print('keyPairFromStorage: ${keyPairFromStorage?.privateKeyBase64}');
+      print('keyPairFromPhrase: ${keyPairFromPhrase.privateKeyBase64}');
+      return Success(
+        keyPairFromStorage?.privateKeyBase64 == keyPairFromPhrase.privateKeyBase64,
+      );
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Error checking phrase',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Failure(ErrorMapper.map(e));
+    }
+  }
+
+  @override
+  Future<Result<void, Object>> markPhraseAsStored() async {
+    try {
+      await _keysStorageService.markPhraseAsStored();
+      return Success(null);
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to mark phrase as stored',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Failure(ErrorMapper.map(e));
+    }
+  }
+
+  @override
+  Result<bool, Object> isPhraseStored() {
+    try {
+      final isStored = _keysStorageService.isPhraseStored();
+      return Success(isStored);
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to check if phrase is stored',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Failure(ErrorMapper.map(e));
+    }
+  }
 
   @override
   Future<Result<(String, AppKeyPair), Object>> generateIdentity() async {
@@ -54,17 +111,22 @@ class IdentityRepository implements IIdentityRepository {
     }
   }
 
+  Future<AppKeyPair?> _getIdentityFromStorage() async {
+    final privateKey = await _keysStorageService.getPrivateKey();
+    final publicKey = _keysStorageService.getPublicKey();
+    if (privateKey != null && publicKey != null) {
+      return AppKeyPair.fromBase64(
+        privateKeyBase64: privateKey,
+        publicKeyBase64: publicKey,
+      );
+    }
+    return null;
+  }
+
   @override
   Future<Result<AppKeyPair?, Object>> getIdentity() async {
     try {
-      final privateKey = await _keysStorageService.getPrivateKey();
-      final publicKey = _keysStorageService.getPublicKey();
-      final keyPair = (privateKey != null && publicKey != null)
-          ? AppKeyPair.fromBase64(
-              privateKeyBase64: privateKey,
-              publicKeyBase64: publicKey,
-            )
-          : null;
+      final keyPair = await _getIdentityFromStorage();
       return Success(keyPair);
     } catch (e, stackTrace) {
       AppLogger.error(
