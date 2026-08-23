@@ -1,5 +1,6 @@
 import 'package:cloudna/core/models/app_key_pair.dart';
-import 'package:cloudna/core/services/identity_key_service.dart';
+import 'package:cloudna/core/models/user_identity.dart';
+import 'package:cloudna/core/services/user_identity_service.dart';
 import 'package:cloudna/core/services/keys_storage_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/utils/app_logger.dart';
@@ -10,29 +11,30 @@ part 'identity_repository.g.dart';
 
 @riverpod
 IIdentityRepository identityRepository(Ref ref) {
-  final identityKeyService = ref.watch(identityKeyServiceProvider);
+  final identityKeyService = ref.watch(userIdentityServiceProvider);
   final keysStorageService = ref.watch(keysStorageServiceProvider);
   return IdentityRepository(identityKeyService, keysStorageService);
 }
 
 abstract class IIdentityRepository {
-  Future<Result<(String phrase, AppKeyPair keyPair), Object>>
-  generateIdentity();
+  Future<Result<UserIdentity, Object>> generateIdentity();
+
+  Future<Result<AppKeyPair?, Object>> getIdentity();
 
   Result<bool, Object> isPhraseStored();
 
   Future<Result<void, Object>> markPhraseAsStored();
 
-  Future<Result<AppKeyPair?, Object>> getIdentity();
+  Future<Result<UserIdentity, Object>> restoreIdentity(String recoveryPhrase);
 
   Future<Result<void, Object>> clearIdentity();
 }
 
 class IdentityRepository implements IIdentityRepository {
-  final IIdentityKeyService _identityKeyService;
+  final IUserIdentityService _userIdentityService;
   final IKeysStorageService _keysStorageService;
 
-  IdentityRepository(this._identityKeyService, this._keysStorageService);
+  IdentityRepository(this._userIdentityService, this._keysStorageService);
 
   @override
   Future<Result<void, Object>> markPhraseAsStored() async {
@@ -65,17 +67,37 @@ class IdentityRepository implements IIdentityRepository {
   }
 
   @override
-  Future<Result<(String, AppKeyPair), Object>> generateIdentity() async {
+  Future<Result<UserIdentity, Object>> restoreIdentity(
+    String recoveryPhrase,
+  ) async {
     try {
-      final phrase = _identityKeyService.generatePhrase();
-      final keyPair = await _identityKeyService.generateKeyPairFromPhrase(
-        phrase,
+      final userIdentity = await _userIdentityService.restoreIdentityFromPhrase(
+        recoveryPhrase,
       );
       await _keysStorageService.saveKeyPair(
-        privateKey: keyPair.privateKeyBase64,
-        publicKey: keyPair.publicKeyBase64,
+        privateKey: userIdentity.privateKeyBase64,
+        publicKey: userIdentity.publicKeyBase64,
       );
-      return Success((phrase, keyPair));
+      return Success(userIdentity);
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to restore identity',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Failure(ErrorMapper.map(e));
+    }
+  }
+
+  @override
+  Future<Result<UserIdentity, Object>> generateIdentity() async {
+    try {
+      final userIdentity = await _userIdentityService.generateNewIdentity();
+      await _keysStorageService.saveKeyPair(
+        privateKey: userIdentity.privateKeyBase64,
+        publicKey: userIdentity.publicKeyBase64,
+      );
+      return Success(userIdentity);
     } catch (e, stackTrace) {
       AppLogger.error(
         'Error generating identity',

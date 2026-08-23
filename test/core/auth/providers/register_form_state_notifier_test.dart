@@ -8,7 +8,7 @@ import 'package:cloudna/core/auth/providers/username_state_notifier.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
 import 'package:cloudna/core/auth/states/register_form_state.dart';
 import 'package:cloudna/core/constants/validator_messages.dart';
-import 'package:cloudna/core/services/identity_key_service.dart';
+import 'package:cloudna/core/services/user_identity_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cryptography/cryptography.dart';
 import 'package:fake_async/fake_async.dart';

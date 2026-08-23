@@ -1,16 +1,16 @@
+import 'package:cloudna/core/auth/providers/recovery_phrase_provider.dart';
 import 'package:cloudna/core/config/routes.dart';
-import 'package:cloudna/core/providers/is_recovery_phrase_stored_provider.dart';
+import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class RecoveryPhraseScreen extends ConsumerWidget {
-  const RecoveryPhraseScreen({super.key, required this.recoveryPhrase});
+  const RecoveryPhraseScreen({super.key});
 
-  final String recoveryPhrase;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final List<String> recoveryWords = recoveryPhrase.split(' ');
+    final List<String> recoveryWords = ref.watch(recoveryPhraseProvider);
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -72,10 +72,13 @@ class RecoveryPhraseScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () async {
-                  await ref.read(isRecoveryPhraseStoredProvider.notifier).markPhraseAsStored();
-                  if (!context.mounted) return;
-                  HomeRoute().go(context);
+                  await ref.read(backupConfirmationProvider.notifier).markPhraseAsStored();
+                  if (context.mounted) {
+                    HomeRoute().go(context);
+                  }
+                  ref.invalidate(recoveryPhraseProvider);
                 },
+
                 child: const Text('I have written down my recovery phrase'),
               ),
             ],

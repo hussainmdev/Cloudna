@@ -5,9 +5,9 @@ class AppKeyPair {
   final Uint8List publicKey;
   final Uint8List privateKey;
 
-  String get publicKeyBase64 => base64Encode(publicKey);
+  String get publicKeyBase64 => base64UrlEncode(publicKey);
 
-  String get privateKeyBase64 => base64Encode(privateKey);
+  String get privateKeyBase64 => base64UrlEncode(privateKey);
 
   const AppKeyPair({required this.publicKey, required this.privateKey});
 

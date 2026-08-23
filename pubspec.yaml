@@ -50,6 +50,7 @@ dependencies:
   flutter_secure_storage: ^11.0.0
   logger: ^2.7.0
   hive_flutter: ^1.1.0
+  crypto: ^3.0.7
 
 dev_dependencies:
   flutter_test:

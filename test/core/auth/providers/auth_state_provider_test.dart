@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
 import 'package:cloudna/core/auth/states/app_auth_state.dart';
-import 'package:cloudna/core/services/identity_key_service.dart';
+import 'package:cloudna/core/services/user_identity_service.dart';
 import 'package:cloudna/core/shared/models/app_user.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cryptography/cryptography.dart';

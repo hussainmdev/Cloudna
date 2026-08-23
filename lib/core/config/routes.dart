@@ -3,6 +3,7 @@ import 'package:cloudna/core/auth/screens/login_screen.dart';
 import 'package:cloudna/core/auth/screens/recovery_phrase_screen.dart';
 import 'package:cloudna/core/auth/screens/register_screen.dart';
 import 'package:cloudna/features/home/screens/home_screen.dart';
+import 'package:cloudna/features/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -48,14 +49,13 @@ class RecoverKeyRoute extends GoRouteData with $RecoverKeyRoute {
   }
 }
 
-@TypedGoRoute<RecoveryPhraseRoute>(path: '/recovery-phrase/:recoveryPhrase')
+@TypedGoRoute<RecoveryPhraseRoute>(path: '/recovery-phrase')
 class RecoveryPhraseRoute extends GoRouteData with $RecoveryPhraseRoute {
-  final String recoveryPhrase;
-  const RecoveryPhraseRoute({required this.recoveryPhrase});
+  const RecoveryPhraseRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      RecoveryPhraseScreen(recoveryPhrase: recoveryPhrase);
+      RecoveryPhraseScreen();
 }
 
 @TypedGoRoute<RestoreIdentityRoute>(path: '/restore-identity')
@@ -65,5 +65,15 @@ class RestoreIdentityRoute extends GoRouteData with $RestoreIdentityRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const RestoreIdentityScreen();
+  }
+}
+
+@TypedGoRoute<SplashRoute>(path: '/splash')
+class SplashRoute extends GoRouteData with $SplashRoute {
+  const SplashRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const SplashScreen();
   }
 }

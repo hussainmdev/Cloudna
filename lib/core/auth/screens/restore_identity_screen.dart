@@ -1,6 +1,6 @@
-import 'package:cloudna/core/auth/providers/key_recovery_provider.dart';
+import 'package:cloudna/core/auth/providers/auth_controller.dart';
 import 'package:cloudna/core/config/routes.dart';
-import 'package:cloudna/core/providers/is_recovery_phrase_stored_provider.dart';
+import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,7 +27,7 @@ class _ConfirmRecoveryPhraseScreenState
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(keyRecoveryProvider, (_, current) {
+    ref.listen(backupConfirmationProvider, (_, current) {
       current.maybeWhen(
         error: (error, _) {
           if (!context.mounted) return;
@@ -45,7 +45,7 @@ class _ConfirmRecoveryPhraseScreenState
         },
       );
     });
-    final isLoading = ref.watch(keyRecoveryProvider).isLoading;
+    final isLoading = ref.watch(backupConfirmationProvider).isLoading;
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -95,26 +95,20 @@ class _ConfirmRecoveryPhraseScreenState
                           Align(
                             alignment: Alignment.centerLeft,
                             child: TextButton(
-                              onPressed: isLoading
-                                  ? null
-                                  : () async {
-                                      final shouldGenerateNew =
-                                          await _showRefreshDialog(
-                                            context,
-                                            ref,
-                                          );
-                                      if (shouldGenerateNew ?? false) {
-                                        final phrase = await ref
-                                            .read(keyRecoveryProvider.notifier)
-                                            .refreshIdentity();
-                                        if (!context.mounted || phrase == null)
-                                          return;
-                                        RecoveryPhraseRoute(
-                                          recoveryPhrase: phrase,
-                                        ).go(context);
-                                      }
-                                    },
-                              child: const Text('Generate New Phrase Instead'),
+                              onPressed: () async {
+                                final shouldLogOut = await _showRefreshDialog(
+                                  context,
+                                  ref,
+                                );
+                                if (shouldLogOut == true) {
+                                  await ref
+                                      .read(authControllerProvider.notifier)
+                                      .logOut();
+                                }
+                              },
+                              child: const Text(
+                                'Lost your recovery phrase? Log out and create new account',
+                              ),
                             ),
                           ),
                         ],
@@ -127,12 +121,10 @@ class _ConfirmRecoveryPhraseScreenState
                         : () async {
                             if (!_formKey.currentState!.validate()) return;
                             final isValid = await ref
-                                .read(keyRecoveryProvider.notifier)
-                                .restoreIdentity(_phraseController.text);
+                                .read(backupConfirmationProvider.notifier)
+                                .verifyPhrase(_phraseController.text);
+                            if (isValid == null) return;
                             if (isValid) {
-                              await ref
-                                  .read(isRecoveryPhraseStoredProvider.notifier)
-                                  .markPhraseAsStored();
                               if (!context.mounted) return;
                               HomeRoute().go(context);
                               return;
@@ -170,11 +162,8 @@ class _ConfirmRecoveryPhraseScreenState
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Generate New Recovery Phrase'),
-          content: const Text(
-            'Are you sure you want to generate a new recovery phrase? '
-            'This will invalidate your current recovery phrase.',
-          ),
+          title: const Text('Log out'),
+          content: const Text('Are you sure you want to log out?'),
           actions: [
             TextButton(
               onPressed: () {
@@ -186,7 +175,7 @@ class _ConfirmRecoveryPhraseScreenState
               onPressed: () {
                 context.pop(true);
               },
-              child: const Text('Generate New Phrase'),
+              child: const Text('Log out'),
             ),
           ],
         );

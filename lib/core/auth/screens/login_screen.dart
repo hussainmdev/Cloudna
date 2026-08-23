@@ -1,6 +1,7 @@
-import 'package:cloudna/core/auth/providers/login_form_state_notifier.dart';
+import 'package:cloudna/core/auth/providers/auth_controller.dart';
 import 'package:cloudna/core/config/routes.dart';
-import 'package:flutter/foundation.dart';
+import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
+import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:flutter/material.dart';
 import 'package:cloudna/core/auth/widgets/auth_widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -11,116 +12,103 @@ class LoginScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(loginFormStateProvider.select((state) => state.generalError), (
-      previous,
-      current,
-    ) {
-      if (current == null) return;
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(current),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+    ref.listen(authControllerProvider, (_, current) {
+      current.maybeWhen(
+        error: (error, _) {
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context).clearSnackBars();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(error.toString()),
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+          );
+        },
+        orElse: () {},
       );
     });
 
-    final isLoading = ref.watch(
-      loginFormStateProvider.select((s) => s.isLoading),
-    );
-    final usernameError = ref.watch(
-      loginFormStateProvider.select((s) => s.usernameError),
-    );
-    final passwordError = ref.watch(
-      loginFormStateProvider.select((s) => s.passwordError),
-    );
+    final isLoading = ref.watch(authControllerProvider).isLoading;
 
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final obscurePassword = useState(true);
-
-    return Scaffold(
-      backgroundColor: colorScheme.surface,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Welcome Back',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 36),
-
-                AuthTextField(
-                  label: 'Useername',
-                  prefixIcon: Icons.alternate_email,
-                  forceErrorText: usernameError,
-                  onChanged: (value) {
-                    ref
-                        .read(loginFormStateProvider.notifier)
-                        .onUsernameChanged(value);
-                  },
-                  borderSide: BorderSide(
-                    color: colorScheme.outline,
-                    width: 1.5,
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                AuthTextField(
-                  label: 'Password',
-                  prefixIcon: Icons.lock_outline,
-                  forceErrorText: passwordError,
-                  onChanged: (value) {
-                    ref
-                        .read(loginFormStateProvider.notifier)
-                        .onPasswordChanged(value);
-                  },
-                  obscureText: obscurePassword.value,
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      obscurePassword.value
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      color: colorScheme.onSurfaceVariant,
+    final phraseController = useTextEditingController();
+    final formKey = useMemoized(() => GlobalKey<FormState>());
+    return PopScope(
+      canPop: !isLoading,
+      child: Scaffold(
+        backgroundColor: colorScheme.surface,
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Welcome back!',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.onSurface,
                     ),
-                    onPressed: () {
-                      obscurePassword.value = !obscurePassword.value;
-                    },
                   ),
-                ),
 
-                const SizedBox(height: 16),
+                  const SizedBox(height: 36),
 
-                PrimaryAuthButton(
-                  text: 'LOG IN',
-                  onPressed: () async {
-                    await ref.read(loginFormStateProvider.notifier).submit();
-                    if (!context.mounted) return;
-                    RestoreIdentityRoute().go(context);
-                  },
-                  isLoading: isLoading,
-                ),
+                  Form(
+                    key: formKey,
+                    child: TextFormField(
+                      controller: phraseController,
+                      maxLines: 4,
+                      decoration: const InputDecoration(
+                        labelText: 'Recovery Phrase',
+                        hintText: 'Enter 12 words separated by spaces',
+                        errorMaxLines: 3,
+                        border: OutlineInputBorder(),
+                        alignLabelWithHint: true,
+                      ),
+                      validator: Validator.validateRecoveryPhrase,
+                    ),
+                  ),
+                  Text(
+                    'If you lost your phrase you can create a new account and ask your partner to add you again to your space',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurface,
+                    ),
+                  ),
 
-                const SizedBox(height: 32),
+                  const SizedBox(height: 16),
 
-                SecondaryAuthButton(
-                  key: const Key('navigate_to_register_button'),
-                  text: "Don't have an account? Create one",
-                  onPressed: () {
-                    RegisterRoute().go(context);
-                  },
-                ),
-              ],
+                  PrimaryAuthButton(
+                    text: 'LOG IN',
+                    onPressed: () async {
+                      if (!formKey.currentState!.validate()) return;
+                      final result = await ref
+                          .read(authControllerProvider.notifier)
+                          .login(phraseController.text);
+                      if (!result) return;
+                      ref.read(backupConfirmationProvider.notifier).markPhraseAsStored();
+                      if (!context.mounted) return;
+                      HomeRoute().go(context);
+                    },
+                    isLoading: isLoading,
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  SecondaryAuthButton(
+                    key: const Key('navigate_to_register_button'),
+                    text: "Don't have an account? Create one",
+                    onPressed: isLoading
+                        ? null
+                        : () {
+                            RegisterRoute().go(context);
+                          },
+                  ),
+                ],
+              ),
             ),
           ),
         ),

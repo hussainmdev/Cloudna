@@ -1,5 +1,5 @@
 import 'package:bip39_mnemonic/bip39_mnemonic.dart';
-import 'package:cloudna/core/services/identity_key_service.dart';
+import 'package:cloudna/core/services/user_identity_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/states/crypto_state.dart';
 import 'package:cryptography/cryptography.dart';

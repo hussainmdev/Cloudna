@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'key_recovery_provider.dart';
+part of 'backup_confirmation_provider.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -9,43 +9,44 @@ part of 'key_recovery_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(KeyRecovery)
-final keyRecoveryProvider = KeyRecoveryProvider._();
+@ProviderFor(BackupConfirmation)
+final backupConfirmationProvider = BackupConfirmationProvider._();
 
-final class KeyRecoveryProvider
-    extends $AsyncNotifierProvider<KeyRecovery, void> {
-  KeyRecoveryProvider._()
+final class BackupConfirmationProvider
+    extends $AsyncNotifierProvider<BackupConfirmation, bool> {
+  BackupConfirmationProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'keyRecoveryProvider',
+        name: r'backupConfirmationProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$keyRecoveryHash();
+  String debugGetCreateSourceHash() => _$backupConfirmationHash();
 
   @$internal
   @override
-  KeyRecovery create() => KeyRecovery();
+  BackupConfirmation create() => BackupConfirmation();
 }
 
-String _$keyRecoveryHash() => r'70fdeb872a080574158bc5858c32e91c4be9a875';
+String _$backupConfirmationHash() =>
+    r'80c3710bb78303dec08d3766b7acd92c577861f1';
 
-abstract class _$KeyRecovery extends $AsyncNotifier<void> {
-  FutureOr<void> build();
+abstract class _$BackupConfirmation extends $AsyncNotifier<bool> {
+  FutureOr<bool> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<void>, void>,
-              AsyncValue<void>,
+              AnyNotifier<AsyncValue<bool>, bool>,
+              AsyncValue<bool>,
               Object?,
               Object?
             >;

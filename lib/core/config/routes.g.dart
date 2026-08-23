@@ -13,6 +13,7 @@ List<RouteBase> get $appRoutes => [
   $recoverKeyRoute,
   $recoveryPhraseRoute,
   $restoreIdentityRoute,
+  $splashRoute,
 ];
 
 RouteBase get $homeRoute => GoRouteData.$route(
@@ -121,23 +122,17 @@ mixin $RecoverKeyRoute on GoRouteData {
 }
 
 RouteBase get $recoveryPhraseRoute => GoRouteData.$route(
-  path: '/recovery-phrase/:recoveryPhrase',
+  path: '/recovery-phrase',
   hasOverriddenOnExit: false,
   factory: $RecoveryPhraseRoute._fromState,
 );
 
 mixin $RecoveryPhraseRoute on GoRouteData {
   static RecoveryPhraseRoute _fromState(GoRouterState state) =>
-      RecoveryPhraseRoute(
-        recoveryPhrase: state.pathParameters['recoveryPhrase']!,
-      );
-
-  RecoveryPhraseRoute get _self => this as RecoveryPhraseRoute;
+      const RecoveryPhraseRoute();
 
   @override
-  String get location => GoRouteData.$location(
-    '/recovery-phrase/${Uri.encodeComponent(_self.recoveryPhrase)}',
-  );
+  String get location => GoRouteData.$location('/recovery-phrase');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -165,6 +160,32 @@ mixin $RestoreIdentityRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/restore-identity');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $splashRoute => GoRouteData.$route(
+  path: '/splash',
+  hasOverriddenOnExit: false,
+  factory: $SplashRoute._fromState,
+);
+
+mixin $SplashRoute on GoRouteData {
+  static SplashRoute _fromState(GoRouterState state) => const SplashRoute();
+
+  @override
+  String get location => GoRouteData.$location('/splash');
 
   @override
   void go(BuildContext context) => context.go(location);

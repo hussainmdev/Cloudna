@@ -7,7 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:cloudna/core/services/identity_key_service.dart';
+import 'package:cloudna/core/services/user_identity_service.dart';
 
 class MockSecureStorage extends Mock implements FlutterSecureStorage {}
 
