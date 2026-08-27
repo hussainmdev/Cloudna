@@ -26,7 +26,6 @@ class RegisterUseCase {
       return Failure(identityResult.error);
     }
     final userIdentity = (identityResult as Success<UserIdentity, Object>).data;
-    print(userIdentity);
     final registrationResult = await _authService.register(
       userTag: userIdentity.userTag,
       password: userIdentity.generatedPassword,

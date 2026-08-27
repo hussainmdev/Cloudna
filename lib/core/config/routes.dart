@@ -2,6 +2,8 @@ import 'package:cloudna/core/auth/screens/restore_identity_screen.dart';
 import 'package:cloudna/core/auth/screens/login_screen.dart';
 import 'package:cloudna/core/auth/screens/recovery_phrase_screen.dart';
 import 'package:cloudna/core/auth/screens/register_screen.dart';
+import 'package:cloudna/core/space/screens/pairing_screen.dart';
+import 'package:cloudna/features/chat/screens/chat_screen.dart';
 import 'package:cloudna/features/home/screens/home_screen.dart';
 import 'package:cloudna/features/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -75,5 +77,23 @@ class SplashRoute extends GoRouteData with $SplashRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const SplashScreen();
+  }
+}
+
+@TypedGoRoute<PairingRoute>(path: '/pairing')
+class PairingRoute extends GoRouteData with $PairingRoute {
+  const PairingRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const PairingScreen();
+  }
+}
+
+@TypedGoRoute<ChatRoute>(path: '/chat')
+class ChatRoute extends GoRouteData with $ChatRoute {
+  const ChatRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const ChatScreen();
   }
 }

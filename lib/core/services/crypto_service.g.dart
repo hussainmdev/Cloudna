@@ -13,8 +13,8 @@ part of 'crypto_service.dart';
 final cryptoServiceProvider = CryptoServiceProvider._();
 
 final class CryptoServiceProvider
-    extends $FunctionalProvider<CryptoService, CryptoService, CryptoService>
-    with $Provider<CryptoService> {
+    extends $FunctionalProvider<ICryptoService, ICryptoService, ICryptoService>
+    with $Provider<ICryptoService> {
   CryptoServiceProvider._()
     : super(
         from: null,
@@ -31,21 +31,21 @@ final class CryptoServiceProvider
 
   @$internal
   @override
-  $ProviderElement<CryptoService> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<ICryptoService> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  CryptoService create(Ref ref) {
+  ICryptoService create(Ref ref) {
     return cryptoService(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(CryptoService value) {
+  Override overrideWithValue(ICryptoService value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<CryptoService>(value),
+      providerOverride: $SyncValueProvider<ICryptoService>(value),
     );
   }
 }
 
-String _$cryptoServiceHash() => r'6229ff8aa8b32cc81f816803cfd82dcfd7f4461d';
+String _$cryptoServiceHash() => r'98822192c8f54fd26713e6846ee09606c967ae56';

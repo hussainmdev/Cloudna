@@ -1,0 +1,289 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'message_payload.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$MessagePayload {
+
+ int get version;@JsonKey(name: 'id') String get id;@JsonKey(name: 'text') String get text;@JsonKey(name: 'sender_id') String get senderId;@JsonKey(name: 'client_timestamp') DateTime get clientTimestamp;
+/// Create a copy of MessagePayload
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MessagePayloadCopyWith<MessagePayload> get copyWith => _$MessagePayloadCopyWithImpl<MessagePayload>(this as MessagePayload, _$identity);
+
+  /// Serializes this MessagePayload to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MessagePayload&&(identical(other.version, version) || other.version == version)&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.clientTimestamp, clientTimestamp) || other.clientTimestamp == clientTimestamp));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,version,id,text,senderId,clientTimestamp);
+
+@override
+String toString() {
+  return 'MessagePayload(version: $version, id: $id, text: $text, senderId: $senderId, clientTimestamp: $clientTimestamp)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MessagePayloadCopyWith<$Res>  {
+  factory $MessagePayloadCopyWith(MessagePayload value, $Res Function(MessagePayload) _then) = _$MessagePayloadCopyWithImpl;
+@useResult
+$Res call({
+ int version,@JsonKey(name: 'id') String id,@JsonKey(name: 'text') String text,@JsonKey(name: 'sender_id') String senderId,@JsonKey(name: 'client_timestamp') DateTime clientTimestamp
+});
+
+
+
+
+}
+/// @nodoc
+class _$MessagePayloadCopyWithImpl<$Res>
+    implements $MessagePayloadCopyWith<$Res> {
+  _$MessagePayloadCopyWithImpl(this._self, this._then);
+
+  final MessagePayload _self;
+  final $Res Function(MessagePayload) _then;
+
+/// Create a copy of MessagePayload
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? id = null,Object? text = null,Object? senderId = null,Object? clientTimestamp = null,}) {
+  return _then(_self.copyWith(
+version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,senderId: null == senderId ? _self.senderId : senderId // ignore: cast_nullable_to_non_nullable
+as String,clientTimestamp: null == clientTimestamp ? _self.clientTimestamp : clientTimestamp // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [MessagePayload].
+extension MessagePayloadPatterns on MessagePayload {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _MessagePayload value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _MessagePayload() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _MessagePayload value)  $default,){
+final _that = this;
+switch (_that) {
+case _MessagePayload():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _MessagePayload value)?  $default,){
+final _that = this;
+switch (_that) {
+case _MessagePayload() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _MessagePayload() when $default != null:
+return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp)  $default,) {final _that = this;
+switch (_that) {
+case _MessagePayload():
+return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp)?  $default,) {final _that = this;
+switch (_that) {
+case _MessagePayload() when $default != null:
+return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _MessagePayload extends MessagePayload {
+  const _MessagePayload({this.version = 1, @JsonKey(name: 'id') required this.id, @JsonKey(name: 'text') required this.text, @JsonKey(name: 'sender_id') required this.senderId, @JsonKey(name: 'client_timestamp') required this.clientTimestamp}): super._();
+  factory _MessagePayload.fromJson(Map<String, dynamic> json) => _$MessagePayloadFromJson(json);
+
+@override@JsonKey() final  int version;
+@override@JsonKey(name: 'id') final  String id;
+@override@JsonKey(name: 'text') final  String text;
+@override@JsonKey(name: 'sender_id') final  String senderId;
+@override@JsonKey(name: 'client_timestamp') final  DateTime clientTimestamp;
+
+/// Create a copy of MessagePayload
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$MessagePayloadCopyWith<_MessagePayload> get copyWith => __$MessagePayloadCopyWithImpl<_MessagePayload>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$MessagePayloadToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MessagePayload&&(identical(other.version, version) || other.version == version)&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.clientTimestamp, clientTimestamp) || other.clientTimestamp == clientTimestamp));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,version,id,text,senderId,clientTimestamp);
+
+@override
+String toString() {
+  return 'MessagePayload(version: $version, id: $id, text: $text, senderId: $senderId, clientTimestamp: $clientTimestamp)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$MessagePayloadCopyWith<$Res> implements $MessagePayloadCopyWith<$Res> {
+  factory _$MessagePayloadCopyWith(_MessagePayload value, $Res Function(_MessagePayload) _then) = __$MessagePayloadCopyWithImpl;
+@override @useResult
+$Res call({
+ int version,@JsonKey(name: 'id') String id,@JsonKey(name: 'text') String text,@JsonKey(name: 'sender_id') String senderId,@JsonKey(name: 'client_timestamp') DateTime clientTimestamp
+});
+
+
+
+
+}
+/// @nodoc
+class __$MessagePayloadCopyWithImpl<$Res>
+    implements _$MessagePayloadCopyWith<$Res> {
+  __$MessagePayloadCopyWithImpl(this._self, this._then);
+
+  final _MessagePayload _self;
+  final $Res Function(_MessagePayload) _then;
+
+/// Create a copy of MessagePayload
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? id = null,Object? text = null,Object? senderId = null,Object? clientTimestamp = null,}) {
+  return _then(_MessagePayload(
+version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,senderId: null == senderId ? _self.senderId : senderId // ignore: cast_nullable_to_non_nullable
+as String,clientTimestamp: null == clientTimestamp ? _self.clientTimestamp : clientTimestamp // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+// dart format on

@@ -1,0 +1,1 @@
+GRANT SELECT ON public.space_members TO authenticated

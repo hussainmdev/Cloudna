@@ -22,11 +22,7 @@ class VerifyPhraseUseCase {
   Future<Result<bool, Object>> call(String phrase) async {
     try {
       final keyPair = await _identityService.generateKeyPairFromPhrase(phrase);
-      print('Generated public key: ${keyPair.publicKeyBase64}');
-      print('Expected public key: $_publicKeyBase64');
-      print(keyPair.publicKeyBase64 == _publicKeyBase64);
       final Success<bool, Object> result = Success(keyPair.publicKeyBase64 == _publicKeyBase64);
-      print(result.data);
       return result;
     } catch (e) {
       return Failure(e);

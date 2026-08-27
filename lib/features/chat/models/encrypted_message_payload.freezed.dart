@@ -1,0 +1,286 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'encrypted_message_payload.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$EncryptedMessagePayload {
+
+ int get version;@JsonKey(name: 'id') String get id;@JsonKey(name: 'ciphertext') String get ciphertext;@JsonKey(name: 'created_at') DateTime get createdAt;
+/// Create a copy of EncryptedMessagePayload
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EncryptedMessagePayloadCopyWith<EncryptedMessagePayload> get copyWith => _$EncryptedMessagePayloadCopyWithImpl<EncryptedMessagePayload>(this as EncryptedMessagePayload, _$identity);
+
+  /// Serializes this EncryptedMessagePayload to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EncryptedMessagePayload&&(identical(other.version, version) || other.version == version)&&(identical(other.id, id) || other.id == id)&&(identical(other.ciphertext, ciphertext) || other.ciphertext == ciphertext)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,version,id,ciphertext,createdAt);
+
+@override
+String toString() {
+  return 'EncryptedMessagePayload(version: $version, id: $id, ciphertext: $ciphertext, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $EncryptedMessagePayloadCopyWith<$Res>  {
+  factory $EncryptedMessagePayloadCopyWith(EncryptedMessagePayload value, $Res Function(EncryptedMessagePayload) _then) = _$EncryptedMessagePayloadCopyWithImpl;
+@useResult
+$Res call({
+ int version,@JsonKey(name: 'id') String id,@JsonKey(name: 'ciphertext') String ciphertext,@JsonKey(name: 'created_at') DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$EncryptedMessagePayloadCopyWithImpl<$Res>
+    implements $EncryptedMessagePayloadCopyWith<$Res> {
+  _$EncryptedMessagePayloadCopyWithImpl(this._self, this._then);
+
+  final EncryptedMessagePayload _self;
+  final $Res Function(EncryptedMessagePayload) _then;
+
+/// Create a copy of EncryptedMessagePayload
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? id = null,Object? ciphertext = null,Object? createdAt = null,}) {
+  return _then(_self.copyWith(
+version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,ciphertext: null == ciphertext ? _self.ciphertext : ciphertext // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [EncryptedMessagePayload].
+extension EncryptedMessagePayloadPatterns on EncryptedMessagePayload {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _EncryptedMessagePayload value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _EncryptedMessagePayload() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _EncryptedMessagePayload value)  $default,){
+final _that = this;
+switch (_that) {
+case _EncryptedMessagePayload():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _EncryptedMessagePayload value)?  $default,){
+final _that = this;
+switch (_that) {
+case _EncryptedMessagePayload() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'ciphertext')  String ciphertext, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _EncryptedMessagePayload() when $default != null:
+return $default(_that.version,_that.id,_that.ciphertext,_that.createdAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'ciphertext')  String ciphertext, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+switch (_that) {
+case _EncryptedMessagePayload():
+return $default(_that.version,_that.id,_that.ciphertext,_that.createdAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'ciphertext')  String ciphertext, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+switch (_that) {
+case _EncryptedMessagePayload() when $default != null:
+return $default(_that.version,_that.id,_that.ciphertext,_that.createdAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _EncryptedMessagePayload extends EncryptedMessagePayload {
+  const _EncryptedMessagePayload({this.version = 1, @JsonKey(name: 'id') required this.id, @JsonKey(name: 'ciphertext') required this.ciphertext, @JsonKey(name: 'created_at') required this.createdAt}): super._();
+  factory _EncryptedMessagePayload.fromJson(Map<String, dynamic> json) => _$EncryptedMessagePayloadFromJson(json);
+
+@override@JsonKey() final  int version;
+@override@JsonKey(name: 'id') final  String id;
+@override@JsonKey(name: 'ciphertext') final  String ciphertext;
+@override@JsonKey(name: 'created_at') final  DateTime createdAt;
+
+/// Create a copy of EncryptedMessagePayload
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EncryptedMessagePayloadCopyWith<_EncryptedMessagePayload> get copyWith => __$EncryptedMessagePayloadCopyWithImpl<_EncryptedMessagePayload>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$EncryptedMessagePayloadToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EncryptedMessagePayload&&(identical(other.version, version) || other.version == version)&&(identical(other.id, id) || other.id == id)&&(identical(other.ciphertext, ciphertext) || other.ciphertext == ciphertext)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,version,id,ciphertext,createdAt);
+
+@override
+String toString() {
+  return 'EncryptedMessagePayload(version: $version, id: $id, ciphertext: $ciphertext, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EncryptedMessagePayloadCopyWith<$Res> implements $EncryptedMessagePayloadCopyWith<$Res> {
+  factory _$EncryptedMessagePayloadCopyWith(_EncryptedMessagePayload value, $Res Function(_EncryptedMessagePayload) _then) = __$EncryptedMessagePayloadCopyWithImpl;
+@override @useResult
+$Res call({
+ int version,@JsonKey(name: 'id') String id,@JsonKey(name: 'ciphertext') String ciphertext,@JsonKey(name: 'created_at') DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$EncryptedMessagePayloadCopyWithImpl<$Res>
+    implements _$EncryptedMessagePayloadCopyWith<$Res> {
+  __$EncryptedMessagePayloadCopyWithImpl(this._self, this._then);
+
+  final _EncryptedMessagePayload _self;
+  final $Res Function(_EncryptedMessagePayload) _then;
+
+/// Create a copy of EncryptedMessagePayload
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? id = null,Object? ciphertext = null,Object? createdAt = null,}) {
+  return _then(_EncryptedMessagePayload(
+version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,ciphertext: null == ciphertext ? _self.ciphertext : ciphertext // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+// dart format on

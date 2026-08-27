@@ -14,6 +14,8 @@ List<RouteBase> get $appRoutes => [
   $recoveryPhraseRoute,
   $restoreIdentityRoute,
   $splashRoute,
+  $pairingRoute,
+  $chatRoute,
 ];
 
 RouteBase get $homeRoute => GoRouteData.$route(
@@ -186,6 +188,58 @@ mixin $SplashRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/splash');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $pairingRoute => GoRouteData.$route(
+  path: '/pairing',
+  hasOverriddenOnExit: false,
+  factory: $PairingRoute._fromState,
+);
+
+mixin $PairingRoute on GoRouteData {
+  static PairingRoute _fromState(GoRouterState state) => const PairingRoute();
+
+  @override
+  String get location => GoRouteData.$location('/pairing');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $chatRoute => GoRouteData.$route(
+  path: '/chat',
+  hasOverriddenOnExit: false,
+  factory: $ChatRoute._fromState,
+);
+
+mixin $ChatRoute on GoRouteData {
+  static ChatRoute _fromState(GoRouterState state) => const ChatRoute();
+
+  @override
+  String get location => GoRouteData.$location('/chat');
 
   @override
   void go(BuildContext context) => context.go(location);

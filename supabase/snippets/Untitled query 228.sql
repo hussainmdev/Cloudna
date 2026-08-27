@@ -1,0 +1,1 @@
+grant insert on table public.pairing_requests to authenticated;

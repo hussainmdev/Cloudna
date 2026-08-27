@@ -1,0 +1,1 @@
+drop function if exists hanlde_before_pairing_insert() cascade;

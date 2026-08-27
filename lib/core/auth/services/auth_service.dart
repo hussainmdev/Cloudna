@@ -1,5 +1,5 @@
+import 'package:cloudna/core/models/app_user.dart';
 import 'package:cloudna/core/providers/supabase_client_provider.dart';
-import 'package:cloudna/core/shared/models/app_user.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/utils/app_logger.dart';
 import 'package:cloudna/core/utils/email_synthesizer.dart';
@@ -124,7 +124,6 @@ class SupabaseAuthService implements AuthService {
     required String publicKeyBase64,
   }) async {
     try {
-      print(EmailSynthesizer.synthesizeEmail(userTag));
       await _authClient.signUp(
         password: password,
         email: EmailSynthesizer.synthesizeEmail(userTag),

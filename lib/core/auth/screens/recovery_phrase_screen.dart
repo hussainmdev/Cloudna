@@ -27,7 +27,7 @@ class RecoveryPhraseScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Please write down these secret 12 words in order and keep them in a safe place. These words are the only way to restore access to your space data when you log in',
+                'Please write down these secret 12 words in order and keep them in a safe place. They are the only way to login to your account',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
@@ -65,7 +65,7 @@ class RecoveryPhraseScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Do not share your recovery phrase with anyone. We will never ask you for it.',
+                'Do not share your recovery phrase with anyone.',
                 style: Theme.of(context).textTheme.bodyMedium,
                 textAlign: .center,
               ),
@@ -74,7 +74,7 @@ class RecoveryPhraseScreen extends ConsumerWidget {
                 onPressed: () async {
                   await ref.read(backupConfirmationProvider.notifier).markPhraseAsStored();
                   if (context.mounted) {
-                    HomeRoute().go(context);
+                    PairingRoute().go(context);
                   }
                   ref.invalidate(recoveryPhraseProvider);
                 },

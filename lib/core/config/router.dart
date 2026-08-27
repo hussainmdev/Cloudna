@@ -1,8 +1,9 @@
 import 'package:cloudna/core/auth/enums/auth_status.dart';
 import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
-import 'package:cloudna/core/config/auth_change_notifier.dart';
+import 'package:cloudna/core/config/router_listenable.dart';
 import 'package:cloudna/core/config/routes.dart';
 import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
+import 'package:cloudna/core/space/providers/space_state_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -10,12 +11,12 @@ part 'router.g.dart';
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
-  final refreshListenable = AuthChangeNotifier(ref);
+  final refreshListenable = RouterListenable(ref);
   return GoRouter(
     debugLogDiagnostics: true,
     routes: $appRoutes,
     refreshListenable: refreshListenable,
-    initialLocation: const HomeRoute().location,
+    initialLocation: const ChatRoute().location,
     redirect: (context, state) {
       final authState = ref.read(authStateProvider);
       final status = authState.status;
@@ -23,10 +24,12 @@ GoRouter router(Ref ref) {
       final isRegistering =
           state.matchedLocation == const RegisterRoute().location ||
           state.matchedLocation.startsWith('/recovery-phrase');
-
+      final isPairing = state.matchedLocation == const PairingRoute().location;
       final isRecoveryPhraseStored =
           ref.read(backupConfirmationProvider).value ?? false;
 
+      final hasSpaceKey = ref.read(spaceStateProvider).value != null;
+      final isLoadingSpace = ref.read(spaceStateProvider).isLoading;
       switch (status) {
         case AuthStatus.unauthenticated:
           if (isLoggingIn || isRegistering) {
@@ -34,14 +37,21 @@ GoRouter router(Ref ref) {
           }
           return const LoginRoute().location;
         case AuthStatus.authenticated:
-          if (!isLoggingIn && !isRegistering && !isRecoveryPhraseStored) {
-            return const RestoreIdentityRoute().location;
+          if (!isRecoveryPhraseStored) {
+            return const RecoveryPhraseRoute().location;
           }
-          if (isLoggingIn){
-            return const HomeRoute().location;
+          if (isLoadingSpace){
+            return const SplashRoute().location;
           }
+          if (!hasSpaceKey) {
+            return const PairingRoute().location;
+          }
+          if (isLoggingIn || isRegistering || isPairing) {
+            return const ChatRoute().location;
+          }
+          return null;
         case AuthStatus.initial:
-          return SplashRoute().location;
+          return const SplashRoute().location;
       }
     },
   );

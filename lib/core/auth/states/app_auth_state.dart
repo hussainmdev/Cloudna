@@ -1,4 +1,4 @@
-import 'package:cloudna/core/shared/models/app_user.dart';
+import 'package:cloudna/core/models/app_user.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:cloudna/core/auth/enums/auth_status.dart';
 
