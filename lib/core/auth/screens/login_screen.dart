@@ -1,4 +1,4 @@
-git import 'package:cloudna/core/auth/providers/auth_controller.dart';
+import 'package:cloudna/core/auth/providers/auth_controller.dart';
 import 'package:cloudna/core/config/routes.dart';
 import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
