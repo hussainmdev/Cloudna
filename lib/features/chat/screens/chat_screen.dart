@@ -1,5 +1,7 @@
+import 'package:cloudna/core/widgets/logout_dialog.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:cloudna/features/chat/providers/chat_notifier_provider.dart';
@@ -9,9 +11,22 @@ class ChatScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textController = TextEditingController();
+    final textController = useTextEditingController();
     return Scaffold(
-      appBar: AppBar(title: const Text('Chat')),
+      appBar: AppBar(
+        title: const Text('Chat'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (ctx) => const LogoutDialog(),
+              );
+            },
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Expanded(
