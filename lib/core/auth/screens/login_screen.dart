@@ -1,4 +1,4 @@
-import 'package:cloudna/core/auth/providers/auth_controller.dart';
+git import 'package:cloudna/core/auth/providers/auth_controller.dart';
 import 'package:cloudna/core/config/routes.dart';
 import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
@@ -89,9 +89,9 @@ class LoginScreen extends HookConsumerWidget {
                           .read(authControllerProvider.notifier)
                           .login(phraseController.text);
                       if (!result) return;
-                      ref.read(backupConfirmationProvider.notifier).markPhraseAsStored();
+                      await ref.read(backupConfirmationProvider.notifier).markPhraseAsStored();
                       if (!context.mounted) return;
-                      HomeRoute().go(context);
+                      ChatRoute().go(context);
                     },
                     isLoading: isLoading,
                   ),

@@ -29,8 +29,10 @@ class UserIdentityService implements IUserIdentityService {
   final X25519 _algorithm;
 
   Mnemonic _generateMnemonicFromPhrase(String words) {
+    print(words);
     final cleanWords = words.trim().replaceAll(RegExp(r'\s+'), ' ');
-    return Mnemonic.fromSentence(cleanWords, Language.english);
+    print(cleanWords);
+    return Mnemonic.fromSentence(words, Language.english);
   }
   @override
 

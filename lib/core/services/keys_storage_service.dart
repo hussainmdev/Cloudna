@@ -58,8 +58,9 @@ class KeysStorageService implements IKeysStorageService {
     try {
       await _hiveBox.put(_publicKeyStorageKey, publicKey);
       await _hiveBox.put(_didStorePhraseKey, false);
-    } catch (_) {
+    } catch (e) {
       await _secureStorage.delete(key: _privateKeyStorageKey);
+      print(e.toString());
       rethrow;
     }
   }

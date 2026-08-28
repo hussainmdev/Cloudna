@@ -1,10 +1,9 @@
-import 'package:cloudna/core/auth/providers/auth_controller.dart';
 import 'package:cloudna/core/config/routes.dart';
 import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
+import 'package:cloudna/core/widgets/logout_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 class RestoreIdentityScreen extends ConsumerStatefulWidget {
   const RestoreIdentityScreen({super.key});
@@ -95,16 +94,8 @@ class _ConfirmRecoveryPhraseScreenState
                           Align(
                             alignment: Alignment.centerLeft,
                             child: TextButton(
-                              onPressed: () async {
-                                final shouldLogOut = await _showRefreshDialog(
-                                  context,
-                                  ref,
-                                );
-                                if (shouldLogOut == true) {
-                                  await ref
-                                      .read(authControllerProvider.notifier)
-                                      .logOut();
-                                }
+                              onPressed: (){
+                                showDialog(context: context, builder: (ctx) => const LogoutDialog());
                               },
                               child: const Text(
                                 'Lost your recovery phrase? Log out and create new account',
@@ -154,32 +145,6 @@ class _ConfirmRecoveryPhraseScreenState
           ),
         ),
       ),
-    );
-  }
-
-  Future<bool?> _showRefreshDialog(BuildContext context, WidgetRef ref) {
-    return showDialog<bool>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Log out'),
-          content: const Text('Are you sure you want to log out?'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                context.pop(false);
-              },
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () {
-                context.pop(true);
-              },
-              child: const Text('Log out'),
-            ),
-          ],
-        );
-      },
     );
   }
 }
