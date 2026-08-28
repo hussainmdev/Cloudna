@@ -30,8 +30,6 @@ GoRouter router(Ref ref) {
 
       final hasSpaceKey = ref.read(spaceStateProvider).value != null;
       final isLoadingSpace = ref.read(spaceStateProvider).isLoading;
-      print('has space key: $hasSpaceKey');
-      print('is loading space: $isLoadingSpace');
       switch (status) {
         case AuthStatus.unauthenticated:
           if (isLoggingIn || isRegistering) {
@@ -43,10 +41,9 @@ GoRouter router(Ref ref) {
             return const RecoveryPhraseRoute().location;
           }
           if (isLoadingSpace){
-            print('showing loading spacce key');
             return const SplashRoute().location;
           }
-          if (!hasSpaceKey) {
+          if (!hasSpaceKey && !isPairing) {
             return const PairingRoute().location;
           }
           return const ChatRoute().location;
