@@ -1,6 +1,10 @@
+import 'dart:async';
+
+import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/repos/chat_repo.dart';
+import 'package:cloudna/features/chat/repos/realtime_indicators_repo.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -8,6 +12,9 @@ part 'chat_notifier_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 class ChatNotifier extends _$ChatNotifier {
+  Timer? _timer;
+  bool _isTyping = false;
+
   @override
   Stream<List<Message>> build() {
     final chatRepo = ref.watch(chatRepoProvider);
@@ -43,7 +50,32 @@ class ChatNotifier extends _$ChatNotifier {
     });
   }
 
+  void onTextChanged(String _) {
+    if (!_isTyping) {
+      _isTyping = true;
+      _sendTyping(true);
+    }
+
+    _timer?.cancel();
+    _timer = Timer(const Duration(seconds: 3), () {
+      _isTyping = false;
+      _sendTyping(false);
+    });
+  }
+
+  Future<void> _sendTyping(bool isTyping) async {
+    final realtimeRepo = ref.read(realtimeIndicatorsRepoProvider);
+    final userId = ref.read(authStateProvider).user?.id;
+    if (userId == null) return;
+    await realtimeRepo.sendTyping(isTyping: isTyping, userId: userId);
+  }
+
   void sendMessage(String text) async {
+    _timer?.cancel();
+    if (_isTyping) {
+      _isTyping = false;
+      _sendTyping(false);
+    }
     final chatRepo = ref.read(chatRepoProvider);
     if (chatRepo == null) return;
     final uuid = const Uuid();

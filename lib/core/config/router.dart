@@ -24,7 +24,6 @@ GoRouter router(Ref ref) {
       final isRegistering =
           state.matchedLocation == const RegisterRoute().location ||
           state.matchedLocation.startsWith('/recovery-phrase');
-      final isPairing = state.matchedLocation == const PairingRoute().location;
       final isRecoveryPhraseStored =
           ref.read(backupConfirmationProvider).value ?? false;
 
@@ -43,7 +42,7 @@ GoRouter router(Ref ref) {
           if (isLoadingSpace){
             return const SplashRoute().location;
           }
-          if (!hasSpaceKey && !isPairing) {
+          if (!hasSpaceKey) {
             return const PairingRoute().location;
           }
           return const ChatRoute().location;

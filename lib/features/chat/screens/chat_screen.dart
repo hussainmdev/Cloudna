@@ -1,5 +1,6 @@
 import 'package:cloudna/core/widgets/logout_dialog.dart';
 import 'package:cloudna/features/chat/models/message.dart';
+import 'package:cloudna/features/chat/providers/chat_realtime_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -12,9 +13,23 @@ class ChatScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textController = useTextEditingController();
+    final isOnline = ref.watch(
+      chatRealtimeProvider.select(
+        (state) => state.value?.isPartnerOnline ?? false,
+      ),
+    );
+    final isTyping = ref.watch(
+      chatRealtimeProvider.select(
+        (state) => state.value?.isPartnerTyping ?? false,
+      ),
+    );
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Chat'),
+        title: !isOnline
+            ? const Text('Offline')
+            : isTyping
+            ? const Text('Typing...')
+            : const Text('Online'),
         actions: [
           IconButton(
             onPressed: () {
@@ -55,6 +70,7 @@ class ChatScreen extends HookConsumerWidget {
                     minLines: 1,
                     maxLines: 3,
                     controller: textController,
+                    onChanged: ref.read(chatProvider.notifier).onTextChanged,
                     keyboardType: TextInputType.multiline,
                     decoration: InputDecoration(
                       filled: true,

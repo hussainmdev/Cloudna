@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'space_state_provider.g.dart';
 
+// TODO: make sure to split key and id because key is very sensitive data and id is used regularly which may lead to accidental exposure of the key. Consider using a separate provider for the id that does not expose the key.
 @Riverpod(keepAlive: true)
 Stream<SpaceState?> spaceState(Ref ref) {
   final userId = ref.watch(authStateProvider).user?.id;
