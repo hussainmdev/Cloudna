@@ -70,7 +70,9 @@ class ChatScreen extends HookConsumerWidget {
                     minLines: 1,
                     maxLines: 3,
                     controller: textController,
-                    onChanged: ref.read(chatProvider.notifier).onTextChanged,
+                    onChanged: (_){
+                      ref.read(chatProvider.notifier).onTextChanged();
+                    },
                     keyboardType: TextInputType.multiline,
                     decoration: InputDecoration(
                       filled: true,
