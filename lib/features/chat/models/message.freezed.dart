@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Message {
 
- String get id; String get text; DateTime get timestamp; bool get isMine; bool get isSending;
+ String get id; String get text; DateTime get timestamp; bool get isMine; DateTime? get lastEditedAt; bool get isSending;
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $MessageCopyWith<Message> get copyWith => _$MessageCopyWithImpl<Message>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Message&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.isMine, isMine) || other.isMine == isMine)&&(identical(other.isSending, isSending) || other.isSending == isSending));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Message&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.isMine, isMine) || other.isMine == isMine)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt)&&(identical(other.isSending, isSending) || other.isSending == isSending));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,text,timestamp,isMine,isSending);
+int get hashCode => Object.hash(runtimeType,id,text,timestamp,isMine,lastEditedAt,isSending);
 
 @override
 String toString() {
-  return 'Message(id: $id, text: $text, timestamp: $timestamp, isMine: $isMine, isSending: $isSending)';
+  return 'Message(id: $id, text: $text, timestamp: $timestamp, isMine: $isMine, lastEditedAt: $lastEditedAt, isSending: $isSending)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $MessageCopyWith<$Res>  {
   factory $MessageCopyWith(Message value, $Res Function(Message) _then) = _$MessageCopyWithImpl;
 @useResult
 $Res call({
- String id, String text, DateTime timestamp, bool isMine, bool isSending
+ String id, String text, DateTime timestamp, bool isMine, DateTime? lastEditedAt, bool isSending
 });
 
 
@@ -65,13 +65,14 @@ class _$MessageCopyWithImpl<$Res>
 
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? text = null,Object? timestamp = null,Object? isMine = null,Object? isSending = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? text = null,Object? timestamp = null,Object? isMine = null,Object? lastEditedAt = freezed,Object? isSending = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
 as DateTime,isMine: null == isMine ? _self.isMine : isMine // ignore: cast_nullable_to_non_nullable
-as bool,isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
+as bool,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -157,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String text,  DateTime timestamp,  bool isMine,  bool isSending)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String text,  DateTime timestamp,  bool isMine,  DateTime? lastEditedAt,  bool isSending)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Message() when $default != null:
-return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.isSending);case _:
+return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEditedAt,_that.isSending);case _:
   return orElse();
 
 }
@@ -178,10 +179,10 @@ return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.isSending
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String text,  DateTime timestamp,  bool isMine,  bool isSending)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String text,  DateTime timestamp,  bool isMine,  DateTime? lastEditedAt,  bool isSending)  $default,) {final _that = this;
 switch (_that) {
 case _Message():
-return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.isSending);case _:
+return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEditedAt,_that.isSending);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +199,10 @@ return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.isSending
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String text,  DateTime timestamp,  bool isMine,  bool isSending)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String text,  DateTime timestamp,  bool isMine,  DateTime? lastEditedAt,  bool isSending)?  $default,) {final _that = this;
 switch (_that) {
 case _Message() when $default != null:
-return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.isSending);case _:
+return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEditedAt,_that.isSending);case _:
   return null;
 
 }
@@ -213,13 +214,14 @@ return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.isSending
 @JsonSerializable()
 
 class _Message extends Message {
-  const _Message({required this.id, required this.text, required this.timestamp, required this.isMine, this.isSending = false}): super._();
+  const _Message({required this.id, required this.text, required this.timestamp, required this.isMine, this.lastEditedAt, this.isSending = false}): super._();
   factory _Message.fromJson(Map<String, dynamic> json) => _$MessageFromJson(json);
 
 @override final  String id;
 @override final  String text;
 @override final  DateTime timestamp;
 @override final  bool isMine;
+@override final  DateTime? lastEditedAt;
 @override@JsonKey() final  bool isSending;
 
 /// Create a copy of Message
@@ -235,16 +237,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Message&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.isMine, isMine) || other.isMine == isMine)&&(identical(other.isSending, isSending) || other.isSending == isSending));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Message&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.isMine, isMine) || other.isMine == isMine)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt)&&(identical(other.isSending, isSending) || other.isSending == isSending));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,text,timestamp,isMine,isSending);
+int get hashCode => Object.hash(runtimeType,id,text,timestamp,isMine,lastEditedAt,isSending);
 
 @override
 String toString() {
-  return 'Message(id: $id, text: $text, timestamp: $timestamp, isMine: $isMine, isSending: $isSending)';
+  return 'Message(id: $id, text: $text, timestamp: $timestamp, isMine: $isMine, lastEditedAt: $lastEditedAt, isSending: $isSending)';
 }
 
 
@@ -255,7 +257,7 @@ abstract mixin class _$MessageCopyWith<$Res> implements $MessageCopyWith<$Res> {
   factory _$MessageCopyWith(_Message value, $Res Function(_Message) _then) = __$MessageCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String text, DateTime timestamp, bool isMine, bool isSending
+ String id, String text, DateTime timestamp, bool isMine, DateTime? lastEditedAt, bool isSending
 });
 
 
@@ -272,13 +274,14 @@ class __$MessageCopyWithImpl<$Res>
 
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? text = null,Object? timestamp = null,Object? isMine = null,Object? isSending = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? text = null,Object? timestamp = null,Object? isMine = null,Object? lastEditedAt = freezed,Object? isSending = null,}) {
   return _then(_Message(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
 as DateTime,isMine: null == isMine ? _self.isMine : isMine // ignore: cast_nullable_to_non_nullable
-as bool,isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
+as bool,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MessagePayload {
 
- int get version;@JsonKey(name: 'id') String get id;@JsonKey(name: 'text') String get text;@JsonKey(name: 'sender_id') String get senderId;@JsonKey(name: 'client_timestamp') DateTime get clientTimestamp;
+ int get version;@JsonKey(name: 'id') String get id;@JsonKey(name: 'text') String get text;@JsonKey(name: 'sender_id') String get senderId;@JsonKey(name: 'client_timestamp') DateTime get clientTimestamp;@JsonKey(name: 'last_edited_at') DateTime? get lastEditedAt;
 /// Create a copy of MessagePayload
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $MessagePayloadCopyWith<MessagePayload> get copyWith => _$MessagePayloadCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MessagePayload&&(identical(other.version, version) || other.version == version)&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.clientTimestamp, clientTimestamp) || other.clientTimestamp == clientTimestamp));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MessagePayload&&(identical(other.version, version) || other.version == version)&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.clientTimestamp, clientTimestamp) || other.clientTimestamp == clientTimestamp)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,version,id,text,senderId,clientTimestamp);
+int get hashCode => Object.hash(runtimeType,version,id,text,senderId,clientTimestamp,lastEditedAt);
 
 @override
 String toString() {
-  return 'MessagePayload(version: $version, id: $id, text: $text, senderId: $senderId, clientTimestamp: $clientTimestamp)';
+  return 'MessagePayload(version: $version, id: $id, text: $text, senderId: $senderId, clientTimestamp: $clientTimestamp, lastEditedAt: $lastEditedAt)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $MessagePayloadCopyWith<$Res>  {
   factory $MessagePayloadCopyWith(MessagePayload value, $Res Function(MessagePayload) _then) = _$MessagePayloadCopyWithImpl;
 @useResult
 $Res call({
- int version,@JsonKey(name: 'id') String id,@JsonKey(name: 'text') String text,@JsonKey(name: 'sender_id') String senderId,@JsonKey(name: 'client_timestamp') DateTime clientTimestamp
+ int version,@JsonKey(name: 'id') String id,@JsonKey(name: 'text') String text,@JsonKey(name: 'sender_id') String senderId,@JsonKey(name: 'client_timestamp') DateTime clientTimestamp,@JsonKey(name: 'last_edited_at') DateTime? lastEditedAt
 });
 
 
@@ -65,14 +65,15 @@ class _$MessagePayloadCopyWithImpl<$Res>
 
 /// Create a copy of MessagePayload
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? id = null,Object? text = null,Object? senderId = null,Object? clientTimestamp = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? id = null,Object? text = null,Object? senderId = null,Object? clientTimestamp = null,Object? lastEditedAt = freezed,}) {
   return _then(_self.copyWith(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,senderId: null == senderId ? _self.senderId : senderId // ignore: cast_nullable_to_non_nullable
 as String,clientTimestamp: null == clientTimestamp ? _self.clientTimestamp : clientTimestamp // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -157,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp, @JsonKey(name: 'last_edited_at')  DateTime? lastEditedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MessagePayload() when $default != null:
-return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp);case _:
+return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp,_that.lastEditedAt);case _:
   return orElse();
 
 }
@@ -178,10 +179,10 @@ return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTim
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp, @JsonKey(name: 'last_edited_at')  DateTime? lastEditedAt)  $default,) {final _that = this;
 switch (_that) {
 case _MessagePayload():
-return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp);case _:
+return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp,_that.lastEditedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +199,10 @@ return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTim
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int version, @JsonKey(name: 'id')  String id, @JsonKey(name: 'text')  String text, @JsonKey(name: 'sender_id')  String senderId, @JsonKey(name: 'client_timestamp')  DateTime clientTimestamp, @JsonKey(name: 'last_edited_at')  DateTime? lastEditedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _MessagePayload() when $default != null:
-return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp);case _:
+return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTimestamp,_that.lastEditedAt);case _:
   return null;
 
 }
@@ -213,7 +214,7 @@ return $default(_that.version,_that.id,_that.text,_that.senderId,_that.clientTim
 @JsonSerializable()
 
 class _MessagePayload extends MessagePayload {
-  const _MessagePayload({this.version = 1, @JsonKey(name: 'id') required this.id, @JsonKey(name: 'text') required this.text, @JsonKey(name: 'sender_id') required this.senderId, @JsonKey(name: 'client_timestamp') required this.clientTimestamp}): super._();
+  const _MessagePayload({this.version = 2, @JsonKey(name: 'id') required this.id, @JsonKey(name: 'text') required this.text, @JsonKey(name: 'sender_id') required this.senderId, @JsonKey(name: 'client_timestamp') required this.clientTimestamp, @JsonKey(name: 'last_edited_at') this.lastEditedAt}): super._();
   factory _MessagePayload.fromJson(Map<String, dynamic> json) => _$MessagePayloadFromJson(json);
 
 @override@JsonKey() final  int version;
@@ -221,6 +222,7 @@ class _MessagePayload extends MessagePayload {
 @override@JsonKey(name: 'text') final  String text;
 @override@JsonKey(name: 'sender_id') final  String senderId;
 @override@JsonKey(name: 'client_timestamp') final  DateTime clientTimestamp;
+@override@JsonKey(name: 'last_edited_at') final  DateTime? lastEditedAt;
 
 /// Create a copy of MessagePayload
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +237,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MessagePayload&&(identical(other.version, version) || other.version == version)&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.clientTimestamp, clientTimestamp) || other.clientTimestamp == clientTimestamp));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MessagePayload&&(identical(other.version, version) || other.version == version)&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.clientTimestamp, clientTimestamp) || other.clientTimestamp == clientTimestamp)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,version,id,text,senderId,clientTimestamp);
+int get hashCode => Object.hash(runtimeType,version,id,text,senderId,clientTimestamp,lastEditedAt);
 
 @override
 String toString() {
-  return 'MessagePayload(version: $version, id: $id, text: $text, senderId: $senderId, clientTimestamp: $clientTimestamp)';
+  return 'MessagePayload(version: $version, id: $id, text: $text, senderId: $senderId, clientTimestamp: $clientTimestamp, lastEditedAt: $lastEditedAt)';
 }
 
 
@@ -255,7 +257,7 @@ abstract mixin class _$MessagePayloadCopyWith<$Res> implements $MessagePayloadCo
   factory _$MessagePayloadCopyWith(_MessagePayload value, $Res Function(_MessagePayload) _then) = __$MessagePayloadCopyWithImpl;
 @override @useResult
 $Res call({
- int version,@JsonKey(name: 'id') String id,@JsonKey(name: 'text') String text,@JsonKey(name: 'sender_id') String senderId,@JsonKey(name: 'client_timestamp') DateTime clientTimestamp
+ int version,@JsonKey(name: 'id') String id,@JsonKey(name: 'text') String text,@JsonKey(name: 'sender_id') String senderId,@JsonKey(name: 'client_timestamp') DateTime clientTimestamp,@JsonKey(name: 'last_edited_at') DateTime? lastEditedAt
 });
 
 
@@ -272,14 +274,15 @@ class __$MessagePayloadCopyWithImpl<$Res>
 
 /// Create a copy of MessagePayload
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? id = null,Object? text = null,Object? senderId = null,Object? clientTimestamp = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? id = null,Object? text = null,Object? senderId = null,Object? clientTimestamp = null,Object? lastEditedAt = freezed,}) {
   return _then(_MessagePayload(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,senderId: null == senderId ? _self.senderId : senderId // ignore: cast_nullable_to_non_nullable
 as String,clientTimestamp: null == clientTimestamp ? _self.clientTimestamp : clientTimestamp // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

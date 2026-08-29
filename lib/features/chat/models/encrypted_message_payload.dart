@@ -10,7 +10,6 @@ abstract class EncryptedMessagePayload with _$EncryptedMessagePayload {
   const EncryptedMessagePayload._();
 
   const factory EncryptedMessagePayload({
-    @Default(1) int version,
     @JsonKey(name: 'id') required String id,
     @JsonKey(name: 'ciphertext') required String ciphertext,
     @JsonKey(name: 'created_at') required DateTime createdAt,

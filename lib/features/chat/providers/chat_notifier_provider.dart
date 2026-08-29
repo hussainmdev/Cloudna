@@ -63,6 +63,22 @@ class ChatNotifier extends _$ChatNotifier {
     });
   }
 
+  Future<void> deleteMessage(String messageId) async {
+    final chatRepo = ref.read(chatRepoProvider);
+    if (chatRepo == null) return;
+    final oldList = state.value ?? [];
+    state = AsyncData(
+      oldList.where((message) => message.id != messageId).toList() ?? [],
+    );
+    final result = await chatRepo.deleteMessage(messageId);
+    switch (result) {
+      case Success<void, Object>():
+        break;
+      case Failure<void, Object>():
+        state = AsyncData(oldList);
+    }
+  }
+
   Future<void> _sendTyping(bool isTyping) async {
     final realtimeRepo = ref.read(realtimeIndicatorsRepoProvider);
     final userId = ref.read(authStateProvider).user?.id;

@@ -33,6 +33,10 @@ abstract class IChatRepo {
   Future<Result<Message, Object>> decryptMessage(
     EncryptedMessagePayload payload,
   );
+
+  Future<Result<void, Object>> deleteMessage(String messageId);
+
+  Future<Result<void, Object>> editMessage(Message message);
 }
 
 class ChatRepo implements IChatRepo {
@@ -43,6 +47,50 @@ class ChatRepo implements IChatRepo {
 
   ChatRepo(this._userId, this._spaceState, this._cryptoService, this._client);
 
+  @override
+  Future<Result<void, Object>> deleteMessage(String messageId) async {
+    try {
+      await _client.from('messages').delete().eq('id', messageId);
+      return Success(null);
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to delete message',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Failure(e);
+    }
+  }
+
+  @override
+  Future<Result<void, Object>> editMessage(Message message) async {
+    final payload = MessagePayload(
+      id: message.id,
+      text: message.text,
+      senderId: _userId,
+      clientTimestamp: message.timestamp,
+      lastEditedAt: message.lastEditedAt,
+    );
+    try {
+      final encryptedPayload = await _cryptoService.encryptBytes(
+        bytes: utf8.encode(jsonEncode(payload.toJson())),
+        secretKeyBytes: _spaceState.spaceKey,
+      );
+      final cipherText = base64UrlEncode(encryptedPayload);
+      await _client
+          .from('messages')
+          .update({'ciphertext': cipherText})
+          .eq('id', message.id);
+      return Success(null);
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to edit message',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Failure(e);
+    }
+  }
 
   @override
   Future<Result<Message, Object>> decryptMessage(
@@ -103,7 +151,8 @@ class ChatRepo implements IChatRepo {
       id: message.id,
       text: message.text,
       senderId: _userId,
-      clientTimestamp: DateTime.now().toUtc(),
+      clientTimestamp: message.timestamp,
+      lastEditedAt: message.lastEditedAt,
     );
     try {
       final encryptedPayload = await _cryptoService.encryptBytes(

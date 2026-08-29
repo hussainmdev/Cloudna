@@ -13,6 +13,7 @@ abstract class Message with _$Message {
     required String text,
     required DateTime timestamp,
     required bool isMine,
+    DateTime? lastEditedAt,
     @Default(false) bool isSending,
   }) = _Message;
 
