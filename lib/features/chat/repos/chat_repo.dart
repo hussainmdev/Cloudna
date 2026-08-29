@@ -79,7 +79,9 @@ class ChatRepo implements IChatRepo {
       final cipherText = base64UrlEncode(encryptedPayload);
       await _client
           .from('messages')
-          .update({'ciphertext': cipherText})
+          .update({
+            'ciphertext': cipherText,
+          })
           .eq('id', message.id);
       return Success(null);
     } catch (e, stackTrace) {
@@ -108,6 +110,7 @@ class ChatRepo implements IChatRepo {
         text: decryptedPayload.text,
         timestamp: decryptedPayload.clientTimestamp,
         isMine: decryptedPayload.senderId == _userId,
+        lastEditedAt: decryptedPayload.lastEditedAt,
       );
       return Success(message);
     } catch (e, stackTrace) {
@@ -132,12 +135,16 @@ class ChatRepo implements IChatRepo {
           for (final row in rows) {
             final id = row['id'] as String;
             final cipherText = row['ciphertext'] as String;
-            final timestamp = DateTime.parse(row['created_at'] as String);
+            final createdAT = DateTime.parse(row['created_at'] as String);
+            final lastEditedAt = DateTime.tryParse(
+              row['last_edited_at'] as String? ?? '',
+            );
             messages.add(
               EncryptedMessagePayload(
                 id: id,
                 ciphertext: cipherText,
-                createdAt: timestamp,
+                createdAt: createdAT,
+                lastEditedAt: lastEditedAt,
               ),
             );
           }

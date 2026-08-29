@@ -28,7 +28,7 @@ class ChatNotifier extends _$ChatNotifier {
       final currentMessages = state.value ?? [];
       for (final encryptedMessage in encryptedMessages) {
         final index = currentMessages.indexWhere(
-          (message) => message.id == encryptedMessage.id,
+          (message) => message.id == encryptedMessage.id && encryptedMessage.lastEditedAt == message.lastEditedAt,
         );
         if (index != -1) {
           decryptedMessages.insert(
@@ -77,6 +77,28 @@ class ChatNotifier extends _$ChatNotifier {
       case Failure<void, Object>():
         state = AsyncData(oldList);
     }
+  }
+
+  Future<void> editMessage(String messageId, newText) {
+    final chatRepo = ref.read(chatRepoProvider);
+    if (chatRepo == null) return Future.value();
+    final oldList = state.value ?? [];
+    final index = oldList.indexWhere((message) => message.id == messageId);
+    if (index == -1) return Future.value();
+    final updatedMessage = oldList[index].copyWith(
+      text: newText,
+      lastEditedAt: DateTime.now().toUtc(),
+    );
+    final newList = List<Message>.from(oldList)..[index] = updatedMessage;
+    state = AsyncData(newList);
+    return chatRepo.editMessage(updatedMessage).then((result) {
+      switch (result) {
+        case Success<void, Object>():
+          break;
+        case Failure<void, Object>():
+          state = AsyncData(oldList);
+      }
+    });
   }
 
   Future<void> _sendTyping(bool isTyping) async {

@@ -1,1 +1,1 @@
-enum MessageAction { delete, edit, copy }
+enum MessageAction { copy, edit, delete}

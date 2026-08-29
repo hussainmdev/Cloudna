@@ -34,28 +34,19 @@ class ChatBubble extends StatelessWidget {
         requestFocus: false,
         builder: (ctx) => SimpleDialog(
           title: const Text('Select Action'),
-          children: [
-            SimpleDialogOption(
+          children: List.generate(MessageAction.values.length, (index) {
+            final action = MessageAction.values[index];
+            return SimpleDialogOption(
               onPressed: () {
                 context.pop();
                 onActionTriggered(
                   messageId: message.id,
-                  action: MessageAction.copy,
+                  action: action,
                 );
               },
-              child: const Text('Copy'),
-            ),
-            SimpleDialogOption(
-              onPressed: () {
-                context.pop();
-                onActionTriggered(
-                  messageId: message.id,
-                  action: MessageAction.delete,
-                );
-              },
-              child: const Text('Delete'),
-            ),
-          ],
+              child: Text(action.name),
+            );
+          })
         ),
       );
     }
@@ -104,6 +95,16 @@ class ChatBubble extends StatelessWidget {
                               fontSize: 10,
                             ),
                           ),
+                          if (message.lastEditedAt != null)
+                            Text(
+                              ' (edited)',
+                              style: TextStyle(
+                                color: message.isMine
+                                    ? Colors.white70
+                                    : Colors.black54,
+                                fontSize: 10,
+                              ),
+                            ),
                           if (message.isSending)
                             const SizedBox(
                               width: 12,

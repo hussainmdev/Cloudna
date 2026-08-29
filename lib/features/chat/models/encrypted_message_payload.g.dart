@@ -12,6 +12,9 @@ _EncryptedMessagePayload _$EncryptedMessagePayloadFromJson(
   id: json['id'] as String,
   ciphertext: json['ciphertext'] as String,
   createdAt: DateTime.parse(json['created_at'] as String),
+  lastEditedAt: json['last_edited_at'] == null
+      ? null
+      : DateTime.parse(json['last_edited_at'] as String),
 );
 
 Map<String, dynamic> _$EncryptedMessagePayloadToJson(
@@ -20,4 +23,5 @@ Map<String, dynamic> _$EncryptedMessagePayloadToJson(
   'id': instance.id,
   'ciphertext': instance.ciphertext,
   'created_at': instance.createdAt.toIso8601String(),
+  'last_edited_at': instance.lastEditedAt?.toIso8601String(),
 };

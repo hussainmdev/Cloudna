@@ -2,6 +2,7 @@ import 'package:cloudna/core/widgets/logout_dialog.dart';
 import 'package:cloudna/features/chat/enums/message_action.dart';
 import 'package:cloudna/features/chat/providers/chat_realtime_provider.dart';
 import 'package:cloudna/features/chat/widgets/chat_bubble.dart';
+import 'package:cloudna/features/chat/widgets/message_composer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -14,7 +15,7 @@ class ChatScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textController = useTextEditingController();
+
     final messages = ref.watch(chatProvider).value;
     final isLoadingMessages = ref.watch(chatProvider).isLoading;
     final isOnline = ref.watch(
@@ -27,6 +28,9 @@ class ChatScreen extends HookConsumerWidget {
         (state) => state.value?.isPartnerTyping ?? false,
       ),
     );
+    final editingMessageId = useState('');
+    final editingMessageText = messages?.where((m) => m.id == editingMessageId.value).firstOrNull?.text;
+
     Future<bool> showDeleteDialog() async {
       return await showDialog(
         requestFocus: false,
@@ -63,7 +67,7 @@ class ChatScreen extends HookConsumerWidget {
           if (!confirmed) return;
           notifier.deleteMessage(messageId);
         case MessageAction.edit:
-          throw UnimplementedError();
+          editingMessageId.value = messageId;
         case MessageAction.copy:
           final messageText = messages
               ?.firstWhere((message) => message.id == messageId)
@@ -71,6 +75,27 @@ class ChatScreen extends HookConsumerWidget {
           if (messageText == null) return;
           Clipboard.setData(ClipboardData(text: messageText));
       }
+    }
+
+    void onChange() {
+      ref.read(chatProvider.notifier).onTextChanged();
+    }
+
+    void onSend(String text) {
+      if (text.trim().isEmpty) return;
+      ref.read(chatProvider.notifier).sendMessage(text);
+    }
+
+    void onEditClose() {
+      editingMessageId.value = '';
+    }
+
+    void onEditSaved(String newText) {
+      if (newText.trim().isEmpty) return;
+      ref
+          .read(chatProvider.notifier)
+          .editMessage(editingMessageId.value, newText);
+      editingMessageId.value = '';
     }
 
     return Scaffold(
@@ -124,45 +149,16 @@ class ChatScreen extends HookConsumerWidget {
                     },
                   ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    minLines: 1,
-                    maxLines: 3,
-                    controller: textController,
-                    onChanged: (_) {
-                      ref.read(chatProvider.notifier).onTextChanged();
-                    },
-                    keyboardType: TextInputType.multiline,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Theme.of(context).colorScheme.surfaceDim,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(20)),
-                      ),
-                      hintText: 'Type a message',
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                IconButton(
-                  icon: const Icon(Icons.send),
-                  onPressed: () {
-                    final text = textController.text;
-                    if (text.isNotEmpty) {
-                      ref.read(chatProvider.notifier).sendMessage(text);
-                      textController.clear();
-                    }
-                  },
-                ),
-              ],
-            ),
+          MessageComposer(
+            onSend: onSend,
+            editingMessageText: editingMessageText,
+            onEditSaved: onEditSaved,
+            onEditClosed: onEditClose,
+            onChange: onChange,
           ),
         ],
       ),
     );
   }
 }
+
