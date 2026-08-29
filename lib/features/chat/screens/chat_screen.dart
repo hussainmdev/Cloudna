@@ -1,8 +1,11 @@
 import 'package:cloudna/core/widgets/logout_dialog.dart';
+import 'package:cloudna/features/chat/enums/message_action.dart';
 import 'package:cloudna/features/chat/providers/chat_realtime_provider.dart';
 import 'package:cloudna/features/chat/widgets/chat_bubble.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:cloudna/features/chat/providers/chat_notifier_provider.dart';
 
@@ -12,6 +15,8 @@ class ChatScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textController = useTextEditingController();
+    final messages = ref.watch(chatProvider).value;
+    final isLoadingMessages = ref.watch(chatProvider).isLoading;
     final isOnline = ref.watch(
       chatRealtimeProvider.select(
         (state) => state.value?.isPartnerOnline ?? false,
@@ -22,6 +27,52 @@ class ChatScreen extends HookConsumerWidget {
         (state) => state.value?.isPartnerTyping ?? false,
       ),
     );
+    Future<bool> showDeleteDialog() async {
+      return await showDialog(
+        requestFocus: false,
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('Delete Message'),
+          content: Text('Are you sure you want to delete this message?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                context.pop(false);
+              },
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                context.pop(true);
+              },
+              child: const Text('Delete'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    void onActionTriggered({
+      required String messageId,
+      required MessageAction action,
+    }) async {
+      final notifier = ref.read(chatProvider.notifier);
+      switch (action) {
+        case MessageAction.delete:
+          final confirmed = await showDeleteDialog();
+          if (!confirmed) return;
+          notifier.deleteMessage(messageId);
+        case MessageAction.edit:
+          throw UnimplementedError();
+        case MessageAction.copy:
+          final messageText = messages
+              ?.firstWhere((message) => message.id == messageId)
+              .text;
+          if (messageText == null) return;
+          Clipboard.setData(ClipboardData(text: messageText));
+      }
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: !isOnline
@@ -44,21 +95,34 @@ class ChatScreen extends HookConsumerWidget {
       body: Column(
         children: [
           Expanded(
-            child: ref
-                .watch(chatProvider)
-                .when(
-                  data: (messages) => ListView.builder(
+            child: messages == null
+                ? Center(
+                    child: isLoadingMessages
+                        ? CircularProgressIndicator()
+                        : Column(
+                            children: [
+                              Text('Something went wrong loading messages'),
+                              const SizedBox(height: 16),
+                              ElevatedButton(
+                                onPressed: () {
+                                  ref.invalidate(chatProvider);
+                                },
+                                child: const Text('Retry'),
+                              ),
+                            ],
+                          ),
+                  )
+                : ListView.builder(
                     reverse: true,
                     itemCount: messages.length,
                     itemBuilder: (context, index) {
                       final message = messages[index];
-                      return ChatBubble(message: message);
+                      return ChatBubble(
+                        message: message,
+                        onActionTriggered: onActionTriggered,
+                      );
                     },
                   ),
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (error, stack) => Center(child: Text('Error: $error')),
-                ),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -69,7 +133,7 @@ class ChatScreen extends HookConsumerWidget {
                     minLines: 1,
                     maxLines: 3,
                     controller: textController,
-                    onChanged: (_){
+                    onChanged: (_) {
                       ref.read(chatProvider.notifier).onTextChanged();
                     },
                     keyboardType: TextInputType.multiline,
@@ -102,4 +166,3 @@ class ChatScreen extends HookConsumerWidget {
     );
   }
 }
-
