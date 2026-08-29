@@ -33,7 +33,7 @@ final class ChatNotifierProvider
   ChatNotifier create() => ChatNotifier();
 }
 
-String _$chatNotifierHash() => r'0fce9eab2696781f2f8b6eef82131a878d9b7229';
+String _$chatNotifierHash() => r'f76aeac09e2ea6f4e429326ce0c3b9f46ac55bca';
 
 abstract class _$ChatNotifier extends $StreamNotifier<List<Message>> {
   Stream<List<Message>> build();

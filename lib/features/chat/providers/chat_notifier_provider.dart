@@ -50,7 +50,7 @@ class ChatNotifier extends _$ChatNotifier {
     });
   }
 
-  void onTextChanged(String _) {
+  void onTextChanged() {
     if (!_isTyping) {
       _isTyping = true;
       _sendTyping(true);

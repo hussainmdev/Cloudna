@@ -1,6 +1,6 @@
+import 'package:cloudna/core/auth/use-cases/register_use_case.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
 import 'package:cloudna/core/auth/use-cases/login_use_case.dart';
-import 'package:cloudna/core/auth/use-cases/register_use_case.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

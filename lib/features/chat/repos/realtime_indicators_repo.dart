@@ -31,6 +31,7 @@ class RealtimeIndicatorsRepo implements IRealtimeIndicatorsRepo {
 
   @override
   Stream<bool> get onlineStream => _onlineController.stream;
+  @override
   Stream<bool> get typingStream => _typingController.stream;
 
   RealtimeIndicatorsRepo(this._channel);
