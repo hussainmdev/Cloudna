@@ -130,7 +130,7 @@ class ChatNotifier extends _$ChatNotifier {
         .read(sendMessageUseCaseProvider)
         .call(text: text, attachment: file)
         .listen((message) {
-      final messages = state.value ?? [];
+      final messages = List<Message>.of(state.value ?? []);
       final index = messages.indexWhere((m) => m.id == message.id);
       if (index == -1) {
         messages.insert(0, message);
