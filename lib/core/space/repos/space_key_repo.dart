@@ -50,6 +50,8 @@ class SpaceKeyRepo implements ISpaceKeyRepo {
         wrappedSpaceKey: base64Decode(encryptedSpaceKeyBase64),
         localKeyPair: localKeyPair,
       );
+      print(decryptedSpaceKey);
+      
       yield SpaceState(spaceKey: decryptedSpaceKey, spaceId: spaceId);
     }
   }

@@ -19,36 +19,63 @@ GoRouter router(Ref ref) {
     initialLocation: const ChatRoute().location,
     redirect: (context, state) {
       final authState = ref.read(authStateProvider);
-      final status = authState.status;
-      final isLoggingIn = state.matchedLocation == const LoginRoute().location;
-      final isRegistering =
-          state.matchedLocation == const RegisterRoute().location ||
-          state.matchedLocation.startsWith('/recovery-phrase');
-      final isRecoveryPhraseStored =
-          ref.read(backupConfirmationProvider).value ?? false;
+      final backupConfirmation = ref.read(backupConfirmationProvider);
+      final spaceState = ref.read(spaceStateProvider);
 
-      final hasSpaceKey = ref.read(spaceStateProvider).value != null;
-      final isLoadingSpace = ref.read(spaceStateProvider).isLoading;
-      switch (status) {
-        case AuthStatus.unauthenticated:
-          if (isLoggingIn || isRegistering) {
-            return null;
-          }
-          return const LoginRoute().location;
-        case AuthStatus.authenticated:
-          if (!isRecoveryPhraseStored) {
-            return const RecoveryPhraseRoute().location;
-          }
-          if (isLoadingSpace){
-            return const SplashRoute().location;
-          }
-          if (!hasSpaceKey) {
-            return const PairingRoute().location;
-          }
-          return const ChatRoute().location;
-        case AuthStatus.initial:
-          return const SplashRoute().location;
+      final currentLocation = state.matchedLocation;
+
+      // Route definitions
+      final splashLoc = const SplashRoute().location;
+      final loginLoc = const LoginRoute().location;
+      final registerLoc = const RegisterRoute().location;
+      final recoveryPhraseLoc = const RecoveryPhraseRoute().location;
+      final pairingLoc = const PairingRoute().location;
+      final chatLoc = const ChatRoute().location;
+
+      // Route groupings
+      final isSplash = currentLocation == splashLoc;
+      final isAuthRoute =
+          currentLocation == loginLoc ||
+          currentLocation == registerLoc ||
+          currentLocation.startsWith('/recovery-phrase');
+
+      // 1. Initial boot / Core initialization
+      if (authState.status == AuthStatus.initial) {
+        return isSplash ? null : splashLoc;
       }
+
+      // 2. Unauthenticated Gate
+      if (authState.status == AuthStatus.unauthenticated) {
+        if (isAuthRoute) return null;
+        return loginLoc;
+      }
+
+      // 3. Authenticated Flow
+      // A. Guard against async loading for critical security/auth checks
+      if (backupConfirmation.isLoading || spaceState.isLoading) {
+        return isSplash ? null : splashLoc;
+      }
+
+      // B. Enforce recovery phrase backup before accessing app
+      final isRecoveryPhraseStored = backupConfirmation.value ?? false;
+      if (!isRecoveryPhraseStored) {
+        return currentLocation == recoveryPhraseLoc ? null : recoveryPhraseLoc;
+      }
+
+      // C. Space Pairing Gate
+      final hasSpaceKey = spaceState.value != null;
+      if (!hasSpaceKey) {
+        return currentLocation == pairingLoc ? null : pairingLoc;
+      }
+
+      // D. Fully Authenticated & Paired - prevent access to onboarding/auth/pairing
+      final isPairing = currentLocation == pairingLoc;
+      if (isAuthRoute || isPairing || isSplash) {
+        return chatLoc;
+      }
+
+      // Allow standard in-app navigation
+      return null;
     },
   );
 }

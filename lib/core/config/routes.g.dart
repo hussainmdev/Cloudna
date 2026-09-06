@@ -16,6 +16,7 @@ List<RouteBase> get $appRoutes => [
   $splashRoute,
   $pairingRoute,
   $chatRoute,
+  $imageViewerRoute,
 ];
 
 RouteBase get $homeRoute => GoRouteData.$route(
@@ -240,6 +241,38 @@ mixin $ChatRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/chat');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $imageViewerRoute => GoRouteData.$route(
+  path: '/image-viewer',
+  hasOverriddenOnExit: false,
+  factory: $ImageViewerRoute._fromState,
+);
+
+mixin $ImageViewerRoute on GoRouteData {
+  static ImageViewerRoute _fromState(GoRouterState state) =>
+      ImageViewerRoute(imageId: state.uri.queryParameters['image-id']!);
+
+  ImageViewerRoute get _self => this as ImageViewerRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/image-viewer',
+    queryParams: {'image-id': _self.imageId},
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

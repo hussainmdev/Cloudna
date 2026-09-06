@@ -11,33 +11,30 @@ part of 'message.dart';
 
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$Message {
 
- String get id; String get text; DateTime get timestamp; bool get isMine; DateTime? get lastEditedAt; bool get isSending;
+ String get id; String? get text; DateTime get timestamp; bool get isMine; MessageStatus get status; DateTime? get lastEditedAt; AppFile? get attachment;
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $MessageCopyWith<Message> get copyWith => _$MessageCopyWithImpl<Message>(this as Message, _$identity);
 
-  /// Serializes this Message to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Message&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.isMine, isMine) || other.isMine == isMine)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt)&&(identical(other.isSending, isSending) || other.isSending == isSending));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Message&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.isMine, isMine) || other.isMine == isMine)&&(identical(other.status, status) || other.status == status)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt)&&(identical(other.attachment, attachment) || other.attachment == attachment));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
-int get hashCode => Object.hash(runtimeType,id,text,timestamp,isMine,lastEditedAt,isSending);
+int get hashCode => Object.hash(runtimeType,id,text,timestamp,isMine,status,lastEditedAt,attachment);
 
 @override
 String toString() {
-  return 'Message(id: $id, text: $text, timestamp: $timestamp, isMine: $isMine, lastEditedAt: $lastEditedAt, isSending: $isSending)';
+  return 'Message(id: $id, text: $text, timestamp: $timestamp, isMine: $isMine, status: $status, lastEditedAt: $lastEditedAt, attachment: $attachment)';
 }
 
 
@@ -48,11 +45,11 @@ abstract mixin class $MessageCopyWith<$Res>  {
   factory $MessageCopyWith(Message value, $Res Function(Message) _then) = _$MessageCopyWithImpl;
 @useResult
 $Res call({
- String id, String text, DateTime timestamp, bool isMine, DateTime? lastEditedAt, bool isSending
+ String id, String? text, DateTime timestamp, bool isMine, MessageStatus status, DateTime? lastEditedAt, AppFile? attachment
 });
 
 
-
+$AppFileCopyWith<$Res>? get attachment;
 
 }
 /// @nodoc
@@ -65,18 +62,31 @@ class _$MessageCopyWithImpl<$Res>
 
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? text = null,Object? timestamp = null,Object? isMine = null,Object? lastEditedAt = freezed,Object? isSending = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? text = freezed,Object? timestamp = null,Object? isMine = null,Object? status = null,Object? lastEditedAt = freezed,Object? attachment = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
-as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
+as String,text: freezed == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String?,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
 as DateTime,isMine: null == isMine ? _self.isMine : isMine // ignore: cast_nullable_to_non_nullable
-as bool,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as MessageStatus,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,attachment: freezed == attachment ? _self.attachment : attachment // ignore: cast_nullable_to_non_nullable
+as AppFile?,
   ));
 }
+/// Create a copy of Message
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppFileCopyWith<$Res>? get attachment {
+    if (_self.attachment == null) {
+    return null;
+  }
 
+  return $AppFileCopyWith<$Res>(_self.attachment!, (value) {
+    return _then(_self.copyWith(attachment: value));
+  });
+}
 }
 
 
@@ -158,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String text,  DateTime timestamp,  bool isMine,  DateTime? lastEditedAt,  bool isSending)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? text,  DateTime timestamp,  bool isMine,  MessageStatus status,  DateTime? lastEditedAt,  AppFile? attachment)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Message() when $default != null:
-return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEditedAt,_that.isSending);case _:
+return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.status,_that.lastEditedAt,_that.attachment);case _:
   return orElse();
 
 }
@@ -179,10 +189,10 @@ return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEdite
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String text,  DateTime timestamp,  bool isMine,  DateTime? lastEditedAt,  bool isSending)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? text,  DateTime timestamp,  bool isMine,  MessageStatus status,  DateTime? lastEditedAt,  AppFile? attachment)  $default,) {final _that = this;
 switch (_that) {
 case _Message():
-return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEditedAt,_that.isSending);case _:
+return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.status,_that.lastEditedAt,_that.attachment);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +209,10 @@ return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEdite
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String text,  DateTime timestamp,  bool isMine,  DateTime? lastEditedAt,  bool isSending)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? text,  DateTime timestamp,  bool isMine,  MessageStatus status,  DateTime? lastEditedAt,  AppFile? attachment)?  $default,) {final _that = this;
 switch (_that) {
 case _Message() when $default != null:
-return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEditedAt,_that.isSending);case _:
+return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.status,_that.lastEditedAt,_that.attachment);case _:
   return null;
 
 }
@@ -211,18 +221,19 @@ return $default(_that.id,_that.text,_that.timestamp,_that.isMine,_that.lastEdite
 }
 
 /// @nodoc
-@JsonSerializable()
+
 
 class _Message extends Message {
-  const _Message({required this.id, required this.text, required this.timestamp, required this.isMine, this.lastEditedAt, this.isSending = false}): super._();
-  factory _Message.fromJson(Map<String, dynamic> json) => _$MessageFromJson(json);
+  const _Message({required this.id, this.text, required this.timestamp, required this.isMine, this.status = MessageStatus.sending, this.lastEditedAt, this.attachment}): super._();
+  
 
 @override final  String id;
-@override final  String text;
+@override final  String? text;
 @override final  DateTime timestamp;
 @override final  bool isMine;
+@override@JsonKey() final  MessageStatus status;
 @override final  DateTime? lastEditedAt;
-@override@JsonKey() final  bool isSending;
+@override final  AppFile? attachment;
 
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
@@ -230,23 +241,20 @@ class _Message extends Message {
 @pragma('vm:prefer-inline')
 _$MessageCopyWith<_Message> get copyWith => __$MessageCopyWithImpl<_Message>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$MessageToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Message&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.isMine, isMine) || other.isMine == isMine)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt)&&(identical(other.isSending, isSending) || other.isSending == isSending));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Message&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.isMine, isMine) || other.isMine == isMine)&&(identical(other.status, status) || other.status == status)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt)&&(identical(other.attachment, attachment) || other.attachment == attachment));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
-int get hashCode => Object.hash(runtimeType,id,text,timestamp,isMine,lastEditedAt,isSending);
+int get hashCode => Object.hash(runtimeType,id,text,timestamp,isMine,status,lastEditedAt,attachment);
 
 @override
 String toString() {
-  return 'Message(id: $id, text: $text, timestamp: $timestamp, isMine: $isMine, lastEditedAt: $lastEditedAt, isSending: $isSending)';
+  return 'Message(id: $id, text: $text, timestamp: $timestamp, isMine: $isMine, status: $status, lastEditedAt: $lastEditedAt, attachment: $attachment)';
 }
 
 
@@ -257,11 +265,11 @@ abstract mixin class _$MessageCopyWith<$Res> implements $MessageCopyWith<$Res> {
   factory _$MessageCopyWith(_Message value, $Res Function(_Message) _then) = __$MessageCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String text, DateTime timestamp, bool isMine, DateTime? lastEditedAt, bool isSending
+ String id, String? text, DateTime timestamp, bool isMine, MessageStatus status, DateTime? lastEditedAt, AppFile? attachment
 });
 
 
-
+@override $AppFileCopyWith<$Res>? get attachment;
 
 }
 /// @nodoc
@@ -274,19 +282,32 @@ class __$MessageCopyWithImpl<$Res>
 
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? text = null,Object? timestamp = null,Object? isMine = null,Object? lastEditedAt = freezed,Object? isSending = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? text = freezed,Object? timestamp = null,Object? isMine = null,Object? status = null,Object? lastEditedAt = freezed,Object? attachment = freezed,}) {
   return _then(_Message(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
-as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
+as String,text: freezed == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String?,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
 as DateTime,isMine: null == isMine ? _self.isMine : isMine // ignore: cast_nullable_to_non_nullable
-as bool,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as MessageStatus,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,attachment: freezed == attachment ? _self.attachment : attachment // ignore: cast_nullable_to_non_nullable
+as AppFile?,
   ));
 }
 
+/// Create a copy of Message
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppFileCopyWith<$Res>? get attachment {
+    if (_self.attachment == null) {
+    return null;
+  }
 
+  return $AppFileCopyWith<$Res>(_self.attachment!, (value) {
+    return _then(_self.copyWith(attachment: value));
+  });
+}
 }
 
 // dart format on

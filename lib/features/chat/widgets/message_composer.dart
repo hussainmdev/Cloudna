@@ -1,37 +1,55 @@
+import 'dart:io';
+
+import 'package:cloudna/features/chat/enums/composer_mode.dart';
+import 'package:cloudna/features/chat/providers/composer_state_provider.dart';
+import 'package:cloudna/features/chat/widgets/composer_banner.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
-class MessageComposer extends HookWidget {
+class MessageComposer extends HookConsumerWidget {
   const MessageComposer({
     super.key,
     required this.onSend,
     required this.onEditSaved,
-    required this.onEditClosed,
     required this.onChange,
-    this.editingMessageText,
   });
 
-  final String? editingMessageText;
-  final void Function(String) onSend;
-  final void Function(String) onEditSaved;
-  final void Function() onEditClosed;
+  final void Function(String, XFile?) onSend;
+  final void Function(String newText, String messageId) onEditSaved;
   final void Function() onChange;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final fieldController = useTextEditingController();
     final focusNode = useFocusNode();
-    final isEditing = editingMessageText != null;
-    if (isEditing) {
-      fieldController.text = editingMessageText!;
-      if (!focusNode.hasFocus) {
+    ref.listen(composerStateProvider, (previous, current) {
+      if (current.mode != ComposerMode.none) {
         focusNode.requestFocus();
+        fieldController.text = current.attachedMessage?.text ?? '';
+        fieldController.selection = TextSelection.fromPosition(
+          TextPosition(offset: fieldController.text.length),
+        );
+      }
+    });
+
+    Future<void> onPickImage() async {
+      final imagePicker = ImagePicker();
+      final image = await imagePicker.pickImage(source: ImageSource.gallery);
+      if (image != null) {
+        ref.read(composerStateProvider.notifier).attachImage(image);
       }
     }
+
+    final state = ref.watch(composerStateProvider);
+    final mode = state.mode;
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(
-        crossAxisAlignment: .end,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
             child: Container(
@@ -42,22 +60,7 @@ class MessageComposer extends HookWidget {
               ),
               child: Column(
                 children: [
-                  if (isEditing)
-                    Row(
-                      children: [
-                        const Icon(Icons.edit),
-                        const SizedBox(width: 8),
-                        Text('Editing message'),
-                        const Spacer(),
-                        IconButton(
-                          onPressed: () {
-                            fieldController.clear();
-                            onEditClosed();
-                          },
-                          icon: const Icon(Icons.close),
-                        ),
-                      ],
-                    ),
+                  const ComposerBanner(),
                   TextField(
                     minLines: 1,
                     maxLines: 3,
@@ -70,6 +73,20 @@ class MessageComposer extends HookWidget {
                     decoration: InputDecoration(
                       hintText: 'Type a message',
                       border: InputBorder.none,
+                      suffixIcon: IconButton(
+                        onPressed: mode == .editing ? null : onPickImage,
+                        icon: const Icon(Icons.image),
+                      ),
+                      prefixIcon: state.attachedImage != null
+                          ? PickedImagePreview(
+                              imagePath: state.attachedImage!.path,
+                              removeImage: () {
+                                ref
+                                    .read(composerStateProvider.notifier)
+                                    .removeImage();
+                              },
+                            )
+                          : null,
                     ),
                   ),
                 ],
@@ -78,20 +95,67 @@ class MessageComposer extends HookWidget {
           ),
           const SizedBox(width: 8),
           IconButton(
-            icon: isEditing
+            icon: mode == ComposerMode.editing
                 ? const Icon(Icons.check_circle, size: 24)
                 : const Icon(Icons.send),
             onPressed: () {
-              if (isEditing) {
-                onEditSaved(fieldController.text);
+              if (mode == ComposerMode.editing) {
+                onEditSaved(fieldController.text, state.attachedMessage!.id);
               } else {
-                onSend(fieldController.text);
+                onSend(fieldController.text, state.attachedImage);
               }
+              ref.read(composerStateProvider.notifier).reset();
               fieldController.clear();
             },
           ),
         ],
       ),
+    );
+  }
+}
+
+class PickedImagePreview extends StatelessWidget {
+  const PickedImagePreview({
+    super.key,
+    required this.imagePath,
+    required this.removeImage,
+  });
+
+  final String imagePath;
+  final void Function() removeImage;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey, width: 1),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: kIsWeb
+              ? Image.network(
+                  imagePath,
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                )
+              : Image.file(
+                  File(imagePath),
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                ),
+        ),
+        Positioned(
+          right: 0,
+          top: 0,
+          child: GestureDetector(
+            onTap: removeImage,
+            child: const Icon(Icons.cancel, size: 16, color: Colors.red),
+          ),
+        ),
+      ],
     );
   }
 }

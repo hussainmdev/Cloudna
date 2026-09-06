@@ -70,6 +70,7 @@ class ChatRepo implements IChatRepo {
       senderId: _userId,
       clientTimestamp: message.timestamp,
       lastEditedAt: message.lastEditedAt,
+      attachment: message.attachment
     );
     try {
       final encryptedPayload = await _cryptoService.encryptBytes(
@@ -111,6 +112,8 @@ class ChatRepo implements IChatRepo {
         timestamp: decryptedPayload.clientTimestamp,
         isMine: decryptedPayload.senderId == _userId,
         lastEditedAt: decryptedPayload.lastEditedAt,
+        attachment: decryptedPayload.attachment,
+        status: .sent,
       );
       return Success(message);
     } catch (e, stackTrace) {
@@ -129,7 +132,7 @@ class ChatRepo implements IChatRepo {
         .from('messages')
         .stream(primaryKey: ['id'])
         .eq('space_id', _spaceState.spaceId)
-        .order('created_at', ascending: true)
+        .order('created_at')
         .map((rows) {
           final messages = <EncryptedMessagePayload>[];
           for (final row in rows) {
@@ -139,16 +142,18 @@ class ChatRepo implements IChatRepo {
             final lastEditedAt = DateTime.tryParse(
               row['last_edited_at'] as String? ?? '',
             );
+            final attachmentId = row['attachment_id'] as String? ?? '';
             messages.add(
               EncryptedMessagePayload(
                 id: id,
                 ciphertext: cipherText,
                 createdAt: createdAT,
                 lastEditedAt: lastEditedAt,
+                attachmentId: attachmentId,
               ),
             );
           }
-          return messages;
+          return messages.reversed.toList();
         });
   }
 
@@ -160,6 +165,7 @@ class ChatRepo implements IChatRepo {
       senderId: _userId,
       clientTimestamp: message.timestamp,
       lastEditedAt: message.lastEditedAt,
+      attachment: message.attachment
     );
     try {
       final encryptedPayload = await _cryptoService.encryptBytes(
@@ -171,6 +177,7 @@ class ChatRepo implements IChatRepo {
         'id': message.id,
         'space_id': _spaceState.spaceId,
         'ciphertext': cipherText,
+        'attachment_id': message.attachment?.id,
       });
       return Success(null);
     } catch (e, stackTrace) {
