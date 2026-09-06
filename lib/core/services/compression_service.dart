@@ -22,10 +22,6 @@ class CompressionService implements ICompressionService {
 
   @override
   Future<Uint8List> compressImage(Uint8List imageBytes) async {
-    return await compute(_compressImage, imageBytes);
-  }
-
-  static Future<Uint8List> _compressImage(Uint8List imageBytes) async {
     return await FlutterImageCompress.compressWithList(
       imageBytes,
       minHeight: 1280,
