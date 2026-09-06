@@ -29,34 +29,36 @@ class Attachment extends ConsumerWidget {
     } else {
       attachmentBytes.whenData((bytes) {
         if (bytes == null) return;
-        image = Image.memory(bytes);
+        image = Image.memory(bytes, cacheWidth: _cacheWidth);
       });
     }
     return Container(
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
-      child: Stack(
-        children: [
-          if (attachment.blurHash != null)
-            AspectRatio(
-              aspectRatio: attachment.width! / attachment.height!,
-              child: BlurHash(
-                hash: attachment.blurHash!,
-                imageFit: BoxFit.cover,
-                curve: Curves.easeInOut,
-                duration: const Duration(milliseconds: 500),
-                decodingWidth: attachment.width!,
-                decodingHeight: attachment.height!,
+      constraints: BoxConstraints(
+        maxWidth: 600,
+        maxHeight: 600,
+      ),
+      child: AspectRatio(
+        aspectRatio: attachment.width! / attachment.height!,
+        child: Stack(
+          children: [
+            if (attachment.blurHash != null)
+              Positioned.fill(
+                child: BlurHash(
+                  hash: attachment.blurHash!,
+                  imageFit: BoxFit.cover,
+                ),
               ),
-            ),
-          if (image != null)
-            GestureDetector(
-              behavior: .translucent,
-              onTap: () {
-                ImageViewerRoute(imageId: attachment.id).push(context);
-              },
-              child: Hero(tag: attachment.id, child: image!),
-            ),
-        ],
+            if (image != null)
+              GestureDetector(
+                behavior: .translucent,
+                onTap: () {
+                  ImageViewerRoute(imageId: attachment.id).push(context);
+                },
+                child: Hero(tag: attachment.id, child: image!),
+              ),
+          ],
+        ),
       ),
     );
   }
