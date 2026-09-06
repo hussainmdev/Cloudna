@@ -34,17 +34,13 @@ abstract class AppFile with _$AppFile {
   factory AppFile.fromFileAsync(XFile file, {String? cloudPath}){
     const uuid = Uuid();
     final id = uuid.v4();
-    print('id: $id');
     final name = file.name;
-    print('name: $name');
     var mimeType =
         lookupMimeType(name) ??
         'application/octet-stream';
-    print('mimeType: $mimeType');
 
     // compression converts all images to webp
     mimeType = mimeType.startsWith('image/') ? 'image/webp' : mimeType;
-    print('type: $mimeType');
     return AppFile(
       id: id,
       name: name,
