@@ -1,9 +1,12 @@
+import 'package:cloudna/core/enums/app_text_direction.dart';
+import 'package:cloudna/core/utils/bidi_util.dart';
 import 'package:cloudna/features/chat/enums/message_action.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/widgets/attachment.dart';
 import 'package:cloudna/features/chat/widgets/bubble_info.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 class ChatBubble extends StatelessWidget {
   const ChatBubble({
@@ -41,6 +44,13 @@ class ChatBubble extends StatelessWidget {
         ),
       );
     }
+
+    final textDirection = BidiUtil.detectFirstStrongDirection(message.text ?? '');
+    final textDirectionValue = switch (textDirection) {
+      AppTextDirection.ltr => TextDirection.ltr,
+      AppTextDirection.rtl => TextDirection.rtl,
+      AppTextDirection.neutral => null,
+    };
 
     return Row(
       mainAxisAlignment: message.isMine
@@ -85,6 +95,7 @@ class ChatBubble extends StatelessWidget {
                               padding: const EdgeInsets.all(8.0),
                               child: Text(
                                 message.text!,
+                                textDirection: textDirectionValue,
                                 style: TextStyle(
                                   color: message.isMine
                                       ? Colors.white

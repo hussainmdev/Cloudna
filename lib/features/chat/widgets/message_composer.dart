@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:cloudna/core/enums/app_text_direction.dart';
+import 'package:cloudna/core/utils/bidi_util.dart';
 import 'package:cloudna/features/chat/enums/composer_mode.dart';
 import 'package:cloudna/features/chat/providers/composer_state_provider.dart';
 import 'package:cloudna/features/chat/widgets/composer_banner.dart';
@@ -35,6 +37,25 @@ class MessageComposer extends HookConsumerWidget {
       }
     });
 
+    final textDirection = useState<TextDirection?>(null);
+    void checkDirection(String text) {
+      final direction = BidiUtil.detectFirstStrongDirection(text);
+      if (direction != AppTextDirection.neutral) {
+        final currentDirection = switch (textDirection.value) {
+          TextDirection.rtl => AppTextDirection.rtl,
+          TextDirection.ltr => AppTextDirection.ltr,
+          _ => AppTextDirection.neutral,
+        };
+        if (currentDirection == direction) return;
+        textDirection.value = direction == AppTextDirection.rtl
+            ? TextDirection.rtl
+            : TextDirection.ltr;
+      } else {
+        textDirection.value = null;
+      }
+    }
+
+
     Future<void> onPickImage() async {
       final imagePicker = ImagePicker();
       final image = await imagePicker.pickImage(source: ImageSource.gallery);
@@ -66,7 +87,9 @@ class MessageComposer extends HookConsumerWidget {
                     maxLines: 3,
                     controller: fieldController,
                     focusNode: focusNode,
-                    onChanged: (_) {
+                    textDirection: textDirection.value,
+                    onChanged: (text) {
+                      checkDirection(text);
                       onChange();
                     },
                     keyboardType: TextInputType.multiline,

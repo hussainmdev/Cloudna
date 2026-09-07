@@ -43,11 +43,9 @@ class Attachment extends ConsumerWidget {
         child: Stack(
           children: [
             if (attachment.blurHash != null)
-              Positioned.fill(
-                child: BlurHash(
-                  hash: attachment.blurHash!,
-                  imageFit: BoxFit.cover,
-                ),
+              BlurHash(
+                hash: attachment.blurHash!,
+                imageFit: BoxFit.cover,
               ),
             if (image != null)
               GestureDetector(
