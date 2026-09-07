@@ -5,6 +5,8 @@ import 'package:cloudna/features/chat/providers/chat_realtime_provider.dart';
 import 'package:cloudna/features/chat/providers/composer_state_provider.dart';
 import 'package:cloudna/features/chat/widgets/chat_bubble.dart';
 import 'package:cloudna/features/chat/widgets/message_composer.dart';
+import 'package:cloudna/features/chat/widgets/online_indicator.dart';
+import 'package:cloudna/features/chat/widgets/typing_indicator.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -81,7 +83,8 @@ class ChatScreen extends HookConsumerWidget {
 
     void onSend(String? text, XFile? pickedImage) {
       final trimmedText = text?.trim();
-      if ((trimmedText == null || trimmedText.isEmpty) && pickedImage == null) return;
+      if ((trimmedText == null || trimmedText.isEmpty) && pickedImage == null)
+        return;
       ref.read(chatProvider.notifier).sendMessage(trimmedText, pickedImage);
     }
 
@@ -92,11 +95,7 @@ class ChatScreen extends HookConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: !isOnline
-            ? const Text('Offline')
-            : isTyping
-            ? const Text('Typing...')
-            : const Text('Online'),
+        leading: OnlineIndicator(isOnline: isOnline),
         actions: [
           IconButton(
             onPressed: () {
@@ -110,6 +109,7 @@ class ChatScreen extends HookConsumerWidget {
         ],
       ),
       body: Column(
+        crossAxisAlignment: .stretch,
         children: [
           Expanded(
             child: messages == null
@@ -141,6 +141,15 @@ class ChatScreen extends HookConsumerWidget {
                       );
                     },
                   ),
+          ),
+          Row(
+            children: [
+              AnimatedSize(
+                duration: const Duration(milliseconds: 200),
+                alignment: .bottomStart,
+                child: isTyping ? TypingIndicator() : const SizedBox.shrink(),
+              ),
+            ],
           ),
           MessageComposer(
             onSend: onSend,

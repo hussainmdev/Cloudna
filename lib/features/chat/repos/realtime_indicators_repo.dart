@@ -9,7 +9,7 @@ part 'realtime_indicators_repo.g.dart';
 @riverpod
 IRealtimeIndicatorsRepo realtimeIndicatorsRepo(Ref ref) {
   final channel = ref.watch(chatChannelProvider);
-  final repo  = RealtimeIndicatorsRepo(channel);
+  final repo = RealtimeIndicatorsRepo(channel);
   ref.onDispose(() {
     repo.dispose();
   });
@@ -18,6 +18,7 @@ IRealtimeIndicatorsRepo realtimeIndicatorsRepo(Ref ref) {
 
 abstract class IRealtimeIndicatorsRepo {
   Stream<bool> get onlineStream;
+
   Stream<bool> get typingStream;
 
   Future<void> connect(String currentUserId);
@@ -29,12 +30,17 @@ abstract class IRealtimeIndicatorsRepo {
 
 class RealtimeIndicatorsRepo implements IRealtimeIndicatorsRepo {
   final RealtimeChannel _channel;
+  bool _isOnline = false;
 
   final _onlineController = StreamController<bool>.broadcast();
   final _typingController = StreamController<bool>.broadcast();
 
   @override
-  Stream<bool> get onlineStream => _onlineController.stream;
+  Stream<bool> get onlineStream async* {
+    yield _isOnline;
+    yield* _onlineController.stream;
+  }
+
   @override
   Stream<bool> get typingStream => _typingController.stream;
 
@@ -45,7 +51,12 @@ class RealtimeIndicatorsRepo implements IRealtimeIndicatorsRepo {
     _channel
         .onPresenceSync((_) => _updateOnline(currentUserId))
         .onPresenceJoin((_) => _updateOnline(currentUserId))
-        .onPresenceLeave((_) => _updateOnline(currentUserId))
+        .onPresenceLeave((_) {
+          _updateOnline(currentUserId);
+          if (!_typingController.isClosed) {
+            _typingController.add(false);
+          }
+        })
         .onBroadcast(
           event: 'typing',
           callback: (data) {
@@ -72,16 +83,30 @@ class RealtimeIndicatorsRepo implements IRealtimeIndicatorsRepo {
   }
 
   void _updateOnline(String currentUserId) {
-    final presence = _channel.presenceState();
-    final online = presence.any(
-      (state) =>
-          state.presences.any((p) => p.payload['user_id'] != currentUserId),
-    );
-    _onlineController.add(online);
+    final presenceStates = _channel.presenceState();
+    bool isOtherUserOnline = false;
+
+    for (final state in presenceStates) {
+      for (final presence in state.presences) {
+        final payloadUserId = presence.payload['user_id'];
+        if (payloadUserId != null &&
+            payloadUserId.toString() != currentUserId) {
+          isOtherUserOnline = true;
+          break;
+        }
+      }
+      if (isOtherUserOnline) break;
+    }
+
+    _isOnline = isOtherUserOnline;
+
+    if (!_onlineController.isClosed) {
+      _onlineController.add(_isOnline);
+    }
   }
 
   @override
-  void dispose() async{
+  void dispose() async {
     try {
       await _channel.untrack();
       await _channel.unsubscribe();

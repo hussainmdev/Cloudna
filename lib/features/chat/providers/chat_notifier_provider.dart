@@ -24,13 +24,14 @@ class ChatNotifier extends _$ChatNotifier {
       return Stream.value([]);
     }
     return chatRepo.watchEncryptedMessages().asyncMap((
-        encryptedMessages,) async {
+      encryptedMessages,
+    ) async {
       final decryptedMessages = <Message>[];
       final currentMessages = state.value ?? [];
       for (final encryptedMessage in encryptedMessages) {
         final index = currentMessages.indexWhere(
-              (message) =>
-          message.id == encryptedMessage.id &&
+          (message) =>
+              message.id == encryptedMessage.id &&
               encryptedMessage.lastEditedAt == message.lastEditedAt,
         );
         if (index != -1) {
@@ -97,8 +98,7 @@ class ChatNotifier extends _$ChatNotifier {
       text: newText,
       lastEditedAt: DateTime.now().toUtc(),
     );
-    final newList = List<Message>.from(oldList)
-      ..[index] = updatedMessage;
+    final newList = List<Message>.from(oldList)..[index] = updatedMessage;
     state = AsyncData(newList);
     return chatRepo.editMessage(updatedMessage).then((result) {
       switch (result) {
@@ -112,10 +112,7 @@ class ChatNotifier extends _$ChatNotifier {
 
   Future<void> _sendTyping(bool isTyping) async {
     final realtimeRepo = ref.read(realtimeIndicatorsRepoProvider);
-    final userId = ref
-        .read(authStateProvider)
-        .user
-        ?.id;
+    final userId = ref.read(authStateProvider).user?.id;
     if (userId == null) return;
     await realtimeRepo.sendTyping(isTyping: isTyping, userId: userId);
   }
@@ -130,14 +127,14 @@ class ChatNotifier extends _$ChatNotifier {
         .read(sendMessageUseCaseProvider)
         .call(text: text, attachment: file)
         .listen((message) {
-      final messages = List<Message>.of(state.value ?? []);
-      final index = messages.indexWhere((m) => m.id == message.id);
-      if (index == -1) {
-        messages.insert(0, message);
-      } else {
-        messages[index] = message;
-      }
-      state = AsyncData(messages);
-    });
+          final messages = List<Message>.of(state.value ?? []);
+          final index = messages.indexWhere((m) => m.id == message.id);
+          if (index == -1) {
+            messages.insert(0, message);
+          } else {
+            messages[index] = message;
+          }
+          state = AsyncData(messages);
+        });
   }
 }
