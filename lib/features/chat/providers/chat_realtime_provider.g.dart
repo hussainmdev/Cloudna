@@ -33,7 +33,7 @@ final class ChatRealtimeProvider
   ChatRealtime create() => ChatRealtime();
 }
 
-String _$chatRealtimeHash() => r'546f2b5e7e56ce230cdacb1e7099e138cba2045b';
+String _$chatRealtimeHash() => r'0e76f13772d03a1269b7f2ddd903e3d0005ebab3';
 
 abstract class _$ChatRealtime extends $AsyncNotifier<ChatState> {
   FutureOr<ChatState> build();

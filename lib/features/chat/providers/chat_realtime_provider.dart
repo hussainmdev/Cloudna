@@ -25,9 +25,6 @@ class ChatRealtime extends _$ChatRealtime {
     typingStream.listen((isTyping) {
       _updateState(isTyping: isTyping);
     });
-    ref.onDispose(() {
-      repo.dispose();
-    });
     return const ChatState(isPartnerOnline: false, isPartnerTyping: false);
   }
 

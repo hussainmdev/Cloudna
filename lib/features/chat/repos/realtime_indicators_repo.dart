@@ -9,7 +9,11 @@ part 'realtime_indicators_repo.g.dart';
 @riverpod
 IRealtimeIndicatorsRepo realtimeIndicatorsRepo(Ref ref) {
   final channel = ref.watch(chatChannelProvider);
-  return RealtimeIndicatorsRepo(channel);
+  final repo  = RealtimeIndicatorsRepo(channel);
+  ref.onDispose(() {
+    repo.dispose();
+  });
+  return repo;
 }
 
 abstract class IRealtimeIndicatorsRepo {
@@ -77,8 +81,14 @@ class RealtimeIndicatorsRepo implements IRealtimeIndicatorsRepo {
   }
 
   @override
-  void dispose() {
-    _onlineController.close();
-    _typingController.close();
+  void dispose() async{
+    try {
+      await _channel.untrack();
+      await _channel.unsubscribe();
+    } catch (_) {
+      // Catch network-closed errors during teardown
+    }
+    if (!_onlineController.isClosed) await _onlineController.close();
+    if (!_typingController.isClosed) await _typingController.close();
   }
 }

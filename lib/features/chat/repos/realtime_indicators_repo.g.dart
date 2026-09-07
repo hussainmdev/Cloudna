@@ -55,4 +55,4 @@ final class RealtimeIndicatorsRepoProvider
 }
 
 String _$realtimeIndicatorsRepoHash() =>
-    r'8de926ae6292ce329e1d571ae3a620cc49e27779';
+    r'c6d3ceaa083aeba70822c51cb6a20124fd39cde7';
