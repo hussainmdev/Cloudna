@@ -13,6 +13,7 @@ class Attachment extends ConsumerWidget {
 
   final AppFile attachment;
   static const int _cacheWidth = 400;
+  static const double _maxWidth = 500;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,30 +33,35 @@ class Attachment extends ConsumerWidget {
         image = Image.memory(bytes, cacheWidth: _cacheWidth);
       });
     }
-    return Container(
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
-      constraints: BoxConstraints(
-        maxWidth: 600,
-        maxHeight: 600,
-      ),
+    final aspectRatio = attachment.width! / attachment.height!;
+    return SizedBox(
+      width: _maxWidth,
       child: AspectRatio(
-        aspectRatio: attachment.width! / attachment.height!,
-        child: Stack(
-          children: [
-            if (attachment.blurHash != null)
-              BlurHash(
-                hash: attachment.blurHash!,
-                imageFit: BoxFit.cover,
-              ),
-            if (image != null)
-              GestureDetector(
-                behavior: .translucent,
-                onTap: () {
-                  ImageViewerRoute(imageId: attachment.id).push(context);
-                },
-                child: Hero(tag: attachment.id, child: image!),
-              ),
-          ],
+        aspectRatio: aspectRatio,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          layoutBuilder: (newWidget, previousChildren) {
+            return Stack(
+              fit: StackFit.expand,
+              children: [...previousChildren, ?newWidget],
+            );
+          },
+          child: GestureDetector(
+            onTap: () {
+              ImageViewerRoute(imageId: attachment.id).push(context);
+            },
+            child:
+                Hero(
+                  tag: attachment.id,
+                  child: image ??
+                  SizedBox.expand(
+                    child: BlurHash(
+                      hash: attachment.blurHash ?? '',
+                      imageFit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+          ),
         ),
       ),
     );

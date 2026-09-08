@@ -9,6 +9,7 @@ import 'package:cloudna/features/chat/widgets/online_indicator.dart';
 import 'package:cloudna/features/chat/widgets/typing_indicator.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -131,6 +132,7 @@ class ChatScreen extends HookConsumerWidget {
                   )
                 : ListView.builder(
                     reverse: true,
+                    scrollCacheExtent: const ScrollCacheExtent.pixels(1000),
                     itemCount: messages.length,
                     itemBuilder: (context, index) {
                       final message = messages[index];

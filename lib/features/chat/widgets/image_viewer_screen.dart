@@ -11,18 +11,24 @@ class ImageViewerScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final imageBytes = ref.watch(fileBytesProvider(imageId));
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.black,
-      body: Center(
-        child: imageBytes.maybeWhen(
-          orElse: () => const CircularProgressIndicator(),
-          data: (bytes) {
-            if (bytes == null) {
-              return const Text('Image not found');
-            }
-            return InteractiveViewer(
-              child: Hero(tag: imageId, child: Image.memory(bytes)),
-            );
-          },
+      body: Hero(
+        tag: imageId,
+        child: Center(
+          child: imageBytes.maybeWhen(
+            orElse: () => const CircularProgressIndicator(),
+            data: (bytes) {
+              if (bytes == null) {
+                return const Text('Image not found');
+              }
+              return SizedBox.expand(
+                child: InteractiveViewer(
+                  child: Image.memory(bytes),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
