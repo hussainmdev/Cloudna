@@ -13,7 +13,7 @@ part of 'chat_notifier_provider.dart';
 final chatProvider = ChatNotifierProvider._();
 
 final class ChatNotifierProvider
-    extends $StreamNotifierProvider<ChatNotifier, List<Message>> {
+    extends $AsyncNotifierProvider<ChatNotifier, List<Message>> {
   ChatNotifierProvider._()
     : super(
         from: null,
@@ -33,10 +33,10 @@ final class ChatNotifierProvider
   ChatNotifier create() => ChatNotifier();
 }
 
-String _$chatNotifierHash() => r'15839e1c6ea0a0c979a3457958d887378c82951c';
+String _$chatNotifierHash() => r'71151f090d14fbcb3dc3edc4887be310cf5d7a23';
 
-abstract class _$ChatNotifier extends $StreamNotifier<List<Message>> {
-  Stream<List<Message>> build();
+abstract class _$ChatNotifier extends $AsyncNotifier<List<Message>> {
+  FutureOr<List<Message>> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {

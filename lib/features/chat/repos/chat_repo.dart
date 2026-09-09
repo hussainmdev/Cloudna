@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
@@ -7,6 +8,8 @@ import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/space/providers/space_state_provider.dart';
 import 'package:cloudna/core/space/states/space_state.dart';
 import 'package:cloudna/core/utils/app_logger.dart';
+import 'package:cloudna/features/chat/enums/app_postgres_change_event.dart';
+import 'package:cloudna/features/chat/enums/message_status.dart';
 import 'package:cloudna/features/chat/models/encrypted_message_payload.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/models/message_payload.dart';
@@ -28,7 +31,15 @@ IChatRepo? chatRepo(Ref ref) {
 abstract class IChatRepo {
   Future<Result<void, Object>> sendMessage(Message message);
 
+  Future<Result<List<Message>, Object>> fetchMessages({
+    int limit = 30,
+    DateTime? beforeCursor,
+  });
+
   Stream<List<EncryptedMessagePayload>> watchEncryptedMessages();
+
+  Stream<(Message? message, String id, AppPostgresChangeEvent event)>
+  watchMessagesUpdates();
 
   Future<Result<Message, Object>> decryptMessage(
     EncryptedMessagePayload payload,
@@ -46,6 +57,144 @@ class ChatRepo implements IChatRepo {
   final SupabaseClient _client;
 
   ChatRepo(this._userId, this._spaceState, this._cryptoService, this._client);
+
+  EncryptedMessagePayload _mapRowToEncryptedMessagePayload(
+    Map<String, dynamic> row,
+  ) {
+    final id = row['id'] as String?;
+    final cipherText = row['ciphertext'] as String?;
+    final timestamp = row['created_at'] as String?;
+    final createdAT = DateTime.parse(timestamp ?? '');
+    final lastEditedAt = DateTime.tryParse(
+      row['last_edited_at'] as String? ?? '',
+    );
+    final attachmentId = row['attachment_id'] as String? ?? '';
+    if (id == null || cipherText == null || timestamp == null) {
+      throw ArgumentError('Invalid message data');
+    }
+    return EncryptedMessagePayload(
+      id: id,
+      ciphertext: cipherText,
+      createdAt: createdAT,
+      lastEditedAt: lastEditedAt,
+      attachmentId: attachmentId,
+    );
+  }
+
+  @override
+  Future<Result<List<Message>, Object>> fetchMessages({
+    int limit = 20,
+    DateTime? beforeCursor,
+  }) async {
+    try {
+      var query = _client
+          .from('messages')
+          .select()
+          .eq('space_id', _spaceState.spaceId);
+      if (beforeCursor != null) {
+        query = query.lt('created_at', beforeCursor);
+      }
+      final rows = await query
+          .order('created_at')
+          .limit(limit);
+      final messages = <Message>[];
+      for (final row in rows) {
+        try {
+          final payload = _mapRowToEncryptedMessagePayload(row);
+          final result = await decryptMessage(payload);
+          if (result is Success<Message, Object>) {
+            messages.add(result.data);
+          }
+        } catch (e, stackTrace) {
+          AppLogger.error(
+            'Failed to map message row',
+            error: e,
+            stackTrace: stackTrace,
+          );
+        }
+      }
+      return Success(messages);
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to fetch messages',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Failure(e);
+    }
+  }
+
+  @override
+  Stream<(Message? message, String id, AppPostgresChangeEvent event)>
+  watchMessagesUpdates() {
+    final spaceId = _spaceState.spaceId;
+    late final StreamController<
+      (Message? message, String id, AppPostgresChangeEvent event)
+    >
+    controller;
+    late final RealtimeChannel channel;
+    controller =
+        StreamController<
+          (Message? message, String id, AppPostgresChangeEvent event)
+        >(
+          onListen: () {
+            channel = _client.channel('$spaceId:messages');
+            channel.onPostgresChanges(
+              event: PostgresChangeEvent.all,
+              schema: 'public',
+              table: 'messages',
+              filter: PostgresChangeFilter(
+                type: PostgresChangeFilterType.eq,
+                column: 'space_id',
+                value: spaceId,
+              ),
+              callback: (PostgresChangePayload payload) async {
+                try {
+                  final event = AppPostgresChangeEvent.fromSupabaseChangeEvent(
+                    payload.eventType,
+                  );
+                  late final Map<String, dynamic> row;
+                  if (event == AppPostgresChangeEvent.delete) {
+                    row = payload.oldRecord;
+                    final id = row['id'] as String?;
+                    if (id == null) {
+                      AppLogger.error(
+                        'Failed to process message update: missing id in old record',
+                      );
+                      return;
+                    }
+                    if (controller.isClosed) return;
+                    controller.add((null, id, event));
+                  } else {
+                    row = payload.newRecord;
+                    final encryptedPayload = _mapRowToEncryptedMessagePayload(
+                      row,
+                    );
+                    final result = await decryptMessage(encryptedPayload);
+                    if (result is Success<Message, Object>) {
+                      if (controller.isClosed) return;
+                      final message = result.data;
+                      controller.add((message, message.id, event));
+                    }
+                  }
+                } catch (e, stackTrace) {
+                  AppLogger.error(
+                    'Failed to process message update',
+                    error: e,
+                    stackTrace: stackTrace,
+                  );
+                }
+              },
+            );
+            channel.subscribe();
+          },
+          onCancel: () async {
+            await _client.removeChannel(channel);
+            await controller.close();
+          },
+        );
+    return controller.stream;
+  }
 
   @override
   Future<Result<void, Object>> deleteMessage(String messageId) async {
@@ -70,7 +219,7 @@ class ChatRepo implements IChatRepo {
       senderId: _userId,
       clientTimestamp: message.timestamp,
       lastEditedAt: message.lastEditedAt,
-      attachment: message.attachment
+      attachment: message.attachment,
     );
     try {
       final encryptedPayload = await _cryptoService.encryptBytes(
@@ -80,9 +229,7 @@ class ChatRepo implements IChatRepo {
       final cipherText = base64UrlEncode(encryptedPayload);
       await _client
           .from('messages')
-          .update({
-            'ciphertext': cipherText,
-          })
+          .update({'ciphertext': cipherText})
           .eq('id', message.id);
       return Success(null);
     } catch (e, stackTrace) {
@@ -113,7 +260,7 @@ class ChatRepo implements IChatRepo {
         isMine: decryptedPayload.senderId == _userId,
         lastEditedAt: decryptedPayload.lastEditedAt,
         attachment: decryptedPayload.attachment,
-        status: .sent,
+        status: MessageStatus.sent,
       );
       return Success(message);
     } catch (e, stackTrace) {
@@ -165,7 +312,7 @@ class ChatRepo implements IChatRepo {
       senderId: _userId,
       clientTimestamp: message.timestamp,
       lastEditedAt: message.lastEditedAt,
-      attachment: message.attachment
+      attachment: message.attachment,
     );
     try {
       final encryptedPayload = await _cryptoService.encryptBytes(

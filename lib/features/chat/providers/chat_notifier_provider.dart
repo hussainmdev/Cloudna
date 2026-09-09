@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
+import 'package:cloudna/features/chat/enums/app_postgres_change_event.dart';
 import 'package:cloudna/features/chat/enums/message_status.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/repos/chat_repo.dart';
@@ -16,47 +17,73 @@ part 'chat_notifier_provider.g.dart';
 class ChatNotifier extends _$ChatNotifier {
   Timer? _timer;
   bool _isTyping = false;
+  StreamSubscription? _subscription;
 
   @override
-  Stream<List<Message>> build() {
+  Future<List<Message>> build() async {
+    ref.onDispose(() {
+      _subscription?.cancel();
+      _timer?.cancel();
+    });
     final chatRepo = ref.watch(chatRepoProvider);
     if (chatRepo == null) {
-      return Stream.value([]);
+      return [];
     }
-    return chatRepo.watchEncryptedMessages().asyncMap((
-      encryptedMessages,
-    ) async {
-      final decryptedMessages = <Message>[];
-      final currentMessages = state.value ?? [];
-      for (final encryptedMessage in encryptedMessages) {
-        final index = currentMessages.indexWhere(
-          (message) =>
-              message.id == encryptedMessage.id &&
-              encryptedMessage.lastEditedAt == message.lastEditedAt,
-        );
-        if (index != -1) {
-          final status = currentMessages[index].status;
-          decryptedMessages.insert(
-            0,
-            currentMessages[index].copyWith(
-              status: status == MessageStatus.sending
-                  ? MessageStatus.sent
-                  : status,
-            ),
-          );
-        } else {
-          final result = await chatRepo.decryptMessage(encryptedMessage);
-          switch (result) {
-            case Success<Message, Object>(data: final message):
-              decryptedMessages.insert(0, message);
-              break;
-            case Failure<void, Object>():
-              break;
-          }
-        }
-      }
-      return decryptedMessages;
+    _subscription = chatRepo.watchMessagesUpdates().listen((data) {
+      final (message, id, event) = data;
+      _handleMessageUpdate(message, id, event);
     });
+    final initialLoad = await chatRepo.fetchMessages();
+    if (initialLoad is Success<List<Message>, Object>) {
+      return initialLoad.data;
+    } else {
+      return [];
+    }
+  }
+
+  void _handleMessageUpdate(
+    Message? message,
+    String id,
+    AppPostgresChangeEvent event,
+  ) {
+    final currentMessages = state.value ?? [];
+    final index = currentMessages.indexWhere((m) => m.id == id);
+    late final List<Message> newList;
+
+    if (index != -1) {
+      if (event == .delete) {
+        newList = currentMessages.toList()..removeAt(index);
+      } else {
+        newList = currentMessages.toList()..[index] = message!;
+      }
+    } else {
+      if (event == .insert) {
+        newList = currentMessages.toList()..insert(0, message!);
+      } else {
+        newList = currentMessages.toList();
+      }
+    }
+    state = AsyncData(newList);
+  }
+  // return true if more messages can be loaded.
+  Future<bool> loadMore() async{
+    final repo = ref.read(chatRepoProvider)!;
+    final currentMessages = state.value ?? [];
+
+    final beforeCursor = currentMessages.isNotEmpty
+        ? currentMessages.last.timestamp
+        : null;
+    final messages = await repo.fetchMessages(beforeCursor: beforeCursor);
+    if (messages is Success<List<Message>, Object>) {
+      final newMessages = messages.data;
+      if (newMessages.isEmpty) {
+        return Future.value(false);
+      } else {
+        state = AsyncData([...currentMessages, ...newMessages]);
+        return Future.value(true);
+      }
+    }
+    return Future.value(true);
   }
 
   void onTextChanged() {
