@@ -94,9 +94,7 @@ class ChatRepo implements IChatRepo {
       if (beforeCursor != null) {
         query = query.lt('created_at', beforeCursor);
       }
-      final rows = await query
-          .order('created_at')
-          .limit(limit);
+      final rows = await query.order('created_at').limit(limit);
       final messages = <Message>[];
       for (final row in rows) {
         try {
@@ -128,6 +126,8 @@ class ChatRepo implements IChatRepo {
   Stream<(Message? message, String id, AppPostgresChangeEvent event)>
   watchMessagesUpdates() {
     final spaceId = _spaceState.spaceId;
+    final List<(Message? message, String id, AppPostgresChangeEvent event)>
+    _cache = [];
     late final StreamController<
       (Message? message, String id, AppPostgresChangeEvent event)
     >
@@ -163,8 +163,10 @@ class ChatRepo implements IChatRepo {
                       );
                       return;
                     }
+                    _cache.add((null, id, event));
                     if (controller.isClosed) return;
-                    controller.add((null, id, event));
+                    _cache.map(controller.add);
+                    _cache.clear();
                   } else {
                     row = payload.newRecord;
                     final encryptedPayload = _mapRowToEncryptedMessagePayload(
@@ -174,7 +176,10 @@ class ChatRepo implements IChatRepo {
                     if (result is Success<Message, Object>) {
                       if (controller.isClosed) return;
                       final message = result.data;
-                      controller.add((message, message.id, event));
+                      _cache.add((message, message.id, event));
+                      if (controller.isClosed) return;
+                      _cache.map(controller.add);
+                      _cache.clear();
                     }
                   }
                 } catch (e, stackTrace) {

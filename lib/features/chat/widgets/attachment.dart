@@ -51,16 +51,16 @@ class Attachment extends ConsumerWidget {
               ImageViewerRoute(imageId: attachment.id).push(context);
             },
             child:
-                Hero(
-                  tag: attachment.id,
-                  child: image ??
+            Hero(
+              tag: attachment.id,
+              child: image ??
                   SizedBox.expand(
                     child: BlurHash(
                       hash: attachment.blurHash ?? '',
                       imageFit: BoxFit.cover,
                     ),
                   ),
-                ),
+            ),
           ),
         ),
       ),
