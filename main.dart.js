@@ -55980,11 +55980,11 @@ $0(){var s=A.k1("/register",null)
 A.lf(this.a).rP(0,s,null)},
 $S:0}
 A.a0t.prototype={
-ei(a,b){var s,r,q=null,p=b.bz($.b_o(),t.yp),o=A.TJ(q,!0,q,q,q,q,B.a87),n=A.cS("Write down your recovery phrase",q,q,q,q,A.ac(a).ok.r,q,q),m=A.cS("Please write down these secret 12 words in order and keep them in a safe place. They are the only way to login to your account",q,q,q,q,A.ac(a).ok.z,B.bM,q),l=J.fV(p,new A.aCv(p,a),t.y_)
+ei(a,b){var s,r,q=null,p=b.bz($.b_o(),t.yp),o=A.TJ(q,!0,q,q,q,q,B.a88),n=A.cS("Write down your recovery phrase",q,q,q,q,A.ac(a).ok.r,q,q),m=A.cS("Please write down these secret 12 words in order and keep them in a safe place. They are the only way to login to your account",q,q,q,q,A.ac(a).ok.z,B.bM,q),l=J.fV(p,new A.aCv(p,a),t.y_)
 l=A.R(l,l.$ti.h("au.E"))
 s=A.h([null,0],t.LO,t.S)
 r=l.length
-return A.a_P(!1,A.q1(o,q,new A.d0(B.dT,A.ie(A.a([n,B.cJ,m,B.cJ,new A.Xs(new A.aHE(3,0,0,1,q),new A.aHC(!0,!0,!0,l,s),q,B.aA,!1,q,q,new A.ZR(q),q,!0,q,0,q,q,r,B.En,B.ad,q,q,B.H,B.aO,q),B.cJ,A.cS("Do not share your recovery phrase with anyone.",q,q,q,q,A.ac(a).ok.z,B.bM,q),B.cJ,A.b0e(B.a81,new A.aCw(b,a),q)],t.D),B.ar,B.cl,B.av),q),q),q,t.z)}}
+return A.a_P(!1,A.q1(o,q,new A.d0(B.dT,A.ie(A.a([n,B.cJ,m,B.cJ,new A.Xs(new A.aHE(3,0,0,1,q),new A.aHC(!0,!0,!0,l,s),q,B.aA,!1,q,q,new A.ZR(q),q,!0,q,0,q,q,r,B.En,B.ad,q,q,B.H,B.aO,q),B.cJ,A.cS("Do not share your recovery phrase with anyone.",q,q,q,q,A.ac(a).ok.z,B.bM,q),B.cJ,A.b0e(B.a82,new A.aCw(b,a),q)],t.D),B.ar,B.cl,B.av),q),q),q,t.z)}}
 A.aCv.prototype={
 $1(a){var s=null
 return new A.vl(new A.d0(B.dp,A.kI(B.cx,A.a([new A.fW(B.dG,s,s,A.cS(B.b.j(J.biP(this.a,a)+1),s,s,s,s,s,s,s),s),new A.fW(B.S,s,s,A.cS(a,s,s,s,s,A.ac(this.b).ok.y,s,s),s)],t.D),B.H,B.cp),s),s)},
@@ -56064,11 +56064,11 @@ this.aW()},
 N(a){var s,r=this,q=null,p=r.gUa(),o=$.To(),n=t._e
 p.mE(o,new A.aNB(a),n)
 n=p.bz(o,n).gfR()
-o=A.TJ(q,!1,q,q,q,q,B.a84)
+o=A.TJ(q,!1,q,q,q,q,B.a85)
 p=t.D
-s=A.I4(A.aHo(A.ie(A.a([B.a8b,B.a2v,B.a8e,B.El,A.bah(r.x,B.rF,4,A.beE()),B.a2t,new A.fW(B.kK,q,q,A.y0(B.a8c,new A.aNC(a),q),q)],p),B.cU,B.at,B.av),q),1)
+s=A.I4(A.aHo(A.ie(A.a([B.a8c,B.a2v,B.a8f,B.El,A.bah(r.x,B.rF,4,A.beE()),B.a2t,new A.fW(B.kK,q,q,A.y0(B.a8d,new A.aNC(a),q),q)],p),B.cU,B.at,B.av),q),1)
 n=n!=null?q:new A.aND(r,a)
-return A.a_P(!1,A.q1(o,q,A.tN(!0,new A.d0(B.dT,A.b77(A.ie(A.a([s,new A.X2(n,q,q,q,A.blY(q,q,B.a2o,new A.dT(A.ka(8),B.u),q),B.F,q,!1,q,!0,q,B.a7Z,q)],p),B.bS,B.at,B.av),r.w),q),!0),q),q,t.z)}}
+return A.a_P(!1,A.q1(o,q,A.tN(!0,new A.d0(B.dT,A.b77(A.ie(A.a([s,new A.X2(n,q,q,q,A.blY(q,q,B.a2o,new A.dT(A.ka(8),B.u),q),B.F,q,!1,q,!0,q,B.a8_,q)],p),B.bS,B.at,B.av),r.w),q),!0),q),q,t.z)}}
 A.aNB.prototype={
 $2(a,b){var s=this.a
 A.Gk(b,null,new A.aNz(s),new A.aNA(s),t.y,t.P)},
@@ -57117,12 +57117,12 @@ b.mE(n,new A.ayB(a),s)
 r=t.u
 q=A.Gk(b.bz(n,s),new A.ayC(),o,new A.ayD(),r,r)
 p=b.bz(n,s).gfR()!=null
-s=A.TJ(o,!0,o,o,o,o,B.a80)
+s=A.TJ(o,!0,o,o,o,o,B.a81)
 m.toString
 n=A.cS(this.a9i(m),o,o,o,o,B.a5U,B.bM,o)
 if(p)r="Sending pairing request..."
 else r=q!=null?"Pairing request sent to "+this.a9i(q):"Enter your partner tag to send a pairing request."
-return A.q1(s,o,new A.d0(B.dT,A.ie(A.a([B.a7X,n,B.ob,B.a8f,B.cJ,new A.VL(new A.ayE(p,b),o),B.cJ,A.cS(r,o,o,o,o,o,B.bM,o)],t.D),B.bS,B.at,B.av),o),o)},
+return A.q1(s,o,new A.d0(B.dT,A.ie(A.a([B.a7Y,n,B.ob,B.a8g,B.cJ,new A.VL(new A.ayE(p,b),o),B.cJ,A.cS(r,o,o,o,o,o,B.bM,o)],t.D),B.bS,B.at,B.av),o),o)},
 a9i(a){return B.e.a_(a,0,4)+"-"+B.e.bZ(a,4)}}
 A.ayB.prototype={
 $2(a,b){A.Gk(b,null,new A.ayz(this.a),new A.ayA(),t.u,t.P)},
@@ -57386,7 +57386,7 @@ else{r=r.c
 r=r==null?null:J.n(r,"public_key")}return new A.n3(s,A.bd(r))}}
 A.ael.prototype={}
 A.BA.prototype={
-ei(a,b){return A.b5u(A.a([A.y0(B.ER,new A.aub(a),null),A.y0(B.ES,new A.auc(b),null)],t.D),B.a82,B.ES)}}
+ei(a,b){return A.b5u(A.a([A.y0(B.ER,new A.aub(a),null),A.y0(B.ES,new A.auc(b),null)],t.D),B.a83,B.ES)}}
 A.aub.prototype={
 $0(){A.lf(this.a).nQ(null)},
 $S:0}
@@ -58443,8 +58443,8 @@ l=J.bU(s)
 o.b=l.fv(s,m)
 n.b=l.by(s,0,m)}m=B.l.Kt(0.24)
 l=t.D
-m=A.TJ(A.a([A.wa(k,k,B.Mw,k,k,new A.ak0(a0),k,k,k)],l),!0,m,!0,B.fE,new A.a_3(r,k),B.a8g)
-if(d)j=A.iF(e!=null?A.b_R(k,k):A.ie(A.a([A.cS("Something went wrong loading messages",k,k,k,k,k,k,k),B.cJ,A.b0e(B.a89,new A.ak1(a1),k)],l),B.ar,B.at,B.av),k,k)
+m=A.TJ(A.a([A.wa(k,k,B.Mw,k,k,new A.ak0(a0),k,k,k)],l),!0,m,!0,B.fE,new A.a_3(r,k),B.a7W)
+if(d)j=A.iF(e!=null?A.b_R(k,k):A.ie(A.a([A.cS("Something went wrong loading messages",k,k,k,k,k,k,k),B.cJ,A.b0e(B.a8a,new A.ak1(a1),k)],l),B.ar,B.at,B.av),k,k)
 else{e=A.ba0(new A.ak2(n,h,a,b,i,f),J.bz(n.aI()))
 d=J.bz(o.aI())
 g=g.gt(g)?1:0
@@ -58513,7 +58513,7 @@ return A.y($async$$0,r)},
 $S:146}
 A.akh.prototype={
 $1(a){var s=null,r=A.cS("Delete Message",s,s,s,s,s,s,s),q=A.cS("Are you sure you want to delete this message?",s,s,s,s,s,s,s),p=this.a
-return A.b5u(A.a([A.y0(B.ER,new A.akf(p),s),A.y0(B.a88,new A.akg(p),s)],t.D),q,r)},
+return A.b5u(A.a([A.y0(B.ER,new A.akf(p),s),A.y0(B.a89,new A.akg(p),s)],t.D),q,r)},
 $S:407}
 A.akf.prototype={
 $0(){A.lf(this.a).nQ(!1)},
@@ -58822,7 +58822,7 @@ $0(){var s=this.b
 A.aZI(new A.ajE(this.a,s),s,!1,t.z)},
 $S:0}
 A.ajE.prototype={
-$1(a){return new A.CZ(B.a85,A.Zd(4,new A.ajD(this.a,this.b),!0,t.l7),null)},
+$1(a){return new A.CZ(B.a86,A.Zd(4,new A.ajD(this.a,this.b),!0,t.l7),null)},
 $S:432}
 A.ajD.prototype={
 $1(a){var s=null,r=B.Vw[a]
@@ -58857,7 +58857,7 @@ A.asC.prototype={
 $0(){return B.ld},
 $S:434}
 A.asB.prototype={
-$1(a){if(a==null)return B.a7Y
+$1(a){if(a==null)return B.a7Z
 return A.b9U(new A.J_(A.b7F(a,null),null))},
 $S:444}
 A.Zz.prototype={
@@ -105901,7 +105901,7 @@ A.abD.prototype={}
 A.AI.prototype={
 N(a){var s=null,r=this.c
 r=r==null?s:"GoException: "+r.a
-return A.tN(!0,A.iF(A.ie(A.a([B.a8a,B.cJ,A.cS(r==null?"page not found":r,s,s,s,s,s,s,s),B.cJ,new A.O6(new A.aoi(a),B.a83,s)],t.D),B.ar,B.cl,B.av),s,s),!0)}}
+return A.tN(!0,A.iF(A.ie(A.a([B.a8b,B.cJ,A.cS(r==null?"page not found":r,s,s,s,s,s,s,s),B.cJ,new A.O6(new A.aoi(a),B.a84,s)],t.D),B.ar,B.cl,B.av),s,s),!0)}}
 A.aoi.prototype={
 $0(){return A.lf(this.a).rP(0,"/",null)},
 $S:0}
@@ -105949,10 +105949,10 @@ return A.cs(s,this.$ti.h("iJ<1>").a(this.c).x,!1,s,s,!1,!0,s,s,s,s,s,s,s,s,s,s,s
 qq(a,b,c,d){return this.$ti.h("iJ<1>").a(this.c).CW.$4(a,b,c,d)}}
 A.wK.prototype={}
 A.BH.prototype={
-N(a){var s=null,r=A.TJ(s,!0,s,s,s,s,B.a7W),q=this.c
+N(a){var s=null,r=A.TJ(s,!0,s,s,s,s,B.a7X),q=this.c
 q=q==null?s:"GoException: "+q.a
 if(q==null)q="page not found"
-return A.q1(r,s,A.iF(A.ie(A.a([new A.LQ(q,s),A.y0(B.a8d,new A.awB(a),s)],t.D),B.ar,B.cl,B.av),s,s),s)}}
+return A.q1(r,s,A.iF(A.ie(A.a([new A.LQ(q,s),A.y0(B.a8e,new A.awB(a),s)],t.D),B.ar,B.cl,B.av),s,s),s)}}
 A.awB.prototype={
 $0(){return A.lf(this.a).rP(0,"/",null)},
 $S:0}
@@ -133398,8 +133398,8 @@ B.nG=new A.iZ(null,null)
 B.a0u=new A.Lw(1333)
 B.nH=new A.Lw(2222)
 B.a0v=new A.a1q(null,null)
-B.a86=new A.dU("Recover Key Screen",null,null,null,null,null,null,null,null)
-B.Iw=new A.oV(B.S,null,null,B.a86,null)
+B.a87=new A.dU("Recover Key Screen",null,null,null,null,null,null,null,null)
+B.Iw=new A.oV(B.S,null,null,B.a87,null)
 B.a0w=new A.CJ(null,B.Iw,null,null,null)
 B.eg=new A.xB(0,"idle")
 B.Ds=new A.xB(1,"transientCallbacks")
@@ -133640,8 +133640,8 @@ B.a2C=new A.oc(3,"hide")
 B.acU=new A.oc(4,"remove")
 B.a2D=new A.oc(5,"timeout")
 B.a2E=new A.D4(null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a8_=new A.dU("Invalid recovery phrase. Please try again.",null,null,null,null,null,null,null,null)
-B.a2F=new A.xR(B.a8_,B.hf,null,null,null,null,null,null,null,null,null,null,null,B.fN,!1,null,null,null,B.H,null)
+B.a80=new A.dU("Invalid recovery phrase. Please try again.",null,null,null,null,null,null,null,null)
+B.a2F=new A.xR(B.a80,B.hf,null,null,null,null,null,null,null,null,null,null,null,B.fN,!1,null,null,null,B.H,null)
 B.Eo=new A.Mi(0,"permissive")
 B.a2G=new A.Mi(1,"normal")
 B.a2H=new A.Mi(2,"forced")
@@ -134022,32 +134022,32 @@ B.a6u=new A.H(!0,B.X,null,".AppleSystemUIFont",null,null,null,null,null,null,nul
 B.a6P=new A.H(!0,B.m,null,".AppleSystemUIFont",null,null,null,null,null,null,null,null,null,null,null,null,null,B.j,null,null,null,"blackRedwoodCity labelMedium",null,null,null,null)
 B.a3U=new A.H(!0,B.m,null,".AppleSystemUIFont",null,null,null,null,null,null,null,null,null,null,null,null,null,B.j,null,null,null,"blackRedwoodCity labelSmall",null,null,null,null)
 B.a7V=new A.fx(B.a5H,B.a4B,B.a5I,B.a6a,B.a4i,B.a4q,B.a4W,B.a65,B.a59,B.a6x,B.a3N,B.a44,B.a6u,B.a6P,B.a3U)
-B.a7W=new A.dU("Page Not Found",null,null,null,null,null,null,null,null)
-B.a7X=new A.dU("your tag is",null,null,B.bM,null,null,null,null,null)
-B.a7Y=new A.dU("Image not found",null,null,null,null,null,null,null,null)
-B.a7Z=new A.dU("Verify & Continue",null,null,null,null,null,null,null,null)
-B.a80=new A.dU("Pairing",null,null,null,null,null,null,null,null)
-B.a81=new A.dU("I have written down my recovery phrase",null,null,null,null,null,null,null,null)
-B.a82=new A.dU("Are you sure you want to log out?",null,null,null,null,null,null,null,null)
-B.a4M=new A.H(!0,B.l,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a83=new A.dU("Go to home page",null,B.a4M,null,null,null,null,null,null)
-B.ER=new A.dU("Cancel",null,null,null,null,null,null,null,null)
-B.a84=new A.dU("Verify Recovery Phrase",null,null,null,null,null,null,null,null)
-B.a85=new A.dU("Select Action",null,null,null,null,null,null,null,null)
-B.ES=new A.dU("Log out",null,null,null,null,null,null,null,null)
-B.a87=new A.dU("Recovery Phrase",null,null,null,null,null,null,null,null)
-B.a88=new A.dU("Delete",null,null,null,null,null,null,null,null)
-B.a89=new A.dU("Retry",null,null,null,null,null,null,null,null)
-B.a8a=new A.dU("Page Not Found",null,B.k7,null,null,null,null,null,null)
-B.a5V=new A.H(!0,null,null,null,null,null,22,B.cg,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a8b=new A.dU("Restore encryption keys using your recovery phrase.",null,B.a5V,null,null,null,null,null,null)
-B.a8c=new A.dU("Lost your recovery phrase? Log out and create new account",null,null,null,null,null,null,null,null)
-B.a8d=new A.dU("Home",null,null,null,null,null,null,null,null)
-B.a53=new A.H(!0,B.nh,null,null,null,null,14,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a8e=new A.dU("Enter your 12-word recovery phrase to restore your encryption keys. If you lost them, you can refresh your keys. Note that refreshing keys will make you lose access to space data unless your partner adds you again once the keys are refreshed.",null,B.a53,null,null,null,null,null,null)
-B.a8f=new A.dU("You must send pairing requests to each other to create a shared private space",null,null,B.bM,null,null,null,null,null)
 B.a5_=new A.H(!0,B.pW,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a8g=new A.dU("Happy Birthday My Love",null,B.a5_,null,null,null,null,null,null)
+B.a7W=new A.dU("Happy Birthday",null,B.a5_,null,null,null,null,null,null)
+B.a7X=new A.dU("Page Not Found",null,null,null,null,null,null,null,null)
+B.a7Y=new A.dU("your tag is",null,null,B.bM,null,null,null,null,null)
+B.a7Z=new A.dU("Image not found",null,null,null,null,null,null,null,null)
+B.a8_=new A.dU("Verify & Continue",null,null,null,null,null,null,null,null)
+B.a81=new A.dU("Pairing",null,null,null,null,null,null,null,null)
+B.a82=new A.dU("I have written down my recovery phrase",null,null,null,null,null,null,null,null)
+B.a83=new A.dU("Are you sure you want to log out?",null,null,null,null,null,null,null,null)
+B.a4M=new A.H(!0,B.l,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.a84=new A.dU("Go to home page",null,B.a4M,null,null,null,null,null,null)
+B.ER=new A.dU("Cancel",null,null,null,null,null,null,null,null)
+B.a85=new A.dU("Verify Recovery Phrase",null,null,null,null,null,null,null,null)
+B.a86=new A.dU("Select Action",null,null,null,null,null,null,null,null)
+B.ES=new A.dU("Log out",null,null,null,null,null,null,null,null)
+B.a88=new A.dU("Recovery Phrase",null,null,null,null,null,null,null,null)
+B.a89=new A.dU("Delete",null,null,null,null,null,null,null,null)
+B.a8a=new A.dU("Retry",null,null,null,null,null,null,null,null)
+B.a8b=new A.dU("Page Not Found",null,B.k7,null,null,null,null,null,null)
+B.a5V=new A.H(!0,null,null,null,null,null,22,B.cg,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.a8c=new A.dU("Restore encryption keys using your recovery phrase.",null,B.a5V,null,null,null,null,null,null)
+B.a8d=new A.dU("Lost your recovery phrase? Log out and create new account",null,null,null,null,null,null,null,null)
+B.a8e=new A.dU("Home",null,null,null,null,null,null,null,null)
+B.a53=new A.H(!0,B.nh,null,null,null,null,14,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.a8f=new A.dU("Enter your 12-word recovery phrase to restore your encryption keys. If you lost them, you can refresh your keys. Note that refreshing keys will make you lose access to space data unless your partner adds you again once the keys are refreshed.",null,B.a53,null,null,null,null,null,null)
+B.a8g=new A.dU("You must send pairing requests to each other to create a shared private space",null,null,B.bM,null,null,null,null,null)
 B.acX=new A.aJW(0,"system")
 B.YP=new A.t(0.056,0.024)
 B.Z3=new A.t(0.108,0.3085)
