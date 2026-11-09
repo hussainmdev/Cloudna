@@ -1,11 +1,12 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
-import 'package:cloudna/features/chat/enums/app_postgres_change_event.dart';
-import 'package:cloudna/features/chat/enums/message_status.dart';
+import 'package:cloudna/features/chat/enums/loading_more_mode.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/repos/chat_repo.dart';
+import 'package:cloudna/features/chat/repos/messages_cache_repo.dart';
 import 'package:cloudna/features/chat/repos/realtime_indicators_repo.dart';
 import 'package:cloudna/features/chat/use-cases/send_message_use_case.dart';
 import 'package:cross_file/cross_file.dart';
@@ -17,72 +18,78 @@ part 'chat_notifier_provider.g.dart';
 class ChatNotifier extends _$ChatNotifier {
   Timer? _timer;
   bool _isTyping = false;
+  late IChatRepo _chatRepo;
+  late IMessagesCacheRepo _cacheRepo;
+  late IRealtimeIndicatorsRepo _realtimeRepo;
   StreamSubscription? _subscription;
 
   @override
   Future<List<Message>> build() async {
     ref.onDispose(() {
       _subscription?.cancel();
-      _timer?.cancel();
     });
-    final chatRepo = ref.watch(chatRepoProvider);
-    if (chatRepo == null) {
-      return [];
-    }
-    _subscription = chatRepo.watchMessagesUpdates().listen((data) {
-      final (message, id, event) = data;
-      _handleMessageUpdate(message, id, event);
-    });
-    final initialLoad = await chatRepo.fetchMessages();
-    if (initialLoad is Success<List<Message>, Object>) {
-      return initialLoad.data;
-    } else {
-      return [];
-    }
+    _cacheRepo = ref.watch(messagesCacheRepoProvider);
+    _chatRepo = ref.watch(chatRepoProvider)!;
+    _realtimeRepo = ref.watch(realtimeIndicatorsRepoProvider);
+    _chatRepo.startListening();
+    _subscribeToLiveStream();
+    return _cacheRepo.currentMessage;
   }
 
-  void _handleMessageUpdate(
-    Message? message,
-    String id,
-    AppPostgresChangeEvent event,
-  ) {
-    final currentMessages = state.value ?? [];
-    final index = currentMessages.indexWhere((m) => m.id == id);
-    late final List<Message> newList;
+  void _subscribeToLiveStream() {
+    final cacheRepo = ref.read(messagesCacheRepoProvider);
+    _subscription = cacheRepo.messagesStream.listen((messages) {
+      state = AsyncData(messages);
+    });
+  }
 
+  void returnToLive() {
+    state = AsyncData(_cacheRepo.currentMessage);
+    _subscribeToLiveStream();
+  }
+
+  Future<void> loadAround(String id) async {
+    _subscription?.cancel();
+    final cachedMessages = _cacheRepo.currentMessage;
+    final index = cachedMessages.indexWhere((message) => message.id == id);
     if (index != -1) {
-      if (event == .delete) {
-        newList = currentMessages.toList()..removeAt(index);
-      } else {
-        newList = currentMessages.toList()..[index] = message!;
-      }
-    } else {
-      if (event == .insert) {
-        newList = currentMessages.toList()..insert(0, message!);
-      } else {
-        newList = currentMessages.toList();
-      }
+      final startIndex = max(0, index - 20);
+      final endIndex = min(cachedMessages.length, index + 20);
+      state = AsyncData(cachedMessages.sublist(startIndex, endIndex));
     }
-    state = AsyncData(newList);
   }
-  // return true if more messages can be loaded.
-  Future<bool> loadMore() async{
-    final repo = ref.read(chatRepoProvider)!;
-    final currentMessages = state.value ?? [];
 
-    final beforeCursor = currentMessages.isNotEmpty
-        ? currentMessages.last.timestamp
-        : null;
-    final messages = await repo.fetchMessages(beforeCursor: beforeCursor);
-    if (messages is Success<List<Message>, Object>) {
-      final newMessages = messages.data;
-      if (newMessages.isEmpty) {
-        return Future.value(false);
-      } else {
-        state = AsyncData([...currentMessages, ...newMessages]);
-        return Future.value(true);
-      }
+  Future<bool> loadMore(LoadingMoreMode mode) async {
+    final currentMessages = state.value ?? [];
+    if (currentMessages.isEmpty) {
+      return Future.value(false);
     }
+    late Message cursorMessage;
+    if (mode == LoadingMoreMode.older) {
+      cursorMessage = currentMessages.last;
+    } else {
+      cursorMessage = currentMessages.first;
+    }
+    final localFetch = _cacheRepo.loadMore(cursorMessage.id, mode);
+    late List<Message> newMessages;
+    if (localFetch.isNotEmpty) {
+      newMessages = localFetch;
+    } else {
+      state = AsyncLoading();
+      final remoteFetch = await _chatRepo.fetchMessages(
+        cursor: cursorMessage.timestamp,
+        mode: mode,
+      );
+      if (remoteFetch is Failure) {
+        return Future.value(false);
+      }
+      newMessages = _cacheRepo.loadMore(cursorMessage.id, mode);
+    }
+    state = AsyncData(
+      mode == LoadingMoreMode.older
+          ? [...currentMessages, ...newMessages]
+          : [...newMessages, ...currentMessages],
+    );
     return Future.value(true);
   }
 
@@ -100,13 +107,11 @@ class ChatNotifier extends _$ChatNotifier {
   }
 
   Future<void> deleteMessage(String messageId) async {
-    final chatRepo = ref.read(chatRepoProvider);
-    if (chatRepo == null) return;
     final oldList = state.value ?? [];
     state = AsyncData(
       oldList.where((message) => message.id != messageId).toList(),
     );
-    final result = await chatRepo.deleteMessage(messageId);
+    final result = await _chatRepo.deleteMessage(messageId);
     switch (result) {
       case Success<void, Object>():
         break;
@@ -116,8 +121,6 @@ class ChatNotifier extends _$ChatNotifier {
   }
 
   Future<void> editMessage(String messageId, newText) {
-    final chatRepo = ref.read(chatRepoProvider);
-    if (chatRepo == null) return Future.value();
     final oldList = state.value ?? [];
     final index = oldList.indexWhere((message) => message.id == messageId);
     if (index == -1) return Future.value();
@@ -126,8 +129,9 @@ class ChatNotifier extends _$ChatNotifier {
       lastEditedAt: DateTime.now().toUtc(),
     );
     final newList = List<Message>.from(oldList)..[index] = updatedMessage;
+    _cacheRepo.upsertMessage(updatedMessage);
     state = AsyncData(newList);
-    return chatRepo.editMessage(updatedMessage).then((result) {
+    return _chatRepo.editMessage(updatedMessage).then((result) {
       switch (result) {
         case Success<void, Object>():
           break;
@@ -138,13 +142,16 @@ class ChatNotifier extends _$ChatNotifier {
   }
 
   Future<void> _sendTyping(bool isTyping) async {
-    final realtimeRepo = ref.read(realtimeIndicatorsRepoProvider);
     final userId = ref.read(authStateProvider).user?.id;
     if (userId == null) return;
-    await realtimeRepo.sendTyping(isTyping: isTyping, userId: userId);
+    await _realtimeRepo.sendTyping(isTyping: isTyping, userId: userId);
   }
 
-  Future<void> sendMessage(String? text, XFile? file) async {
+  Future<void> sendMessage(
+    String? text,
+    XFile? file,
+    String? repliedToId,
+  ) async {
     _timer?.cancel();
     if (_isTyping) {
       _isTyping = false;
@@ -152,16 +159,6 @@ class ChatNotifier extends _$ChatNotifier {
     }
     ref
         .read(sendMessageUseCaseProvider)
-        .call(text: text, attachment: file)
-        .listen((message) {
-          final messages = List<Message>.of(state.value ?? []);
-          final index = messages.indexWhere((m) => m.id == message.id);
-          if (index == -1) {
-            messages.insert(0, message);
-          } else {
-            messages[index] = message;
-          }
-          state = AsyncData(messages);
-        });
+        .call(text: text, attachment: file, repliedToId: repliedToId);
   }
 }

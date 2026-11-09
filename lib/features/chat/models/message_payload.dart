@@ -17,6 +17,7 @@ abstract class MessagePayload with _$MessagePayload {
     @JsonKey(name: 'client_timestamp') required DateTime clientTimestamp,
     @JsonKey(name: 'last_edited_at') DateTime? lastEditedAt,
     @JsonKey(name: 'attachment') AppFile? attachment,
+    @JsonKey(name: 'replied_to_id') String? repliedToId,
   }) = _MessagePayload;
 
   factory MessagePayload.fromJson(Map<String, dynamic> json) =>

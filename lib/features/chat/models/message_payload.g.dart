@@ -19,6 +19,7 @@ _MessagePayload _$MessagePayloadFromJson(Map<String, dynamic> json) =>
       attachment: json['attachment'] == null
           ? null
           : AppFile.fromJson(json['attachment'] as Map<String, dynamic>),
+      repliedToId: json['replied_to_id'] as String?,
     );
 
 Map<String, dynamic> _$MessagePayloadToJson(_MessagePayload instance) =>
@@ -30,4 +31,5 @@ Map<String, dynamic> _$MessagePayloadToJson(_MessagePayload instance) =>
       'client_timestamp': instance.clientTimestamp.toIso8601String(),
       'last_edited_at': instance.lastEditedAt?.toIso8601String(),
       'attachment': instance.attachment,
+      'replied_to_id': instance.repliedToId,
     };

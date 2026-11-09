@@ -23,6 +23,11 @@ class BubbleInfo extends StatelessWidget {
       MessageStatus.failed => Icon(Icons.error, color: Colors.red, size: 12),
     };
     final is24 = MediaQuery.alwaysUse24HourFormatOf(context);
+    final textColor = onImage
+        ? Colors.white
+        : message.isMine
+            ? Colors.white
+            : const Color(0xFF2E473C);
 
     return Align(
       alignment: .bottomRight,
@@ -41,7 +46,7 @@ class BubbleInfo extends StatelessWidget {
               formatTime(message.timestamp, is24),
               style: TextStyle(
                 fontSize: 10,
-                color: onImage ? Colors.white : null,
+                color: textColor,
               ),
             ),
             if (message.lastEditedAt != null)
@@ -49,9 +54,7 @@ class BubbleInfo extends StatelessWidget {
                 ' (edited)',
                 style: TextStyle(
                   fontSize: 10,
-                  color: onImage
-                      ? Colors.white
-                      : null,
+                  color: textColor,
                 ),
               ),
             if (statusIcon != null) ...[

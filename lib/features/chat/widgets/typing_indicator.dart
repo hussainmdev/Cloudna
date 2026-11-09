@@ -48,8 +48,9 @@ class _TypingIndicatorState extends State<TypingIndicator>
       padding: const EdgeInsets.all(8),
       margin: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainer,
+        color: const Color(0xFFF8F4EC),
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFF76906C), width: 1.2),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -63,8 +64,8 @@ class _TypingIndicatorState extends State<TypingIndicator>
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   width: 8,
                   height: 8,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primary,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF698B61),
                     shape: BoxShape.circle,
                   ),
                 ),

@@ -13,30 +13,26 @@ class ComposerBanner extends ConsumerWidget {
     return mode == ComposerMode.none
         ? const SizedBox.shrink()
         : Container(
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      child: Row(
-        children: [
-          Text(
-            mode == ComposerMode.editing
-                ? 'Editing Message'
-                : 'Replying to Message',
-          ),
-          const SizedBox(width: 8),
-          if (mode == ComposerMode.replying)
-            Text(
-              state.attachedMessage?.text ?? '',
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(20),
+              ),
             ),
-          const Spacer(),
-          IconButton(
-            onPressed: () {
-              ref.read(composerStateProvider.notifier).resetMode();
-            },
-            icon: Icon(Icons.close),
-          ),
-        ],
-      ),
-    );
+            child: Row(
+              children: [
+                if (mode == ComposerMode.editing)
+                  Text('Editing Message')
+                else if (mode == ComposerMode.replying)
+                  Text('Replying to Message'),
+                const Spacer(),
+                IconButton(
+                  onPressed: () {
+                    ref.read(composerStateProvider.notifier).resetMode();
+                  },
+                  icon: Icon(Icons.close),
+                ),
+              ],
+            ),
+          );
   }
 }

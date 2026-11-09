@@ -10,6 +10,7 @@ import 'package:cloudna/features/chat/enums/message_status.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/repos/attachment_cache_repo.dart';
 import 'package:cloudna/features/chat/repos/chat_repo.dart';
+import 'package:cloudna/features/chat/repos/messages_cache_repo.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:uuid/uuid.dart';
 
@@ -23,11 +24,13 @@ SendMessageUseCase sendMessageUseCase(Ref ref) {
   final cloudStorageRepo = ref.watch(cloudStorageRepoProvider);
   final compressionService = ref.watch(compressionServiceProvider);
   final attachmentCacheRepo = ref.watch(attachmentCacheRepoProvider);
+  final cacheRepo = ref.watch(messagesCacheRepoProvider);
   return SendMessageUseCase(
     chatRepo!,
     cloudStorageRepo,
     compressionService,
     attachmentCacheRepo,
+    cacheRepo
   );
 }
 
@@ -37,12 +40,14 @@ class SendMessageUseCase {
   final ICloudStorageRepo _cloudStorageRepo;
   final ICompressionService _compressionService;
   final IAttachmentCacheRepo _attachmentCacheRepo;
+  final IMessagesCacheRepo _cacheRepo;
 
   const SendMessageUseCase(
     this._chatRepo,
     this._cloudStorageRepo,
     this._compressionService,
     this._attachmentCacheRepo,
+    this._cacheRepo,
   );
 
   (int width, int height)? _getWebPDimensions(Uint8List bytes) {
@@ -78,20 +83,25 @@ class SendMessageUseCase {
     return null;
   }
 
-  Stream<Message> call({String? text, XFile? attachment}) async* {
+  void call({String? text, XFile? attachment, String? repliedToId}) async {
     AppFile? file;
     if (attachment != null) {
       file = AppFile.fromFileAsync(attachment);
     }
     final id = _uuid.v4();
+    Message? repliedTo;
+    if (repliedToId != null) {
+      repliedTo = _cacheRepo.getMessage(repliedToId);
+    }
     var message = Message(
       id: id,
       text: text,
       timestamp: DateTime.now().toUtc(),
       isMine: true,
       attachment: file,
+      repliedTo: repliedTo,
     );
-    yield message;
+    _cacheRepo.upsertMessage(message);
     if (file != null) {
       final fileBytes = await attachment!.readAsBytes();
       if (file.type != AppFileType.image) return;
@@ -117,7 +127,7 @@ class SendMessageUseCase {
         compressedBytes,
       );
       if (uploadResult is Failure) {
-        yield message.copyWith(status: MessageStatus.failed);
+        _cacheRepo.upsertMessage(message.copyWith(status: MessageStatus.failed));
         return;
       }
 
@@ -125,14 +135,14 @@ class SendMessageUseCase {
       BlobUtils.revokeBlobUrl(file.localPath);
       file = file.copyWith(localPath: null);
       message = message.copyWith(attachment: file);
-      yield message;
+      _cacheRepo.upsertMessage(message);
     }
     final result = await _chatRepo.sendMessage(message);
     switch (result) {
       case Success():
-        yield message.copyWith(status: MessageStatus.sent);
+        _cacheRepo.upsertMessage(message.copyWith(status: MessageStatus.sent));
       case Failure():
-        yield message.copyWith(status: MessageStatus.failed);
+        _cacheRepo.upsertMessage(message.copyWith(status: MessageStatus.failed));
     }
     return;
   }

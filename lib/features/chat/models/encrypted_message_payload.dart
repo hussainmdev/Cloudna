@@ -15,6 +15,7 @@ abstract class EncryptedMessagePayload with _$EncryptedMessagePayload {
     @JsonKey(name: 'created_at') required DateTime createdAt,
     @JsonKey(name: 'last_edited_at') DateTime? lastEditedAt,
     @JsonKey(name: 'attachment_id') String? attachmentId,
+    @JsonKey(name: 'replied_to_id') String? repliedToId,
   }) = _EncryptedMessagePayload;
 
   factory EncryptedMessagePayload.fromJson(Map<String, dynamic> json) =>

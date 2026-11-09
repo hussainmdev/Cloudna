@@ -17,6 +17,7 @@ abstract class Message with _$Message {
     @Default(MessageStatus.sending) MessageStatus status,
     DateTime? lastEditedAt,
     AppFile? attachment,
+    Message? repliedTo,
   }) = _Message;
 
 }

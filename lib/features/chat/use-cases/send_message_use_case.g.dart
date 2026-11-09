@@ -55,4 +55,4 @@ final class SendMessageUseCaseProvider
 }
 
 String _$sendMessageUseCaseHash() =>
-    r'e16c0015bcdb67518efc080042c32b191d21d68b';
+    r'ff1d34591b514add283d5ecc0fe3ef8821851b3e';

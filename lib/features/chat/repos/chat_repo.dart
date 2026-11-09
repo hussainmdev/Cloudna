@@ -8,11 +8,12 @@ import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/space/providers/space_state_provider.dart';
 import 'package:cloudna/core/space/states/space_state.dart';
 import 'package:cloudna/core/utils/app_logger.dart';
-import 'package:cloudna/features/chat/enums/app_postgres_change_event.dart';
+import 'package:cloudna/features/chat/enums/loading_more_mode.dart';
 import 'package:cloudna/features/chat/enums/message_status.dart';
 import 'package:cloudna/features/chat/models/encrypted_message_payload.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/models/message_payload.dart';
+import 'package:cloudna/features/chat/repos/messages_cache_repo.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -24,22 +25,21 @@ IChatRepo? chatRepo(Ref ref) {
   final userId = ref.watch(authStateProvider).user?.id;
   final cryptoService = ref.watch(cryptoServiceProvider);
   final client = ref.watch(supabaseClientProvider);
+  final cacheRepo = ref.watch(messagesCacheRepoProvider);
   if (spaceState == null || userId == null) return null;
-  return ChatRepo(userId, spaceState, cryptoService, client);
+  return ChatRepo(userId, spaceState, cryptoService, client, cacheRepo);
 }
 
 abstract class IChatRepo {
   Future<Result<void, Object>> sendMessage(Message message);
 
-  Future<Result<List<Message>, Object>> fetchMessages({
-    int limit = 30,
-    DateTime? beforeCursor,
+  void startListening();
+
+  Future<Result<bool, Object>> fetchMessages({
+    int limit = 20,
+    LoadingMoreMode mode = LoadingMoreMode.older,
+    DateTime? cursor,
   });
-
-  Stream<List<EncryptedMessagePayload>> watchEncryptedMessages();
-
-  Stream<(Message? message, String id, AppPostgresChangeEvent event)>
-  watchMessagesUpdates();
 
   Future<Result<Message, Object>> decryptMessage(
     EncryptedMessagePayload payload,
@@ -55,8 +55,16 @@ class ChatRepo implements IChatRepo {
   final String _userId;
   final ICryptoService _cryptoService;
   final SupabaseClient _client;
+  final IMessagesCacheRepo _cacheRepo;
+  RealtimeChannel? _channel;
 
-  ChatRepo(this._userId, this._spaceState, this._cryptoService, this._client);
+  ChatRepo(
+    this._userId,
+    this._spaceState,
+    this._cryptoService,
+    this._client,
+    this._cacheRepo,
+  );
 
   EncryptedMessagePayload _mapRowToEncryptedMessagePayload(
     Map<String, dynamic> row,
@@ -69,6 +77,7 @@ class ChatRepo implements IChatRepo {
       row['last_edited_at'] as String? ?? '',
     );
     final attachmentId = row['attachment_id'] as String? ?? '';
+    final repliedToId = row['replied_to_id'] as String?;
     if (id == null || cipherText == null || timestamp == null) {
       throw ArgumentError('Invalid message data');
     }
@@ -78,23 +87,32 @@ class ChatRepo implements IChatRepo {
       createdAt: createdAT,
       lastEditedAt: lastEditedAt,
       attachmentId: attachmentId,
+      repliedToId: repliedToId
     );
   }
 
   @override
-  Future<Result<List<Message>, Object>> fetchMessages({
+  Future<Result<bool, Object>> fetchMessages({
     int limit = 20,
-    DateTime? beforeCursor,
+    LoadingMoreMode mode = LoadingMoreMode.older,
+    DateTime? cursor,
   }) async {
     try {
       var query = _client
           .from('messages')
           .select()
           .eq('space_id', _spaceState.spaceId);
-      if (beforeCursor != null) {
-        query = query.lt('created_at', beforeCursor);
+      if (cursor != null) {
+        if (mode == LoadingMoreMode.newer) {
+          query = query.gt('created_at', cursor);
+        } else {
+          query = query.lt('created_at', cursor);
+        }
       }
       final rows = await query.order('created_at').limit(limit);
+      if (rows.isEmpty) {
+        return Success(false);
+      }
       final messages = <Message>[];
       for (final row in rows) {
         try {
@@ -111,7 +129,8 @@ class ChatRepo implements IChatRepo {
           );
         }
       }
-      return Success(messages);
+      _cacheRepo.cacheMessages(messages);
+      return Success(true);
     } catch (e, stackTrace) {
       AppLogger.error(
         'Failed to fetch messages',
@@ -123,82 +142,150 @@ class ChatRepo implements IChatRepo {
   }
 
   @override
-  Stream<(Message? message, String id, AppPostgresChangeEvent event)>
-  watchMessagesUpdates() {
+  void startListening() {
+    _channel?.unsubscribe();
+
     final spaceId = _spaceState.spaceId;
-    final List<(Message? message, String id, AppPostgresChangeEvent event)>
-    _cache = [];
-    late final StreamController<
-      (Message? message, String id, AppPostgresChangeEvent event)
-    >
-    controller;
-    late final RealtimeChannel channel;
-    controller =
-        StreamController<
-          (Message? message, String id, AppPostgresChangeEvent event)
-        >(
-          onListen: () {
-            channel = _client.channel('$spaceId:messages');
-            channel.onPostgresChanges(
-              event: PostgresChangeEvent.all,
-              schema: 'public',
-              table: 'messages',
-              filter: PostgresChangeFilter(
-                type: PostgresChangeFilterType.eq,
-                column: 'space_id',
-                value: spaceId,
-              ),
-              callback: (PostgresChangePayload payload) async {
-                try {
-                  final event = AppPostgresChangeEvent.fromSupabaseChangeEvent(
-                    payload.eventType,
-                  );
-                  late final Map<String, dynamic> row;
-                  if (event == AppPostgresChangeEvent.delete) {
-                    row = payload.oldRecord;
-                    final id = row['id'] as String?;
-                    if (id == null) {
-                      AppLogger.error(
-                        'Failed to process message update: missing id in old record',
-                      );
-                      return;
-                    }
-                    _cache.add((null, id, event));
-                    if (controller.isClosed) return;
-                    _cache.map(controller.add);
-                    _cache.clear();
-                  } else {
-                    row = payload.newRecord;
-                    final encryptedPayload = _mapRowToEncryptedMessagePayload(
-                      row,
-                    );
-                    final result = await decryptMessage(encryptedPayload);
-                    if (result is Success<Message, Object>) {
-                      if (controller.isClosed) return;
-                      final message = result.data;
-                      _cache.add((message, message.id, event));
-                      if (controller.isClosed) return;
-                      _cache.map(controller.add);
-                      _cache.clear();
-                    }
+    _channel = _client.channel('public:messages:$spaceId');
+
+    _channel!
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'messages',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'space_id',
+            value: spaceId,
+          ),
+          callback: (PostgresChangePayload payload) async {
+            try {
+              switch (payload.eventType) {
+                case PostgresChangeEvent.delete:
+                  final id = payload.oldRecord['id'] as String?;
+                  if (id != null) {
+                    _cacheRepo.removeMessage(id);
                   }
-                } catch (e, stackTrace) {
-                  AppLogger.error(
-                    'Failed to process message update',
-                    error: e,
-                    stackTrace: stackTrace,
+                  break;
+
+                // 2. INSERT & UPDATE
+                case PostgresChangeEvent.insert:
+                case PostgresChangeEvent.update:
+                  final row = payload.newRecord;
+                  final encryptedPayload = _mapRowToEncryptedMessagePayload(
+                    row,
                   );
-                }
-              },
-            );
-            channel.subscribe();
+                  final result = await decryptMessage(encryptedPayload);
+
+                  if (result is Success<Message, Object>) {
+                    _cacheRepo.upsertMessage(result.data);
+                  }
+                  break;
+
+                default:
+                  break;
+              }
+            } catch (e, st) {
+              AppLogger.error(
+                'Failed to process postgres change',
+                error: e,
+                stackTrace: st,
+              );
+            }
           },
-          onCancel: () async {
-            await _client.removeChannel(channel);
-            await controller.close();
-          },
+        )
+        .subscribe((status, _) async {
+          if (status == RealtimeSubscribeStatus.subscribed) {
+            await syncMissingMessages();
+          }
+        });
+  }
+
+  Future<void> syncMissingMessages() async {
+    final spaceId = _spaceState.spaceId;
+    final lastSync = _cacheRepo.lastSyncTimestamp?.toIso8601String();
+
+    // 1. Cold start: regular initial fetch
+    if (lastSync == null) {
+      await fetchMessages();
+      return;
+    }
+
+    try {
+      final results = await Future.wait([
+        // New or updated full rows
+        _client
+            .from('messages')
+            .select()
+            .eq('space_id', spaceId)
+            .or('created_at.gt.$lastSync,last_edited_at.gt.$lastSync')
+            .order('created_at', ascending: true),
+
+        // Only IDs
+        _client.from('messages').select('id').eq('space_id', spaceId),
+      ]);
+
+      final deltaRows = results[0] as List<dynamic>;
+      final activeIdRecords = results[1] as List<dynamic>;
+
+      final decryptedMessages = <Message>[];
+      for (final row in deltaRows) {
+        final payload = _mapRowToEncryptedMessagePayload(
+          row as Map<String, dynamic>,
         );
-    return controller.stream;
+        final result = await decryptMessage(payload);
+        if (result is Success<Message, Object>) {
+          decryptedMessages.add(result.data);
+        }
+      }
+
+      if (decryptedMessages.isNotEmpty) {
+        _cacheRepo.cacheMessages(decryptedMessages);
+      }
+
+      final activeServerIds = activeIdRecords
+          .map((record) => record['id'] as String)
+          .toList();
+
+      _cacheRepo.pruneDeleted(activeServerIds);
+    } catch (e, st) {
+      AppLogger.error(
+        'Failed to sync missing messages',
+        error: e,
+        stackTrace: st,
+      );
+    }
+  }
+
+  Future<Message?> _getOrFetchMessage(String id) async {
+    final cachedMessage = _cacheRepo.getMessage(id);
+    if (cachedMessage != null) {
+      return cachedMessage;
+    }
+
+    try {
+      final rows = await _client
+          .from('messages')
+          .select()
+          .eq('space_id', _spaceState.spaceId)
+          .eq('id', id)
+          .limit(1);
+
+      if (rows.isEmpty) {
+        return null;
+      }
+
+      final row = rows.first;
+      final encryptedPayload = _mapRowToEncryptedMessagePayload(row);
+      return await _decryptPayloadToMessage(encryptedPayload, getNested: false);
+    } catch (e, st) {
+      AppLogger.error(
+        'Failed to fetch message by ID',
+        error: e,
+        stackTrace: st,
+      );
+    }
+    return null;
   }
 
   @override
@@ -218,14 +305,7 @@ class ChatRepo implements IChatRepo {
 
   @override
   Future<Result<void, Object>> editMessage(Message message) async {
-    final payload = MessagePayload(
-      id: message.id,
-      text: message.text,
-      senderId: _userId,
-      clientTimestamp: message.timestamp,
-      lastEditedAt: message.lastEditedAt,
-      attachment: message.attachment,
-    );
+    final payload = _payloadFromMessage(message);
     try {
       final encryptedPayload = await _cryptoService.encryptBytes(
         bytes: utf8.encode(jsonEncode(payload.toJson())),
@@ -252,21 +332,7 @@ class ChatRepo implements IChatRepo {
     EncryptedMessagePayload payload,
   ) async {
     try {
-      final decryptedBytes = await _cryptoService.decryptBytes(
-        bytes: base64Decode(payload.ciphertext),
-        secretKeyBytes: _spaceState.spaceKey,
-      );
-      final jsonString = utf8.decode(decryptedBytes);
-      final decryptedPayload = MessagePayload.fromJson(jsonDecode(jsonString));
-      final message = Message(
-        id: decryptedPayload.id,
-        text: decryptedPayload.text,
-        timestamp: decryptedPayload.clientTimestamp,
-        isMine: decryptedPayload.senderId == _userId,
-        lastEditedAt: decryptedPayload.lastEditedAt,
-        attachment: decryptedPayload.attachment,
-        status: MessageStatus.sent,
-      );
+      final message = await _decryptPayloadToMessage(payload);
       return Success(message);
     } catch (e, stackTrace) {
       AppLogger.error(
@@ -278,47 +344,48 @@ class ChatRepo implements IChatRepo {
     }
   }
 
-  @override
-  Stream<List<EncryptedMessagePayload>> watchEncryptedMessages() {
-    return _client
-        .from('messages')
-        .stream(primaryKey: ['id'])
-        .eq('space_id', _spaceState.spaceId)
-        .order('created_at')
-        .map((rows) {
-          final messages = <EncryptedMessagePayload>[];
-          for (final row in rows) {
-            final id = row['id'] as String;
-            final cipherText = row['ciphertext'] as String;
-            final createdAT = DateTime.parse(row['created_at'] as String);
-            final lastEditedAt = DateTime.tryParse(
-              row['last_edited_at'] as String? ?? '',
-            );
-            final attachmentId = row['attachment_id'] as String? ?? '';
-            messages.add(
-              EncryptedMessagePayload(
-                id: id,
-                ciphertext: cipherText,
-                createdAt: createdAT,
-                lastEditedAt: lastEditedAt,
-                attachmentId: attachmentId,
-              ),
-            );
-          }
-          return messages.reversed.toList();
-        });
+  Future<Message> _decryptPayloadToMessage(
+    EncryptedMessagePayload payload, {
+    bool getNested = true,
+  }) async {
+    Message? repliedTo;
+    if (payload.repliedToId != null && getNested) {
+      repliedTo = await _getOrFetchMessage(payload.repliedToId!);
+    }
+    final decryptedBytes = await _cryptoService.decryptBytes(
+      bytes: base64Decode(payload.ciphertext),
+      secretKeyBytes: _spaceState.spaceKey,
+    );
+    final jsonString = utf8.decode(decryptedBytes);
+    final decryptedPayload = MessagePayload.fromJson(jsonDecode(jsonString));
+    final message = Message(
+      id: decryptedPayload.id,
+      text: decryptedPayload.text,
+      timestamp: decryptedPayload.clientTimestamp,
+      isMine: decryptedPayload.senderId == _userId,
+      lastEditedAt: decryptedPayload.lastEditedAt,
+      attachment: decryptedPayload.attachment,
+      status: MessageStatus.sent,
+      repliedTo: repliedTo
+    );
+    return message;
   }
 
-  @override
-  Future<Result<void, Object>> sendMessage(Message message) async {
-    final payload = MessagePayload(
+  MessagePayload _payloadFromMessage(Message message) {
+    return MessagePayload(
       id: message.id,
       text: message.text,
       senderId: _userId,
       clientTimestamp: message.timestamp,
       lastEditedAt: message.lastEditedAt,
       attachment: message.attachment,
+      repliedToId: message.repliedTo?.id,
     );
+  }
+
+  @override
+  Future<Result<void, Object>> sendMessage(Message message) async {
+    final payload = _payloadFromMessage(message);
     try {
       final encryptedPayload = await _cryptoService.encryptBytes(
         bytes: utf8.encode(jsonEncode(payload.toJson())),
@@ -326,10 +393,11 @@ class ChatRepo implements IChatRepo {
       );
       final cipherText = base64UrlEncode(encryptedPayload);
       await _client.from('messages').insert({
-        'id': message.id,
+        'id': payload.id,
         'space_id': _spaceState.spaceId,
         'ciphertext': cipherText,
-        'attachment_id': message.attachment?.id,
+        'attachment_id': payload.attachment?.id,
+        'replied_to_id': payload.repliedToId,
       });
       return Success(null);
     } catch (e, stackTrace) {

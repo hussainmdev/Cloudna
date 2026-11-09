@@ -9,7 +9,6 @@ import 'package:cloudna/features/chat/widgets/online_indicator.dart';
 import 'package:cloudna/features/chat/widgets/typing_indicator.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
@@ -22,23 +21,37 @@ class ChatScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scrollController = useScrollController();
-    final isLoadingMore = useState(false);
-    final hasMore = useState(true);
+    final isLoadingOlder = useState(false);
+    final isLoadingNewer = useState(false);
+    final hasOlder = useState(true);
+    final hasNewer = useState(true);
+    final detachedMode = useState(false);
+    final messagesKeys = useRef(<String, GlobalKey>{});
+    final jumpedToMessageId = useState<String?>(null);
+    final highlightJumpedTo = useState<bool>(false);
     useEffect(() {
       void onScroll() {
         if (!scrollController.hasClients ||
-            isLoadingMore.value ||
-            !hasMore.value) {
+            isLoadingOlder.value ||
+            isLoadingNewer.value) {
           return;
         }
         const threshold = 200.0;
         final currentScroll = scrollController.position.pixels;
         final maxScroll = scrollController.position.maxScrollExtent;
-        if (maxScroll - currentScroll <= threshold) {
-          isLoadingMore.value = true;
-          ref.read(chatProvider.notifier).loadMore().then((canLoadMore) {
-            hasMore.value = canLoadMore;
-            isLoadingMore.value = false;
+        if (maxScroll - currentScroll <= threshold && hasOlder.value) {
+          isLoadingOlder.value = true;
+          ref.read(chatProvider.notifier).loadMore(.older).then((canLoadMore) {
+            hasOlder.value = canLoadMore;
+            isLoadingOlder.value = false;
+          });
+        } else if (currentScroll <= threshold &&
+            detachedMode.value &&
+            hasNewer.value) {
+          isLoadingNewer.value = true;
+          ref.read(chatProvider.notifier).loadMore(.newer).then((canLoadMore) {
+            hasNewer.value = canLoadMore;
+            isLoadingNewer.value = false;
           });
         }
       }
@@ -102,6 +115,8 @@ class ChatScreen extends HookConsumerWidget {
               .text;
           if (messageText == null) return;
           Clipboard.setData(ClipboardData(text: messageText));
+        case MessageAction.reply:
+          ref.read(composerStateProvider.notifier).startReplying(message);
       }
     }
 
@@ -109,11 +124,14 @@ class ChatScreen extends HookConsumerWidget {
       ref.read(chatProvider.notifier).onTextChanged();
     }
 
-    void onSend(String? text, XFile? pickedImage) {
+    void onSend(String? text, XFile? pickedImage, String? repliedTo) {
       final trimmedText = text?.trim();
-      if ((trimmedText == null || trimmedText.isEmpty) && pickedImage == null)
+      if ((trimmedText == null || trimmedText.isEmpty) && pickedImage == null) {
         return;
-      ref.read(chatProvider.notifier).sendMessage(trimmedText, pickedImage);
+      }
+      ref
+          .read(chatProvider.notifier)
+          .sendMessage(trimmedText, pickedImage, repliedTo);
     }
 
     void onEditSaved(String newText, String messageId) {
@@ -121,9 +139,71 @@ class ChatScreen extends HookConsumerWidget {
       ref.read(chatProvider.notifier).editMessage(messageId, newText);
     }
 
+    void jumpToMessage(String messageId) async {
+      jumpedToMessageId.value = messageId;
+      highlightJumpedTo.value = true;
+      final targetContext = messagesKeys.value[messageId]?.currentContext;
+      if (targetContext != null) {
+        Scrollable.ensureVisible(
+          targetContext,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+          alignment: 0.5,
+        );
+      } else {
+        detachedMode.value = true;
+        await ref.read(chatProvider.notifier).loadAround(messageId);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final newTargetContext =
+              messagesKeys.value[messageId]?.currentContext;
+          if (newTargetContext != null) {
+            Scrollable.ensureVisible(
+              newTargetContext,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              alignment: 0.5,
+            );
+          }
+        });
+      }
+
+      Future.delayed(const Duration(milliseconds: 1500), () {
+        highlightJumpedTo.value = false;
+      });
+    }
+
+    void returnToLive() {
+      jumpedToMessageId.value = null;
+      highlightJumpedTo.value = false;
+      ref.read(chatProvider.notifier).returnToLive();
+      scrollController.jumpTo(0);
+      detachedMode.value = false;
+    }
+
+    final centerKey = const ValueKey('center');
+    final anchorMessageIndex = messages?.indexWhere(
+      (message) => message.id == jumpedToMessageId.value,
+    );
+    late List<Message> olderMessages;
+    late List<Message> newerMessages;
+    if (anchorMessageIndex == null || anchorMessageIndex == -1) {
+      olderMessages = const [];
+      newerMessages = messages ?? const [];
+    } else {
+      olderMessages = messages!.sublist(anchorMessageIndex + 1);
+      newerMessages = messages.sublist(0, anchorMessageIndex + 1);
+    }
+
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.white.withValues(alpha: 0.24),
+        foregroundColor: const Color(0xFF2B4334),
         leading: OnlineIndicator(isOnline: isOnline),
+        title: const Text(
+          'Happy Birthday My Love',
+          style: TextStyle(color: Color(0xFF1B5E20)),
+        ),
+        centerTitle: true,
         actions: [
           IconButton(
             onPressed: () {
@@ -136,69 +216,138 @@ class ChatScreen extends HookConsumerWidget {
           ),
         ],
       ),
-      body: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          Expanded(
-            child: messages == null
-                ? Center(
-                    child: isLoadingMessages
-                        ? CircularProgressIndicator()
-                        : Column(
-                            children: [
-                              Text('Something went wrong loading messages'),
-                              const SizedBox(height: 16),
-                              ElevatedButton(
-                                onPressed: () {
-                                  ref.invalidate(chatProvider);
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/wallpaper.jpg'),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: .stretch,
+          children: [
+            Expanded(
+              child: messages == null
+                  ? Center(
+                      child: isLoadingMessages
+                          ? CircularProgressIndicator()
+                          : Column(
+                              children: [
+                                Text('Something went wrong loading messages'),
+                                const SizedBox(height: 16),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    ref.invalidate(chatProvider);
+                                  },
+                                  child: const Text('Retry'),
+                                ),
+                              ],
+                            ),
+                    )
+                  : Stack(
+                      children: [
+                        CustomScrollView(
+                          reverse: true,
+                          controller: scrollController,
+                          center: centerKey,
+                          slivers: [
+                            SliverList(
+                              key: centerKey,
+                              delegate: SliverChildBuilderDelegate((
+                                context,
+                                index,
+                              ) {
+                                final message = newerMessages[index];
+                                final isHighlighted =
+                                    highlightJumpedTo.value &&
+                                    jumpedToMessageId.value == message.id;
+                                final key = messagesKeys.value.putIfAbsent(
+                                  message.id,
+                                  () => GlobalKey(),
+                                );
+                                return KeyedSubtree(
+                                  key: ValueKey(message.id),
+                                  child: ChatBubble(
+                                    key: key,
+                                    message: message,
+                                    onActionTriggered: onActionTriggered,
+                                    jumpTo: jumpToMessage,
+                                    isHighlighted: isHighlighted,
+                                    onResend: (String id) {},
+                                  ),
+                                );
+                              }, childCount: newerMessages.length),
+                            ),
+                            SliverList(
+                              delegate: SliverChildBuilderDelegate(
+                                (context, index) {
+                                  if (index == olderMessages.length) {
+                                    return const Center(
+                                      child: SizedBox(
+                                        width: 40,
+                                        height: 40,
+                                        child: Padding(
+                                          padding: EdgeInsets.all(8.0),
+                                          child: CircularProgressIndicator(),
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  final message = olderMessages[index];
+                                  final isHighlighted =
+                                      highlightJumpedTo.value &&
+                                      jumpedToMessageId.value == message.id;
+                                  final key = messagesKeys.value.putIfAbsent(
+                                    message.id,
+                                    () => GlobalKey(),
+                                  );
+                                  return KeyedSubtree(
+                                    key: ValueKey(message.id),
+                                    child: ChatBubble(
+                                      key: key,
+                                      message: message,
+                                      onActionTriggered: onActionTriggered,
+                                      jumpTo: jumpToMessage,
+                                      isHighlighted: isHighlighted,
+                                      onResend: (String id) {},
+                                    ),
+                                  );
                                 },
-                                child: const Text('Retry'),
+                                childCount:
+                                    olderMessages.length +
+                                    (isLoadingOlder.value ? 1 : 0),
                               ),
-                            ],
-                          ),
-                  )
-                : ListView.builder(
-                    reverse: true,
-                    controller: scrollController,
-                    scrollCacheExtent: const ScrollCacheExtent.pixels(1000),
-                    itemCount: messages.length + (isLoadingMore.value ? 1 : 0),
-                    itemBuilder: (context, index) {
-                      if (index == messages.length) {
-                        return const Center(
-                          child: SizedBox(
-                            width: 40,
-                            height: 40,
-                            child: Padding(
-                              padding: EdgeInsets.all(8.0),
-                              child: CircularProgressIndicator(),
+                            ),
+                          ],
+                        ),
+                        if (detachedMode.value)
+                          Positioned(
+                            bottom: 20,
+                            right: 20,
+                            child: IconButton(
+                              onPressed: returnToLive,
+                              icon: Icon(Icons.arrow_downward),
                             ),
                           ),
-                        );
-                      }
-                      final message = messages[index];
-                      return ChatBubble(
-                        message: message,
-                        onActionTriggered: onActionTriggered,
-                        onResend: (String id) {},
-                      );
-                    },
-                  ),
-          ),
-          Row(
-            children: [
-              AnimatedSize(
-                duration: const Duration(milliseconds: 200),
-                alignment: .bottomStart,
-                child: isTyping ? TypingIndicator() : const SizedBox.shrink(),
-              ),
-            ],
-          ),
-          MessageComposer(
-            onSend: onSend,
-            onEditSaved: onEditSaved,
-            onChange: onChange,
-          ),
-        ],
+                      ],
+                    ),
+            ),
+            Row(
+              children: [
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 200),
+                  alignment: .bottomStart,
+                  child: isTyping ? TypingIndicator() : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+            MessageComposer(
+              onSend: onSend,
+              onEditSaved: onEditSaved,
+              onChange: onChange,
+            ),
+          ],
+        ),
       ),
     );
   }
