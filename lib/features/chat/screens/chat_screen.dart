@@ -1,11 +1,10 @@
-import 'package:cloudna/core/widgets/logout_dialog.dart';
 import 'package:cloudna/features/chat/enums/message_action.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/providers/chat_realtime_provider.dart';
 import 'package:cloudna/features/chat/providers/composer_state_provider.dart';
+import 'package:cloudna/features/chat/widgets/chat_app_bar.dart';
 import 'package:cloudna/features/chat/widgets/chat_bubble.dart';
 import 'package:cloudna/features/chat/widgets/message_composer.dart';
-import 'package:cloudna/features/chat/widgets/online_indicator.dart';
 import 'package:cloudna/features/chat/widgets/typing_indicator.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:material_ui/material_ui.dart';
@@ -195,35 +194,23 @@ class ChatScreen extends HookConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white.withValues(alpha: 0.24),
-        foregroundColor: const Color(0xFF2B4334),
-        leading: OnlineIndicator(isOnline: isOnline),
-        title: const Text(
-          'Happy Birthday My Love',
-          style: TextStyle(color: Color(0xFF1B5E20)),
-        ),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (ctx) => const LogoutDialog(),
-              );
-            },
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
+      appBar: ChatAppBar(isOnline: isOnline),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/wallpaper.jpg'),
+            image: AssetImage(
+              Theme.of(context).brightness == Brightness.dark
+                  ? 'assets/images/dark_wallpaper.jpg'
+                  : 'assets/images/light_wallpaper.jpg',
+            ),
             fit: BoxFit.cover,
           ),
         ),
-        child: Column(
+        child: Container(
+          color: Theme.of(context).brightness == Brightness.dark
+              ? Theme.of(context).colorScheme.surface.withValues(alpha: 0.30)
+              : Colors.transparent,
+          child: Column(
           crossAxisAlignment: .stretch,
           children: [
             Expanded(
@@ -347,6 +334,7 @@ class ChatScreen extends HookConsumerWidget {
               onChange: onChange,
             ),
           ],
+        ),
         ),
       ),
     );

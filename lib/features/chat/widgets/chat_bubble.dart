@@ -59,8 +59,8 @@ class ChatBubble extends StatelessWidget {
     };
 
     final bubbleBorder = const Color(0xFF758D68);
-    final incomingBubble = const Color(0xFFF8F4EC);
-    final incomingText = const Color(0xFF213E32);
+    final incomingBubble = Theme.of(context).colorScheme.surfaceContainer;
+    final incomingText = Theme.of(context).colorScheme.onSurface;
 
     return DecoratedBox(
       decoration: BoxDecoration(
