@@ -77,7 +77,7 @@ class MessageComposer extends HookConsumerWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               decoration: BoxDecoration(
-                color: const Color(0xFFF9F5EE),
+                color: Theme.of(context).colorScheme.surfaceContainer.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: const Color(0xFF779468),
