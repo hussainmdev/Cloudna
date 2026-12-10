@@ -8,12 +8,30 @@ part of 'chat_notifier_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The single owner of all chat UI state.
+///
+/// * Holds the [messages] list (via [AsyncNotifier]).
+/// * Holds [ChatNotifierState] for loading / paging / jump / detached flags.
+/// * Calls the repositories directly and reacts to the [Result] they return
+///   (optimistic updates, rollbacks, etc.).
 
 @ProviderFor(ChatNotifier)
 final chatProvider = ChatNotifierProvider._();
 
+/// The single owner of all chat UI state.
+///
+/// * Holds the [messages] list (via [AsyncNotifier]).
+/// * Holds [ChatNotifierState] for loading / paging / jump / detached flags.
+/// * Calls the repositories directly and reacts to the [Result] they return
+///   (optimistic updates, rollbacks, etc.).
 final class ChatNotifierProvider
-    extends $AsyncNotifierProvider<ChatNotifier, List<Message>> {
+    extends $AsyncNotifierProvider<ChatNotifier, ChatUIState> {
+  /// The single owner of all chat UI state.
+  ///
+  /// * Holds the [messages] list (via [AsyncNotifier]).
+  /// * Holds [ChatNotifierState] for loading / paging / jump / detached flags.
+  /// * Calls the repositories directly and reacts to the [Result] they return
+  ///   (optimistic updates, rollbacks, etc.).
   ChatNotifierProvider._()
     : super(
         from: null,
@@ -33,19 +51,26 @@ final class ChatNotifierProvider
   ChatNotifier create() => ChatNotifier();
 }
 
-String _$chatNotifierHash() => r'dd0eea36ce16a4bc77fe64e59cc47e59d2445fa1';
+String _$chatNotifierHash() => r'a8b5aae906b2407ffe7734d31f64ca692588dce2';
 
-abstract class _$ChatNotifier extends $AsyncNotifier<List<Message>> {
-  FutureOr<List<Message>> build();
+/// The single owner of all chat UI state.
+///
+/// * Holds the [messages] list (via [AsyncNotifier]).
+/// * Holds [ChatNotifierState] for loading / paging / jump / detached flags.
+/// * Calls the repositories directly and reacts to the [Result] they return
+///   (optimistic updates, rollbacks, etc.).
+
+abstract class _$ChatNotifier extends $AsyncNotifier<ChatUIState> {
+  FutureOr<ChatUIState> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<List<Message>>, List<Message>>;
+    final ref = this.ref as $Ref<AsyncValue<ChatUIState>, ChatUIState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<List<Message>>, List<Message>>,
-              AsyncValue<List<Message>>,
+              AnyNotifier<AsyncValue<ChatUIState>, ChatUIState>,
+              AsyncValue<ChatUIState>,
               Object?,
               Object?
             >;
