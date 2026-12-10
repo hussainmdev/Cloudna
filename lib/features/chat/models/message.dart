@@ -18,6 +18,12 @@ abstract class Message with _$Message {
     DateTime? lastEditedAt,
     AppFile? attachment,
     Message? repliedTo,
+
+    /// Server `created_at`. Null until the server has confirmed the message.
+    DateTime? createdAt,
   }) = _Message;
+
+  /// Time used for ordering and page cursors.
+  DateTime get sortTime => createdAt ?? timestamp;
 
 }

@@ -30,16 +30,27 @@ IChatRepo? chatRepo(Ref ref) {
   return ChatRepo(userId, spaceState, cryptoService, client, cacheRepo);
 }
 
+/// One page of messages, newest first. [hasMore] is false at the end of history.
+typedef MessagePage = ({List<Message> messages, bool hasMore});
+
+/// Messages surrounding a target, newest first.
+typedef MessageWindow = ({List<Message> messages, bool hasOlder, bool hasNewer});
+
 abstract class IChatRepo {
   Future<Result<void, Object>> sendMessage(Message message);
 
   void startListening();
 
-  Future<Result<bool, Object>> fetchMessages({
+  /// Fetch the page next to [cursor] in [mode], or the latest page when
+  /// [cursor] is null. Does not write to the cache.
+  Future<Result<MessagePage, Object>> fetchPage({
     int limit = 20,
     LoadingMoreMode mode = LoadingMoreMode.older,
     DateTime? cursor,
   });
+
+  /// Fetch a window around [messageId]. Does not write to the cache.
+  Future<Result<MessageWindow, Object>> fetchAround(String messageId);
 
   Future<Result<Message, Object>> decryptMessage(
     EncryptedMessagePayload payload,
@@ -91,49 +102,132 @@ class ChatRepo implements IChatRepo {
     );
   }
 
+  /// Decrypt [rows], keeping their order and skipping unreadable ones.
+  ///
+  /// Quoted messages are resolved after the whole batch is decrypted, so a
+  /// quote of a message in the same batch costs no extra request.
+  Future<List<Message>> _decryptRows(List<Map<String, dynamic>> rows) async {
+    final decrypted = <(Message, String?)>[];
+    for (final row in rows) {
+      try {
+        final payload = _mapRowToEncryptedMessagePayload(row);
+        final message = await _decryptPayloadToMessage(
+          payload,
+          getNested: false,
+        );
+        decrypted.add((message, payload.repliedToId));
+      } catch (e, stackTrace) {
+        AppLogger.error(
+          'Failed to decrypt message row',
+          error: e,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+
+    final batch = {for (final (message, _) in decrypted) message.id: message};
+    final messages = <Message>[];
+    for (final (message, repliedToId) in decrypted) {
+      if (repliedToId == null) {
+        messages.add(message);
+        continue;
+      }
+      final repliedTo =
+          batch[repliedToId] ?? await _getOrFetchMessage(repliedToId);
+      messages.add(message.copyWith(repliedTo: repliedTo));
+    }
+    return messages;
+  }
+
   @override
-  Future<Result<bool, Object>> fetchMessages({
+  Future<Result<MessagePage, Object>> fetchPage({
     int limit = 20,
     LoadingMoreMode mode = LoadingMoreMode.older,
     DateTime? cursor,
   }) async {
     try {
+      // Newer pages must be read oldest-first, otherwise the limit would
+      // return the latest messages instead of the ones next to the cursor.
+      final ascending = cursor != null && mode == LoadingMoreMode.newer;
       var query = _client
           .from('messages')
           .select()
           .eq('space_id', _spaceState.spaceId);
       if (cursor != null) {
-        if (mode == LoadingMoreMode.newer) {
-          query = query.gt('created_at', cursor);
-        } else {
-          query = query.lt('created_at', cursor);
-        }
+        final value = cursor.toUtc().toIso8601String();
+        query = ascending
+            ? query.gt('created_at', value)
+            : query.lt('created_at', value);
       }
-      final rows = await query.order('created_at').limit(limit);
-      if (rows.isEmpty) {
-        return Success(false);
-      }
-      final messages = <Message>[];
-      for (final row in rows) {
-        try {
-          final payload = _mapRowToEncryptedMessagePayload(row);
-          final result = await decryptMessage(payload);
-          if (result is Success<Message, Object>) {
-            messages.add(result.data);
-          }
-        } catch (e, stackTrace) {
-          AppLogger.error(
-            'Failed to map message row',
-            error: e,
-            stackTrace: stackTrace,
-          );
-        }
-      }
-      _cacheRepo.cacheMessages(messages);
-      return Success(true);
+      final rows = await query
+          .order('created_at', ascending: ascending)
+          .limit(limit);
+      final messages = await _decryptRows(rows);
+      return Success((
+        messages: ascending ? messages.reversed.toList() : messages,
+        hasMore: rows.length == limit,
+      ));
     } catch (e, stackTrace) {
       AppLogger.error(
         'Failed to fetch messages',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Failure(e);
+    }
+  }
+
+  @override
+  Future<Result<MessageWindow, Object>> fetchAround(String messageId) async {
+    const side = 10;
+    try {
+      // 1. Fetch the target message itself to get its timestamp
+      final targetRows = await _client
+          .from('messages')
+          .select()
+          .eq('space_id', _spaceState.spaceId)
+          .eq('id', messageId)
+          .limit(1);
+
+      if (targetRows.isEmpty) {
+        return Failure(Exception('Message not found: $messageId'));
+      }
+
+      final targetRow = targetRows.first;
+      final targetTimestamp = targetRow['created_at'] as String;
+
+      // 2. Fetch the neighbours on both sides
+      final olderRows = await _client
+          .from('messages')
+          .select()
+          .eq('space_id', _spaceState.spaceId)
+          .lt('created_at', targetTimestamp)
+          .order('created_at', ascending: false)
+          .limit(side);
+
+      final newerRows = await _client
+          .from('messages')
+          .select()
+          .eq('space_id', _spaceState.spaceId)
+          .gt('created_at', targetTimestamp)
+          .order('created_at', ascending: true)
+          .limit(side);
+
+      // 3. Combine newest-first and decrypt
+      final messages = await _decryptRows([
+        ...newerRows.reversed,
+        targetRow,
+        ...olderRows,
+      ]);
+
+      return Success((
+        messages: messages,
+        hasOlder: olderRows.length == side,
+        hasNewer: newerRows.length == side,
+      ));
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to fetch around message $messageId',
         error: e,
         stackTrace: stackTrace,
       );
@@ -178,7 +272,13 @@ class ChatRepo implements IChatRepo {
                   final result = await decryptMessage(encryptedPayload);
 
                   if (result is Success<Message, Object>) {
-                    _cacheRepo.upsertMessage(result.data);
+                    // An edit to a message that isn't loaded must not be
+                    // added, or it would leave a hole in the history.
+                    if (payload.eventType == PostgresChangeEvent.insert) {
+                      _cacheRepo.upsertMessage(result.data);
+                    } else {
+                      _cacheRepo.updateMessage(result.data);
+                    }
                   }
                   break;
 
@@ -203,51 +303,60 @@ class ChatRepo implements IChatRepo {
 
   Future<void> syncMissingMessages() async {
     final spaceId = _spaceState.spaceId;
-    final lastSync = _cacheRepo.lastSyncTimestamp?.toIso8601String();
+    final lastSync = _cacheRepo.lastSyncTimestamp;
 
     // 1. Cold start: regular initial fetch
     if (lastSync == null) {
-      await fetchMessages();
+      final result = await fetchPage();
+      if (result is Success<MessagePage, Object>) {
+        _cacheRepo.cacheMessages(result.data.messages);
+      }
       return;
     }
 
     try {
-      final results = await Future.wait([
-        // New or updated full rows
-        _client
+      final since = lastSync.toUtc().toIso8601String();
+      // Taken before any request, so messages arriving meanwhile are safe.
+      final loadedIds = _cacheRepo.syncedIds;
+
+      // 2. New or edited rows. The server caps a response, so read until empty.
+      final deltaRows = <Map<String, dynamic>>[];
+      while (true) {
+        final rows = await _client
             .from('messages')
             .select()
             .eq('space_id', spaceId)
-            .or('created_at.gt.$lastSync,last_edited_at.gt.$lastSync')
-            .order('created_at', ascending: true),
+            .or('created_at.gt.$since,last_edited_at.gt.$since')
+            .order('created_at', ascending: true)
+            .range(deltaRows.length, deltaRows.length + 499);
+        if (rows.isEmpty) break;
+        deltaRows.addAll(rows);
+      }
 
-        // Only IDs
-        _client.from('messages').select('id').eq('space_id', spaceId),
-      ]);
-
-      final deltaRows = results[0] as List<dynamic>;
-      final activeIdRecords = results[1] as List<dynamic>;
-
-      final decryptedMessages = <Message>[];
-      for (final row in deltaRows) {
-        final payload = _mapRowToEncryptedMessagePayload(
-          row as Map<String, dynamic>,
-        );
-        final result = await decryptMessage(payload);
-        if (result is Success<Message, Object>) {
-          decryptedMessages.add(result.data);
+      final added = <Message>[];
+      for (final message in await _decryptRows(deltaRows)) {
+        if (message.sortTime.isAfter(lastSync)) {
+          added.add(message);
+        } else {
+          _cacheRepo.updateMessage(message);
         }
       }
-
-      if (decryptedMessages.isNotEmpty) {
-        _cacheRepo.cacheMessages(decryptedMessages);
+      if (added.isNotEmpty) {
+        _cacheRepo.cacheMessages(added);
       }
 
-      final activeServerIds = activeIdRecords
-          .map((record) => record['id'] as String)
-          .toList();
-
-      _cacheRepo.pruneDeleted(activeServerIds);
+      // 3. Drop loaded messages the server no longer has. Chunked to keep
+      //    the request URL short.
+      final existingIds = <String>{};
+      for (var i = 0; i < loadedIds.length; i += 100) {
+        final rows = await _client
+            .from('messages')
+            .select('id')
+            .eq('space_id', spaceId)
+            .inFilter('id', loadedIds.skip(i).take(100).toList());
+        existingIds.addAll(rows.map((row) => row['id'] as String));
+      }
+      _cacheRepo.pruneMissing(checked: loadedIds, existing: existingIds);
     } catch (e, st) {
       AppLogger.error(
         'Failed to sync missing messages',
@@ -366,7 +475,8 @@ class ChatRepo implements IChatRepo {
       lastEditedAt: decryptedPayload.lastEditedAt,
       attachment: decryptedPayload.attachment,
       status: MessageStatus.sent,
-      repliedTo: repliedTo
+      repliedTo: repliedTo,
+      createdAt: payload.createdAt,
     );
     return message;
   }
