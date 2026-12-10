@@ -7,7 +7,7 @@ import 'package:cloudna/features/chat/screens/chat_screen.dart';
 import 'package:cloudna/features/chat/widgets/image_viewer_screen.dart';
 import 'package:cloudna/features/home/screens/home_screen.dart';
 import 'package:cloudna/features/splash/splash_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 part 'routes.g.dart';

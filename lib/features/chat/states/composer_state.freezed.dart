@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'composer_state.dart';
@@ -9,6 +9,7 @@ part of 'composer_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $ComposerStateCopyWith<ComposerState> get copyWith => _$ComposerStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ComposerState&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.attachedMessage, attachedMessage) || other.attachedMessage == attachedMessage)&&(identical(other.attachedImage, attachedImage) || other.attachedImage == attachedImage));
+  final _this = this as ComposerState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ComposerState&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&(identical(other.attachedMessage, _this.attachedMessage) || other.attachedMessage == _this.attachedMessage)&&(identical(other.attachedImage, _this.attachedImage) || other.attachedImage == _this.attachedImage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,mode,attachedMessage,attachedImage);
+int get hashCode {
+  final _this = this as ComposerState;
+  return Object.hash(runtimeType,_this.mode,_this.attachedMessage,_this.attachedImage);
+}
 
 @override
 String toString() {
-  return 'ComposerState(mode: $mode, attachedMessage: $attachedMessage, attachedImage: $attachedImage)';
+  final _this = this as ComposerState;
+  return 'ComposerState(mode: ${_this.mode}, attachedMessage: ${_this.attachedMessage}, attachedImage: ${_this.attachedImage})';
 }
 
 
@@ -63,7 +69,7 @@ class _$ComposerStateCopyWithImpl<$Res>
 /// Create a copy of ComposerState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? mode = null,Object? attachedMessage = freezed,Object? attachedImage = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ComposerState(
 mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as ComposerMode,attachedMessage: freezed == attachedMessage ? _self.attachedMessage : attachedMessage // ignore: cast_nullable_to_non_nullable
 as Message?,attachedImage: freezed == attachedImage ? _self.attachedImage : attachedImage // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ _$ComposerStateCopyWith<_ComposerState> get copyWith => __$ComposerStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ComposerState&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.attachedMessage, attachedMessage) || other.attachedMessage == attachedMessage)&&(identical(other.attachedImage, attachedImage) || other.attachedImage == attachedImage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ComposerState&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.attachedMessage, attachedMessage) || other.attachedMessage == attachedMessage)&&(identical(other.attachedImage, attachedImage) || other.attachedImage == attachedImage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,mode,attachedMessage,attachedImage);
+int get hashCode {
+    return Object.hash(runtimeType,mode,attachedMessage,attachedImage);
+}
 
 @override
 String toString() {
-  return 'ComposerState(mode: $mode, attachedMessage: $attachedMessage, attachedImage: $attachedImage)';
+    return 'ComposerState(mode: $mode, attachedMessage: $attachedMessage, attachedImage: $attachedImage)';
 }
 
 

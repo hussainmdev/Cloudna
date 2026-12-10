@@ -1,7 +1,7 @@
 import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
 import 'package:cloudna/core/space/providers/pairing_request_controller.dart';
 import 'package:cloudna/core/space/widgets/crockford_id_field.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class PairingScreen extends ConsumerWidget {

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'space_state.dart';
@@ -9,6 +9,7 @@ part of 'space_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $SpaceStateCopyWith<SpaceState> get copyWith => _$SpaceStateCopyWithImpl<SpaceSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpaceState&&const DeepCollectionEquality().equals(other.spaceKey, spaceKey)&&(identical(other.spaceId, spaceId) || other.spaceId == spaceId));
+  final _this = this as SpaceState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpaceState&&const DeepCollectionEquality().equals(other.spaceKey, _this.spaceKey)&&(identical(other.spaceId, _this.spaceId) || other.spaceId == _this.spaceId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(spaceKey),spaceId);
+int get hashCode {
+  final _this = this as SpaceState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.spaceKey),_this.spaceId);
+}
 
 @override
 String toString() {
-  return 'SpaceState(spaceKey: $spaceKey, spaceId: $spaceId)';
+  final _this = this as SpaceState;
+  return 'SpaceState(spaceKey: ${_this.spaceKey}, spaceId: ${_this.spaceId})';
 }
 
 
@@ -63,7 +69,7 @@ class _$SpaceStateCopyWithImpl<$Res>
 /// Create a copy of SpaceState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? spaceKey = null,Object? spaceId = null,}) {
-  return _then(_self.copyWith(
+  return _then(SpaceState(
 spaceKey: null == spaceKey ? _self.spaceKey : spaceKey // ignore: cast_nullable_to_non_nullable
 as Uint8List,spaceId: null == spaceId ? _self.spaceId : spaceId // ignore: cast_nullable_to_non_nullable
 as String,
@@ -223,16 +229,18 @@ _$SpaceStateCopyWith<_SpaceState> get copyWith => __$SpaceStateCopyWithImpl<_Spa
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpaceState&&const DeepCollectionEquality().equals(other.spaceKey, spaceKey)&&(identical(other.spaceId, spaceId) || other.spaceId == spaceId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpaceState&&const DeepCollectionEquality().equals(other.spaceKey, spaceKey)&&(identical(other.spaceId, spaceId) || other.spaceId == spaceId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(spaceKey),spaceId);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(spaceKey),spaceId);
+}
 
 @override
 String toString() {
-  return 'SpaceState(spaceKey: $spaceKey, spaceId: $spaceId)';
+    return 'SpaceState(spaceKey: $spaceKey, spaceId: $spaceId)';
 }
 
 

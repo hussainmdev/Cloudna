@@ -1,6 +1,6 @@
 import 'package:cloudna/core/enums/app_text_direction.dart';
 import 'package:cloudna/core/utils/bidi_util.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuotedMessage extends StatelessWidget {
   const QuotedMessage({

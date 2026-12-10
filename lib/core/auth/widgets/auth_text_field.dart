@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable input field deriving theme values for background, borders, and typography
 class AuthTextField extends StatelessWidget {

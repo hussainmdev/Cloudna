@@ -1,6 +1,6 @@
 import 'package:cloudna/features/chat/enums/composer_mode.dart';
 import 'package:cloudna/features/chat/providers/composer_state_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ComposerBanner extends ConsumerWidget {

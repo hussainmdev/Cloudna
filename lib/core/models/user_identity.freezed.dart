@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_identity.dart';
@@ -9,6 +9,7 @@ part of 'user_identity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $UserIdentityCopyWith<UserIdentity> get copyWith => _$UserIdentityCopyWithImpl<U
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserIdentity&&(identical(other.phrase, phrase) || other.phrase == phrase)&&(identical(other.userTag, userTag) || other.userTag == userTag)&&(identical(other.generatedPassword, generatedPassword) || other.generatedPassword == generatedPassword)&&(identical(other.publicKeyBase64, publicKeyBase64) || other.publicKeyBase64 == publicKeyBase64)&&(identical(other.privateKeyBase64, privateKeyBase64) || other.privateKeyBase64 == privateKeyBase64));
+  final _this = this as UserIdentity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserIdentity&&(identical(other.phrase, _this.phrase) || other.phrase == _this.phrase)&&(identical(other.userTag, _this.userTag) || other.userTag == _this.userTag)&&(identical(other.generatedPassword, _this.generatedPassword) || other.generatedPassword == _this.generatedPassword)&&(identical(other.publicKeyBase64, _this.publicKeyBase64) || other.publicKeyBase64 == _this.publicKeyBase64)&&(identical(other.privateKeyBase64, _this.privateKeyBase64) || other.privateKeyBase64 == _this.privateKeyBase64));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,phrase,userTag,generatedPassword,publicKeyBase64,privateKeyBase64);
+int get hashCode {
+  final _this = this as UserIdentity;
+  return Object.hash(runtimeType,_this.phrase,_this.userTag,_this.generatedPassword,_this.publicKeyBase64,_this.privateKeyBase64);
+}
 
 @override
 String toString() {
-  return 'UserIdentity(phrase: $phrase, userTag: $userTag, generatedPassword: $generatedPassword, publicKeyBase64: $publicKeyBase64, privateKeyBase64: $privateKeyBase64)';
+  final _this = this as UserIdentity;
+  return 'UserIdentity(phrase: ${_this.phrase}, userTag: ${_this.userTag}, generatedPassword: ${_this.generatedPassword}, publicKeyBase64: ${_this.publicKeyBase64}, privateKeyBase64: ${_this.privateKeyBase64})';
 }
 
 
@@ -63,7 +69,7 @@ class _$UserIdentityCopyWithImpl<$Res>
 /// Create a copy of UserIdentity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? phrase = null,Object? userTag = null,Object? generatedPassword = null,Object? publicKeyBase64 = null,Object? privateKeyBase64 = null,}) {
-  return _then(_self.copyWith(
+  return _then(UserIdentity(
 phrase: null == phrase ? _self.phrase : phrase // ignore: cast_nullable_to_non_nullable
 as String,userTag: null == userTag ? _self.userTag : userTag // ignore: cast_nullable_to_non_nullable
 as String,generatedPassword: null == generatedPassword ? _self.generatedPassword : generatedPassword // ignore: cast_nullable_to_non_nullable
@@ -229,16 +235,18 @@ _$UserIdentityCopyWith<_UserIdentity> get copyWith => __$UserIdentityCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserIdentity&&(identical(other.phrase, phrase) || other.phrase == phrase)&&(identical(other.userTag, userTag) || other.userTag == userTag)&&(identical(other.generatedPassword, generatedPassword) || other.generatedPassword == generatedPassword)&&(identical(other.publicKeyBase64, publicKeyBase64) || other.publicKeyBase64 == publicKeyBase64)&&(identical(other.privateKeyBase64, privateKeyBase64) || other.privateKeyBase64 == privateKeyBase64));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserIdentity&&(identical(other.phrase, phrase) || other.phrase == phrase)&&(identical(other.userTag, userTag) || other.userTag == userTag)&&(identical(other.generatedPassword, generatedPassword) || other.generatedPassword == generatedPassword)&&(identical(other.publicKeyBase64, publicKeyBase64) || other.publicKeyBase64 == publicKeyBase64)&&(identical(other.privateKeyBase64, privateKeyBase64) || other.privateKeyBase64 == privateKeyBase64));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,phrase,userTag,generatedPassword,publicKeyBase64,privateKeyBase64);
+int get hashCode {
+    return Object.hash(runtimeType,phrase,userTag,generatedPassword,publicKeyBase64,privateKeyBase64);
+}
 
 @override
 String toString() {
-  return 'UserIdentity(phrase: $phrase, userTag: $userTag, generatedPassword: $generatedPassword, publicKeyBase64: $publicKeyBase64, privateKeyBase64: $privateKeyBase64)';
+    return 'UserIdentity(phrase: $phrase, userTag: $userTag, generatedPassword: $generatedPassword, publicKeyBase64: $publicKeyBase64, privateKeyBase64: $privateKeyBase64)';
 }
 
 
