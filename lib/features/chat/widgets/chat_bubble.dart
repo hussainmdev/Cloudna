@@ -5,7 +5,7 @@ import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/widgets/attachment.dart';
 import 'package:cloudna/features/chat/widgets/bubble_info.dart';
 import 'package:cloudna/features/chat/widgets/quoted_message.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class ChatBubble extends StatelessWidget {

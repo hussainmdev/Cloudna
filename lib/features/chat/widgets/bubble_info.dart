@@ -1,6 +1,6 @@
 import 'package:cloudna/features/chat/enums/message_status.dart';
 import 'package:cloudna/features/chat/models/message.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 class BubbleInfo extends StatelessWidget {

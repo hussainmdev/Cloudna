@@ -2,7 +2,7 @@ import 'package:cloudna/core/config/routes.dart';
 import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:cloudna/core/widgets/logout_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class RestoreIdentityScreen extends ConsumerStatefulWidget {

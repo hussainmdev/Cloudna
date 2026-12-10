@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'crypto_state.dart';
@@ -9,6 +9,7 @@ part of 'crypto_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $CryptoStateCopyWith<CryptoState> get copyWith => _$CryptoStateCopyWithImpl<Cryp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CryptoState&&(identical(other.mnemonic, mnemonic) || other.mnemonic == mnemonic)&&(identical(other.keyPair, keyPair) || other.keyPair == keyPair));
+  final _this = this as CryptoState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CryptoState&&(identical(other.mnemonic, _this.mnemonic) || other.mnemonic == _this.mnemonic)&&(identical(other.keyPair, _this.keyPair) || other.keyPair == _this.keyPair));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,mnemonic,keyPair);
+int get hashCode {
+  final _this = this as CryptoState;
+  return Object.hash(runtimeType,_this.mnemonic,_this.keyPair);
+}
 
 @override
 String toString() {
-  return 'CryptoState(mnemonic: $mnemonic, keyPair: $keyPair)';
+  final _this = this as CryptoState;
+  return 'CryptoState(mnemonic: ${_this.mnemonic}, keyPair: ${_this.keyPair})';
 }
 
 
@@ -63,7 +69,7 @@ class _$CryptoStateCopyWithImpl<$Res>
 /// Create a copy of CryptoState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? mnemonic = freezed,Object? keyPair = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CryptoState(
 mnemonic: freezed == mnemonic ? _self.mnemonic : mnemonic // ignore: cast_nullable_to_non_nullable
 as Mnemonic?,keyPair: freezed == keyPair ? _self.keyPair : keyPair // ignore: cast_nullable_to_non_nullable
 as SimpleKeyPair?,
@@ -223,16 +229,18 @@ _$CryptoStateCopyWith<_CryptoState> get copyWith => __$CryptoStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CryptoState&&(identical(other.mnemonic, mnemonic) || other.mnemonic == mnemonic)&&(identical(other.keyPair, keyPair) || other.keyPair == keyPair));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CryptoState&&(identical(other.mnemonic, mnemonic) || other.mnemonic == mnemonic)&&(identical(other.keyPair, keyPair) || other.keyPair == keyPair));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,mnemonic,keyPair);
+int get hashCode {
+    return Object.hash(runtimeType,mnemonic,keyPair);
+}
 
 @override
 String toString() {
-  return 'CryptoState(mnemonic: $mnemonic, keyPair: $keyPair)';
+    return 'CryptoState(mnemonic: $mnemonic, keyPair: $keyPair)';
 }
 
 

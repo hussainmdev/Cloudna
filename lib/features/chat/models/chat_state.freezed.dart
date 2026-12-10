@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'chat_state.dart';
@@ -9,6 +9,7 @@ part of 'chat_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $ChatStateCopyWith<ChatState> get copyWith => _$ChatStateCopyWithImpl<ChatState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatState&&(identical(other.isPartnerOnline, isPartnerOnline) || other.isPartnerOnline == isPartnerOnline)&&(identical(other.isPartnerTyping, isPartnerTyping) || other.isPartnerTyping == isPartnerTyping));
+  final _this = this as ChatState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatState&&(identical(other.isPartnerOnline, _this.isPartnerOnline) || other.isPartnerOnline == _this.isPartnerOnline)&&(identical(other.isPartnerTyping, _this.isPartnerTyping) || other.isPartnerTyping == _this.isPartnerTyping));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isPartnerOnline,isPartnerTyping);
+int get hashCode {
+  final _this = this as ChatState;
+  return Object.hash(runtimeType,_this.isPartnerOnline,_this.isPartnerTyping);
+}
 
 @override
 String toString() {
-  return 'ChatState(isPartnerOnline: $isPartnerOnline, isPartnerTyping: $isPartnerTyping)';
+  final _this = this as ChatState;
+  return 'ChatState(isPartnerOnline: ${_this.isPartnerOnline}, isPartnerTyping: ${_this.isPartnerTyping})';
 }
 
 
@@ -63,7 +69,7 @@ class _$ChatStateCopyWithImpl<$Res>
 /// Create a copy of ChatState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? isPartnerOnline = null,Object? isPartnerTyping = null,}) {
-  return _then(_self.copyWith(
+  return _then(ChatState(
 isPartnerOnline: null == isPartnerOnline ? _self.isPartnerOnline : isPartnerOnline // ignore: cast_nullable_to_non_nullable
 as bool,isPartnerTyping: null == isPartnerTyping ? _self.isPartnerTyping : isPartnerTyping // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -223,16 +229,18 @@ _$ChatStateCopyWith<_ChatState> get copyWith => __$ChatStateCopyWithImpl<_ChatSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatState&&(identical(other.isPartnerOnline, isPartnerOnline) || other.isPartnerOnline == isPartnerOnline)&&(identical(other.isPartnerTyping, isPartnerTyping) || other.isPartnerTyping == isPartnerTyping));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatState&&(identical(other.isPartnerOnline, isPartnerOnline) || other.isPartnerOnline == isPartnerOnline)&&(identical(other.isPartnerTyping, isPartnerTyping) || other.isPartnerTyping == isPartnerTyping));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isPartnerOnline,isPartnerTyping);
+int get hashCode {
+    return Object.hash(runtimeType,isPartnerOnline,isPartnerTyping);
+}
 
 @override
 String toString() {
-  return 'ChatState(isPartnerOnline: $isPartnerOnline, isPartnerTyping: $isPartnerTyping)';
+    return 'ChatState(isPartnerOnline: $isPartnerOnline, isPartnerTyping: $isPartnerTyping)';
 }
 
 

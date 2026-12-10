@@ -4,7 +4,7 @@ import 'package:cloudna/features/chat/enums/composer_mode.dart';
 import 'package:cloudna/features/chat/providers/composer_state_provider.dart';
 import 'package:cloudna/features/chat/widgets/composer_banner.dart';
 import 'package:cloudna/features/chat/widgets/picked_image_preview.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
