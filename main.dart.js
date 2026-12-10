@@ -116519,7 +116519,7 @@ s.push(B.JB)
 return s},
 azw(a,b){var s,r,q,p,o,n,m,l=this,k=null,j=l.a.fx,i=A.bW(a,B.lo),h=i==null?k:i.e
 if(h==null)h=B.ap
-if(j!==B.Gf)s=j===B.aab&&h===B.ai
+if(j!==B.aab)s=j===B.Gf&&h===B.ai
 else s=!0
 i=A.bW(a,B.GX)
 i=i==null?k:i.as
@@ -139714,8 +139714,8 @@ B.aa1=new A.eb("Home",null,null,null,null,null,null,null,null)
 B.a6S=new A.G(!0,B.og,null,null,null,null,14,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aa2=new A.eb("Enter your 12-word recovery phrase to restore your encryption keys. If you lost them, you can refresh your keys. Note that refreshing keys will make you lose access to space data unless your partner adds you again once the keys are refreshed.",null,B.a6S,null,null,null,null,null,null)
 B.aa3=new A.eb("You must send pairing requests to each other to create a shared private space",null,null,B.bZ,null,null,null,null,null)
-B.aab=new A.a41(0,"system")
-B.Gf=new A.a41(2,"dark")
+B.Gf=new A.a41(0,"system")
+B.aab=new A.a41(2,"dark")
 B.a_e=new A.q(0.056,0.024)
 B.a_t=new A.q(0.108,0.3085)
 B.a_b=new A.q(0.198,0.541)
