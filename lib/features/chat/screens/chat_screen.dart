@@ -344,41 +344,36 @@ class ChatScreen extends HookConsumerWidget {
             fit: BoxFit.cover,
           ),
         ),
-        child: Container(
-          color: Theme.of(context).brightness == Brightness.dark
-              ? Theme.of(context).colorScheme.surface.withValues(alpha: 0.30)
-              : Colors.transparent,
-          child: Column(
-            crossAxisAlignment: .stretch,
-            children: [
-              Expanded(
-                child: ChatMessagesView(
-                  messages: messages,
-                  isLoadingMessages: isLoadingMessages,
-                  scrollController: scrollController,
-                  centerKey: centerKey,
-                  newerMessages: newerMessages,
-                  olderMessages: olderMessages,
-                  isLoadingOlder: isLoadingOlder,
-                  isLoadingNewer: isLoadingNewer,
-                  showReturnButton: detachedMode || isScrolledUp.value,
-                  highlightJumpedTo: highlightJumpedTo,
-                  jumpedToMessageId: jumpedToMessageId,
-                  messagesKeys: messagesKeys.value,
-                  onActionTriggered: onActionTriggered,
-                  jumpToMessage: jumpToMessage,
-                  onRetry: () => ref.invalidate(chatProvider),
-                  returnToLive: goToNewest,
-                ),
+        child: Column(
+          crossAxisAlignment: .stretch,
+          children: [
+            Expanded(
+              child: ChatMessagesView(
+                messages: messages,
+                isLoadingMessages: isLoadingMessages,
+                scrollController: scrollController,
+                centerKey: centerKey,
+                newerMessages: newerMessages,
+                olderMessages: olderMessages,
+                isLoadingOlder: isLoadingOlder,
+                isLoadingNewer: isLoadingNewer,
+                showReturnButton: detachedMode || isScrolledUp.value,
+                highlightJumpedTo: highlightJumpedTo,
+                jumpedToMessageId: jumpedToMessageId,
+                messagesKeys: messagesKeys.value,
+                onActionTriggered: onActionTriggered,
+                jumpToMessage: jumpToMessage,
+                onRetry: () => ref.invalidate(chatProvider),
+                returnToLive: goToNewest,
               ),
-              ChatTypingRow(isTyping: isTyping),
-              MessageComposer(
-                onSend: onSend,
-                onEditSaved: onEditSaved,
-                onChange: onChange,
-              ),
-            ],
-          ),
+            ),
+            ChatTypingRow(isTyping: isTyping),
+            MessageComposer(
+              onSend: onSend,
+              onEditSaved: onEditSaved,
+              onChange: onChange,
+            ),
+          ],
         ),
       ),
     );
