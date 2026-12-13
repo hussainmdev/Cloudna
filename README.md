@@ -210,3 +210,9 @@ Cloudna started as something for the two of us, but you're welcome to make it yo
 - **Build it with me (for developers):** if you're comfortable with Flutter, Supabase or applied cryptography, pull
   requests are welcome. And open an issue first for bigger changes. See [CONTRIBUTING.md](CONTRIBUTING.md) to get
   started.
+
+## License
+
+Copyright (C) 2026 hussainmdev.
+
+Cloudna is licensed under the [GNU Affero General Public License v3.0](LICENSE). You can use, change and host it, but if you distribute a modified version or let others use it over a network, you must share its source under the same license.
