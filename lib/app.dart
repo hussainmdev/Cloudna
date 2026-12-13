@@ -37,7 +37,7 @@ class Cloudna extends ConsumerWidget {
           centerTitle: true,
         ),
       ),
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.system,
       routerConfig: router,
     );
   }

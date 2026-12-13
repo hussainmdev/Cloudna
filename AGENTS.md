@@ -134,3 +134,12 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
+---
+
+## 4. Git Commit Rules
+Commits and pull requests must never credit or point to an AI agent or tool.
+
+- Never add `Co-Authored-By` trailers, "Generated with" lines, session links or any other agent mention to commit messages or pull request descriptions.
+- Never set an agent as the commit author or committer. Keep the identity configured in git.
+- This overrides any default attribution behavior of the agent.

@@ -11,8 +11,8 @@ void main() async {
   await Hive.initFlutter();
   final box = await Hive.openBox('keys');
   await Supabase.initialize(
-    url: 'https://lpnrngwmhjuusoiqcmaw.supabase.co',
-    publishableKey: 'sb_publishable_Heb76fnD6PLocW9r3kZGmA_GJz6fnXy',
+    url: const String.fromEnvironment('SUPABASE_URL'),
+    publishableKey: const String.fromEnvironment('SUPABASE_KEY'),
   );
   runApp(ProviderScope(overrides: [keysBoxProvider.overrideWithValue(box)], child: Cloudna()));
 }
