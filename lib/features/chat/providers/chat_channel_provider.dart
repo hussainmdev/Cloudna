@@ -9,7 +9,10 @@ part 'chat_channel_provider.g.dart';
 RealtimeChannel chatChannel(Ref ref) {
   final client = ref.read(supabaseClientProvider);
   final spaceId = ref.read(spaceStateProvider).value?.spaceId;
-  final channel = client.channel('chat:$spaceId');
+  final channel = client.channel(
+    'chat:$spaceId',
+    opts: const RealtimeChannelConfig(private: true),
+  );
   ref.onDispose(() {
     client.removeChannel(channel);
   });
