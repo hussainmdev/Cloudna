@@ -11,6 +11,7 @@ Where Cloudna is heading. Stability and trust come before new features. Plans ma
 - [ ] Clear cached data on logout
 - [ ] Fix the tag alphabet without locking out existing accounts
 - [ ] Move encryption code into its own folder under `core/`
+- [ ] Move to hybrid post-quantum encryption
 - [ ] Move hardcoded strings into localization files (l10n)
 - [ ] Move message fetching into database functions (RPC)
 - [ ] Add tests for encryption, pairing and database access rules
