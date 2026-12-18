@@ -55,4 +55,4 @@ final class SendPairingRequestUseCaseProvider
 }
 
 String _$sendPairingRequestUseCaseHash() =>
-    r'70803513cd195137f6e633ef87f87fbaf21c2941';
+    r'96dc5563e527963746223e65e5cec525c272e24b';

@@ -9,6 +9,8 @@ lib/
 │   ├── config/           # theme.dart, router.dart
 │   ├── loggers/          # global logging wrappers
 │   ├── exceptions/       # app_exceptions.dart
+│   ├── crypto/           # pure cryptography and key models (no Supabase, Hive or secure storage)
+│   ├── identity/         # identity repository, key storage, phrase verification
 │   └── shared/           # components, providers, enums, models, extensions, mappers
 └── features/
     └── [feature_name]/   # screens, components, providers, use_cases, services, models, enums

@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'package:cloudna/core/models/app_key_pair.dart';
+import 'package:cloudna/core/crypto/models/app_key_pair.dart';
 import 'package:crypto/crypto.dart' as crypto;
 
 import 'package:bip39_mnemonic/bip39_mnemonic.dart';
-import 'package:cloudna/core/models/user_identity.dart';
+import 'package:cloudna/core/crypto/models/user_identity.dart';
 import 'package:crypto/crypto.dart';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart';

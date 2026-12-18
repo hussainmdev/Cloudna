@@ -49,4 +49,4 @@ final class ChatChannelProvider
   }
 }
 
-String _$chatChannelHash() => r'eb5b5b020339587575139917f5f79262a1cd0c21';
+String _$chatChannelHash() => r'ab0d8e62dbd9f5a5491d159d64a8f87dbfc70a0e';

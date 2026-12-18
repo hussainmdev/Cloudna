@@ -1,6 +1,6 @@
-import 'package:cloudna/core/repositories/identity_repository.dart';
+import 'package:cloudna/core/identity/identity_repository.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
-import 'package:cloudna/core/use-cases/verify_phrase_use_case.dart';
+import 'package:cloudna/core/identity/verify_phrase_use_case.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'backup_confirmation_provider.g.dart';

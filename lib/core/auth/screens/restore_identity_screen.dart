@@ -1,5 +1,5 @@
 import 'package:cloudna/core/config/routes.dart';
-import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
+import 'package:cloudna/core/identity/backup_confirmation_provider.dart';
 import 'package:cloudna/core/shared/utils/validator.dart';
 import 'package:cloudna/core/widgets/logout_dialog.dart';
 import 'package:material_ui/material_ui.dart';

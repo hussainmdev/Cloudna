@@ -2,7 +2,7 @@ import 'package:cloudna/core/auth/enums/auth_status.dart';
 import 'package:cloudna/core/auth/providers/auth_state_provider.dart';
 import 'package:cloudna/core/config/router_listenable.dart';
 import 'package:cloudna/core/config/routes.dart';
-import 'package:cloudna/core/providers/backup_confirmation_provider.dart';
+import 'package:cloudna/core/identity/backup_confirmation_provider.dart';
 import 'package:cloudna/core/space/providers/space_state_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
