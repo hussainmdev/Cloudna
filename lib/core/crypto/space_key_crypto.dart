@@ -1,19 +1,16 @@
 import 'dart:typed_data';
-import 'package:cloudna/core/models/app_key_pair.dart';
-import 'package:cloudna/core/providers/supabase_client_provider.dart';
+import 'package:cloudna/core/crypto/models/app_key_pair.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:cryptography/cryptography.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-part 'space_key_service.g.dart';
+part 'space_key_crypto.g.dart';
 
 @riverpod
-ISpaceKeyService spaceKeyService(Ref ref) {
-  final client = ref.read(supabaseClientProvider);
-  return SpaceKeyService(client);
+ISpaceKeyCrypto spaceKeyCrypto(Ref ref) {
+  return SpaceKeyCrypto();
 }
 
-abstract class ISpaceKeyService {
+abstract class ISpaceKeyCrypto {
   Future<Uint8List> wrapSpaceKey({
     required Uint8List spaceKey,
     required Uint8List peerPublicKey,
@@ -28,39 +25,15 @@ abstract class ISpaceKeyService {
     required AppKeyPair localKeyPair,
     required Uint8List peerPublicKey,
   });
-
-  Stream<(String encryptedSpaceKey, String spaceId)?> watchActiveSpace({
-    required String userId,
-  });
 }
 
-class SpaceKeyService implements ISpaceKeyService {
-  final SupabaseClient _client;
+class SpaceKeyCrypto implements ISpaceKeyCrypto {
   final AesGcm _cipher;
   final X25519 _x25519;
 
-  SpaceKeyService(this._client)
+  SpaceKeyCrypto()
     : _cipher = AesGcm.with256bits(),
       _x25519 = X25519();
-
-  @override
-  Stream<(String encryptedSpaceKey, String spaceId)?> watchActiveSpace({
-    required String userId,
-  }) {
-    return _client
-        .from('space_members')
-        .stream(primaryKey: ['id'])
-        .eq('user_id', userId)
-        .map((row) {
-          if (row.isEmpty) {
-            return null;
-          }
-          final key = row.first['encrypted_space_key'] as String?;
-          final spaceId = row.first['space_id'] as String?;
-          if (key == null || spaceId == null) return null;
-          return (key, spaceId);
-        });
-  }
 
   @override
   Future<Uint8List> generateSpaceKey({

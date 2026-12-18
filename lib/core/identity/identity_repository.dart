@@ -1,7 +1,7 @@
-import 'package:cloudna/core/models/app_key_pair.dart';
-import 'package:cloudna/core/models/user_identity.dart';
-import 'package:cloudna/core/services/user_identity_service.dart';
-import 'package:cloudna/core/services/keys_storage_service.dart';
+import 'package:cloudna/core/crypto/models/app_key_pair.dart';
+import 'package:cloudna/core/crypto/models/user_identity.dart';
+import 'package:cloudna/core/crypto/user_identity_service.dart';
+import 'package:cloudna/core/identity/keys_storage_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/utils/app_logger.dart';
 import 'package:cloudna/core/utils/error_mapper.dart';

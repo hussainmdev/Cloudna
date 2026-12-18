@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:cloudna/core/models/app_file.dart';
 import 'package:cloudna/core/providers/supabase_client_provider.dart';
-import 'package:cloudna/core/services/crypto_service.dart';
+import 'package:cloudna/core/crypto/crypto_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/space/providers/space_state_provider.dart';
 import 'package:cloudna/core/space/states/space_state.dart';

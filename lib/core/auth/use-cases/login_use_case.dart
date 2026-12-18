@@ -1,5 +1,5 @@
-import 'package:cloudna/core/models/user_identity.dart';
-import 'package:cloudna/core/repositories/identity_repository.dart';
+import 'package:cloudna/core/crypto/models/user_identity.dart';
+import 'package:cloudna/core/identity/identity_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:cloudna/core/auth/services/auth_service.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
