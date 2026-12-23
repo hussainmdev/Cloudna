@@ -106,7 +106,7 @@ class UserIdentityService implements IUserIdentityService {
   }
 
   String _generateCrockfordId(Uint8List seed) {
-    const String alphabet = '0123456789ABCDEFGHJKMMNPQRSTVWXYZ';
+    const String alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
     final hash = sha256.convert(seed).bytes;
     // five bytes = 40 bits, which is enough for 8 characters in base32 (5 bits per character)
     final slice = hash.sublist(0, 5);
