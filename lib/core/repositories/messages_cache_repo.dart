@@ -71,6 +71,9 @@ abstract class IMessagesCacheRepo {
 
   /// Clear the temporary around cache without merging.
   void clearAroundCache();
+
+  /// clear all messages cached in both lists.
+  void clearAll();
 }
 
 class MessagesCacheRepo implements IMessagesCacheRepo {
@@ -244,6 +247,14 @@ class MessagesCacheRepo implements IMessagesCacheRepo {
   void clearAroundCache() {
     _hasAroundCache = false;
     _aroundCache.clear();
+    _emit();
+  }
+
+  @override
+  void clearAll() {
+    _cache.clear();
+    _aroundCache.clear();
+    _hasAroundCache = false;
     _emit();
   }
 }

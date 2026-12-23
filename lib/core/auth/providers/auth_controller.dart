@@ -1,5 +1,5 @@
+import 'package:cloudna/core/auth/use-cases/logout_use_case.dart';
 import 'package:cloudna/core/auth/use-cases/register_use_case.dart';
-import 'package:cloudna/core/auth/services/auth_service.dart';
 import 'package:cloudna/core/auth/use-cases/login_use_case.dart';
 import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -25,7 +25,7 @@ class AuthController extends _$AuthController {
   }
 
   Future<void> logOut() async {
-    final result = await ref.read(supabaseAuthServiceProvider).logOut();
+    final result = await ref.read(logoutUseCaseProvider).call();
     switch (result) {
       case Success<void, Object> _:
         state = const AsyncData(null);
