@@ -8,9 +8,9 @@ import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/core/utils/blob_utils.dart';
 import 'package:cloudna/features/chat/enums/message_status.dart';
 import 'package:cloudna/features/chat/models/message.dart';
-import 'package:cloudna/features/chat/repos/attachment_cache_repo.dart';
+import 'package:cloudna/core/repositories/attachment_cache_repo.dart';
 import 'package:cloudna/features/chat/repos/chat_repo.dart';
-import 'package:cloudna/features/chat/repos/messages_cache_repo.dart';
+import 'package:cloudna/core/repositories/messages_cache_repo.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:uuid/uuid.dart';
 

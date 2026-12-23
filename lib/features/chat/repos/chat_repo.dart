@@ -13,7 +13,7 @@ import 'package:cloudna/features/chat/enums/message_status.dart';
 import 'package:cloudna/features/chat/models/encrypted_message_payload.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/models/message_payload.dart';
-import 'package:cloudna/features/chat/repos/messages_cache_repo.dart';
+import 'package:cloudna/core/repositories/messages_cache_repo.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 

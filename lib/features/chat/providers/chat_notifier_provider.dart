@@ -5,7 +5,7 @@ import 'package:cloudna/core/shared/utils/result.dart';
 import 'package:cloudna/features/chat/enums/loading_more_mode.dart';
 import 'package:cloudna/features/chat/models/message.dart';
 import 'package:cloudna/features/chat/repos/chat_repo.dart';
-import 'package:cloudna/features/chat/repos/messages_cache_repo.dart';
+import 'package:cloudna/core/repositories/messages_cache_repo.dart';
 import 'package:cloudna/features/chat/repos/realtime_indicators_repo.dart';
 import 'package:cloudna/features/chat/states/chat_notifier_state.dart';
 import 'package:cloudna/features/chat/use-cases/send_message_use_case.dart';

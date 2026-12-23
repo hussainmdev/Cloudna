@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:cloudna/features/chat/repos/attachment_cache_repo.dart';
+import 'package:cloudna/core/repositories/attachment_cache_repo.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'file_bytes_provider.g.dart';
